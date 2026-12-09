@@ -26,7 +26,13 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", url, CODE], check=True)
     else:   # always run the latest code
         subprocess.run(["git", "-C", CODE, "pull", "-q"], check=False)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE}/requirements.txt"], check=True)
+    _torch_before = sys.modules["torch"].__version__ if "torch" in sys.modules else None
+    extra = ["vllm==0.35.0"] if globals().get("USE_VLLM") else []   # vLLM pins its own torch build
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE}/requirements.txt", *extra], check=True)
+    if _torch_before:
+        import importlib.metadata as _md
+        if _md.version("torch") != _torch_before:
+            raise SystemExit("torch was upgraded for vLLM: Runtime -> Restart session, then Run all again.")
 else:
     CODE = os.path.abspath("..") if os.path.basename(os.getcwd()) == "notebooks" else os.getcwd()
     WORK = os.environ.get("D2U_WORK", os.path.join(CODE, "work"))
@@ -512,18 +518,27 @@ TEST = [s for s in ["test_easy", "test_hard", "test_ood_style", "test_ood_family
 N_QA = 60 if not SMOKE else 2
 N_SVG = 24 if not SMOKE else 2
 MAXTOK = 1200 if not SMOKE else 24
+TRAIN_MODE = globals().get("TRAIN_MODE", "lora_lm")
 CKPTS = {"base": None}
 for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons"]:
     if Path(f"{RUNS}/{name}/adapter").exists():
         CKPTS[name] = f"{RUNS}/{name}/adapter"
 print("checkpoints:", list(CKPTS))
-ev = RunLogger(f"{RUNS}/eval")'''),
+ev = RunLogger(f"{RUNS}/eval_vllm" if vlm._ENGINE is not None else f"{RUNS}/eval")   # caches are per generation backend
+from d2u import general
+try:   # forgetting check on general VQA (downloaded once from the HF Hub)
+    MME = general.build_mme_subset(f"{DATA}/general_mme", per_category=10 if not SMOKE else 1)[: (None if not SMOKE else 2)]
+except Exception as e:
+    print("MME forgetting check skipped:", repr(e)); MME = []'''),
     code(r'''def run_or_load(name, path):
     f = ev.dir / f"{name}.json"
     if f.exists():
         return json.load(open(f))
-    model, proc = vlm.load(MODEL_ID, dtype=DTYPE, adapter_path=path)
-    out = dict(qa={s: train.eval_qa(model, proc, splits[s][:N_QA]) for s in TEST},
+    if path is None:   # fresh LoRA with B = 0 == the base model
+        model, proc = vlm.load(MODEL_ID, dtype=DTYPE, train_mode="lora_lm")
+    else:
+        model, proc = vlm.load_ckpt(MODEL_ID, path, TRAIN_MODE, dtype=DTYPE)
+    out = dict(mme=general.eval_mme(model, proc, MME) if MME else None,qa={s: train.eval_qa(model, proc, splits[s][:N_QA]) for s in TEST},
                svg=train.eval_svg(model, proc, splits["test_hard"][:N_SVG], max_new_tokens=MAXTOK),
                svg_real=train.eval_svg(model, proc, splits["real_ada"][:N_SVG], max_new_tokens=MAXTOK, weights="render"))
     json.dump(out, open(f, "w"))
@@ -599,7 +614,10 @@ for k in range(min(2, N_SVG)):
         viz.case_panel(img, c, r["svg"], score(c, img, r["svg"], r["mm_per_unit"]), title=f"{n} | {rid}", ax_row=row)
     plt.tight_layout(); viz.save(fig, ev.dir / f"figures/before_after_{k}.png"); plt.show()'''),
     code(r'''ev.write_report("Draw to Understand: PoC results", [
-    ("Checkpoints", ", ".join(f"`{n}`" for n in R)),
+    ("Checkpoints", f"train mode `{TRAIN_MODE}`: " + ", ".join(f"`{n}`" for n in R)),
+    ("Forgetting check: general VQA (MME subset, yes/no accuracy)",
+     md_table([dict(model=n, acc=R[n]["mme"]["acc"], n=R[n]["mme"]["n"]) for n in R if R[n].get("mme")], fmt="{:.3f}")
+     if any(R[n].get("mme") for n in R) else "_(not run)_"),
     ("Direct QA accuracy (transfer)", md_table(rows, fmt="{:.3f}") + "\n\n" + "\n".join(f"![qa {s}](figures/qa_{s}.png)" for s in TEST)),
     ("Decisive comparison: grpo_render vs controls", md_table(head, fmt="{:.3f}") if head else "_(missing runs)_"),
     (f"Paired differences vs `{ref}`", md_table(comp, fmt="{:.3f}")),
@@ -628,21 +646,44 @@ NB00 = [
 Runs the whole PoC top to bottom: data → SFT warm-up → RL experiments → transfer evaluation.
 The separate notebooks 01–05 contain the same steps with more explanation and plots.
 
-* **Runtime:** A100. Full run ≈ 8–10 h (estimate); `QUICK = True` ≈ 1.5 h for a first look.
+* **Runtime:** L4 (24 GB) or A100. Rollouts and evaluation use **vLLM** (`USE_VLLM`, much faster than
+  `model.generate`); set it to False to fall back to plain transformers generation.
+* **What is trained** (`TRAIN_MODE`): `lora_lm` LoRA on the language model (default), `lora_lm_vis` LoRA on the
+  language model + vision encoder + merger, `full` all weights (8-bit AdamW, low LR). Each mode writes to its own
+  folder (`runs/`, `runs_lora_lm_vis/`, `runs_full/`), everything else is identical.
 * **Resumable:** every stage saves to Google Drive and is skipped when its output already exists, so after a
   disconnect just run all cells again (Runtime → Run all).
 * **Outputs:** `MyDrive/draw-to-understand/runs/eval/REPORT.md` is the summary to read (and to share).
 """.replace("{badge}", colab_badge("00_run_all.ipynb"))),
-    code(SETUP),
-    code(GPU),
-    code(r'''#@title Plan
+    code(r'''#@title Plan (run first: the setup cell reads USE_VLLM)
+import os
+SMOKE = os.environ.get("D2U_SMOKE") == "1"
 QUICK = False   #@param {type:"boolean"}
+TRAIN_MODE = "lora_lm"   #@param ["lora_lm", "lora_lm_vis", "full"]
+USE_VLLM = True   #@param {type:"boolean"}
+VLLM_GB = 9.0     # GPU memory for vLLM (weights + KV cache); the rest is for training. Same on L4 and A100.
 EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons" if time allows
 SFT_STEPS = 120 if QUICK else 400
 RL_STEPS = 20 if QUICK else 100
 if SMOKE:
     SFT_STEPS, RL_STEPS = 2, 2
-print(dict(QUICK=QUICK, EXPERIMENTS=EXPERIMENTS, SFT_STEPS=SFT_STEPS, RL_STEPS=RL_STEPS))'''),
+# learning rates per mode: (SFT warm-up, RL, sft_more control)
+LR = {"lora_lm": (2e-4, 3e-5, 2e-5), "lora_lm_vis": (2e-4, 3e-5, 2e-5), "full": (1e-5, 1e-6, 1e-6)}[TRAIN_MODE]
+print(dict(QUICK=QUICK, TRAIN_MODE=TRAIN_MODE, USE_VLLM=USE_VLLM, EXPERIMENTS=EXPERIMENTS,
+           SFT_STEPS=SFT_STEPS, RL_STEPS=RL_STEPS, LR=LR))'''),
+    code(SETUP),
+    code(GPU),
+    code(r'''#@title Output folder per train mode + vLLM engine (start before any model is loaded)
+from d2u import vlm
+if TRAIN_MODE != "lora_lm":
+    RUNS = f"{WORK}/runs_{TRAIN_MODE}"
+os.makedirs(RUNS, exist_ok=True)
+print("runs ->", RUNS)
+if USE_VLLM and torch.cuda.is_available() and not SMOKE and vlm._ENGINE is None:
+    vlm.start_vllm(MODEL_ID, gpu_gb=VLLM_GB)
+# micro-batch for the backward pass only (same gradients, less memory)
+MICRO = 2 if (TRAIN_MODE == "full" and torch.cuda.is_available()
+              and torch.cuda.get_device_properties(0).total_memory < 40 * 2**30) else 4'''),
     md("## Stage 1 · Data (CPU part, ~3 min; skipped if already built)"),
     code(r'''if not os.path.exists(f"{DATA}/test_ood_family/data.jsonl"):
     print("building data ...")'''),
@@ -669,11 +710,12 @@ def free(m):
     if torch.cuda.is_available(): torch.cuda.empty_cache()
 
 if not os.path.exists(f"{RUNS}/sft/adapter"):
-    cfg = train.SFTConfig(steps=SFT_STEPS, batch_size=4, grad_accum=2, lr=2e-4)
+    cfg = train.SFTConfig(steps=SFT_STEPS, batch_size=4, grad_accum=2, lr=LR[0])
     if SMOKE: cfg = train.SFTConfig(steps=2, batch_size=2, grad_accum=1, max_target_tokens=64, log_every=1)
-    model, proc = vlm.load(MODEL_ID, dtype=DTYPE)
-    model = train.sft(model, proc, splits["train"], cfg, RunLogger(f"{RUNS}/sft", dict(model=MODEL_ID, sft=cfg.__dict__)))
-    model.save_pretrained(f"{RUNS}/sft/adapter"); free(model)
+    if TRAIN_MODE == "full": cfg.batch_size, cfg.grad_accum = 2, 4     # same 8 images per update, less memory
+    model, proc = vlm.load(MODEL_ID, dtype=DTYPE, train_mode=TRAIN_MODE)
+    model = train.sft(model, proc, splits["train"], cfg, RunLogger(f"{RUNS}/sft", dict(model=MODEL_ID, train_mode=TRAIN_MODE, sft=cfg.__dict__)))
+    vlm.save_ckpt(model, proc, f"{RUNS}/sft/adapter"); free(model)
 else:
     print("SFT adapter found, skipping")"""))
     cells.append(md("## Stage 3 · RL experiments (each skipped if its adapter exists)\nOverlay panels of the current group are saved every 10 steps to `runs/<experiment>/samples/`."))
@@ -682,15 +724,16 @@ else:
     if os.path.exists(f"{out}/adapter"):
         print(EXPERIMENT, "done, skipping"); return
     CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
-                           lr=3e-5, micro_batch=4, sample_every=10,
+                           lr=LR[1], micro_batch=MICRO, sample_every=10,
                            reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
     if SMOKE:
         CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=24, micro_batch=2, sample_every=1, reward=CFG.reward)
     TRAIN = splits["train"]
     if EXPERIMENT == "grpo_render_real":
         TRAIN = TRAIN + synth.load_split(f"{DATA}/real_ada_pool") * 4
-    model, proc = vlm.load(MODEL_ID, dtype=DTYPE, adapter_path=f"{RUNS}/sft/adapter")
-    log = RunLogger(out, dict(model=MODEL_ID, experiment=EXPERIMENT, grpo=CFG.__dict__))
+    model, proc = vlm.load_ckpt(MODEL_ID, f"{RUNS}/sft/adapter", TRAIN_MODE, dtype=DTYPE)
+    log = RunLogger(out, dict(model=MODEL_ID, experiment=EXPERIMENT, train_mode=TRAIN_MODE, use_vllm=vlm._ENGINE is not None,
+                              grpo=CFG.__dict__))
 
     def on_samples(step, rec, img, texts, results):
         d = log.sample_dir(step)
@@ -704,7 +747,9 @@ else:
 
     print("=" * 30, EXPERIMENT, CFG)
     if EXPERIMENT == "sft_more":
-        model = train.sft(model, proc, splits["train"], train.SFTConfig(steps=CFG.steps, batch_size=4, grad_accum=2, lr=2e-5), log)
+        c = train.SFTConfig(steps=CFG.steps, batch_size=4, grad_accum=2, lr=LR[2])
+        if TRAIN_MODE == "full": c.batch_size, c.grad_accum = 2, 4
+        model = train.sft(model, proc, splits["train"], c, log)
     elif EXPERIMENT == "grpo_qa":
         model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
     else:
@@ -713,7 +758,7 @@ else:
         fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
         if fig is not None:
             viz.save(fig, log.dir / "figures/curves.png"); plt.show()
-    model.save_pretrained(f"{out}/adapter"); free(model)
+    vlm.save_ckpt(model, proc, f"{out}/adapter"); free(model)
 
 for e in EXPERIMENTS:
     run_experiment(e)"""))

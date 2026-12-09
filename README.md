@@ -32,9 +32,19 @@ Extensions: `grpo_render_real` (adds unlabelled real ADA figures to the RL pool,
 
 Either run `00_run_all` top to bottom, or run 01–05 in order (same code, more explanation and plots).
 
+`00_run_all` has two switches in its first cell:
+* `TRAIN_MODE`: which parameters are trained. `lora_lm` (LoRA on the language model, default), `lora_lm_vis`
+  (LoRA on the language model + vision encoder + vision-language merger) or `full` (all weights; bf16 with 8-bit
+  AdamW and stochastic rounding so it fits a 24 GB L4 next to vLLM). Each mode writes to its own folder
+  (`runs/`, `runs_lora_lm_vis/`, `runs_full/`); data, steps, rewards and evaluation are identical. Evaluation adds a
+  small MME subset (general yes/no VQA) as a forgetting check.
+* `USE_VLLM`: rollouts and evaluation are generated with vLLM (weights of the current policy, LoRA merged, are
+  copied into vLLM before every generation; vLLM sleeps during backward passes). `False` falls back to
+  `model.generate`.
+
 | # | notebook | runtime | GPU | output |
 |---|---|---|---|---|
-| 00 | [**run everything in one notebook**](notebooks/00_run_all.ipynb) | ~8–10 h, or ~1.5 h with `QUICK` (A100) | yes | all of the below; resumable after disconnects |
+| 00 | [**run everything in one notebook**](notebooks/00_run_all.ipynb) | L4 or A100; vLLM rollouts; time per step is logged (`time/*` in metrics.jsonl) | yes | all of the below; resumable after disconnects |
 | 01 | [data: hard synthetic + real ADA/BCA](notebooks/01_synthetic_data.ipynb) | ~3 min | no | `data/<split>/` images + GT SVG + QA |
 | 02 | [the render reward: what it sees and misses](notebooks/02_rewards_sanity.ipynb) | ~1 min | no | perturbation heatmap, hacking-guard checks |
 | 03 | [zero-shot baseline + SFT warm-up](notebooks/03_baseline_and_sft.ipynb) | ~1 h (A100) | yes | `runs/base`, `runs/sft/adapter` |

@@ -8,3 +8,5 @@ pillow>=10.1
 matplotlib
 nbformat
 pymupdf
+torchao>=0.13        # 8-bit AdamW with bf16 stochastic rounding (TRAIN_MODE=full)
+datasets>=3.0        # MME forgetting check

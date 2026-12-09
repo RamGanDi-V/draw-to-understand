@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import random
+import time
 from dataclasses import asdict, dataclass, field
 
 import numpy as np
@@ -18,6 +19,18 @@ from PIL import Image
 from . import vlm
 from .logger import RunLogger, md_table
 from .rewards import DEFAULT_WEIGHTS, score
+
+
+def make_optimizer(model, lr):
+    """AdamW for LoRA (adapters are fp32). For full fine-tuning the weights are bf16: plain
+    AdamW would round updates of ~lr*1 = 1e-6 away (bf16 keeps ~3 significant digits), and
+    fp32 master weights do not fit next to vLLM on a 24 GB L4. So use torchao's 8-bit AdamW
+    with bf16 stochastic rounding (unbiased in expectation, ~4 GB of state for 2B params)."""
+    params = [p for p in model.parameters() if p.requires_grad]
+    if params and all(p.dtype == torch.bfloat16 for p in params) and torch.cuda.is_available():
+        from torchao.optim import AdamW8bit
+        return AdamW8bit(params, lr=lr, weight_decay=0.0, bf16_stochastic_round=True)
+    return torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
 
 
 def _img(rec):
@@ -64,7 +77,8 @@ def sft(model, proc, train_recs, cfg: SFTConfig, logger: RunLogger, target_fn=la
     """Teacher-forced next-token loss on the target only (prompt/image tokens masked)."""
     rng = random.Random(cfg.seed)
     dev = next(model.parameters()).device
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=cfg.lr, weight_decay=0.0)
+    opt = make_optimizer(model, cfg.lr)
+    vlm.engine_sleep()      # SFT does not generate: give vLLM's memory to training
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 20) * 0.5 * (1 + math.cos(math.pi * s / cfg.steps)))
     tok = proc.tokenizer
     eos = tok.eos_token or "<|im_end|>"
@@ -83,6 +97,7 @@ def sft(model, proc, train_recs, cfg: SFTConfig, logger: RunLogger, target_fn=la
             tot += loss.item()
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+        vlm.mark_updated()
         if step % cfg.log_every == 0 or step == cfg.steps - 1:
             rec = logger.log(step, **{"sft/loss": tot, "lr": sched.get_last_lr()[0]})
             print(f"[sft] step {step:4d}  loss {tot:.4f}  ({rec['elapsed_min']} min)")
@@ -122,8 +137,9 @@ def _val_render(model, proc, recs, max_new_tokens, weights):
     """Greedy SVG on a fixed set of images -> mean render reward etc. This is the curve to
     watch: the per-step training reward mixes policy change with which 2 images were drawn."""
     out = {}
-    for i in range(0, len(recs), 4):
-        b = recs[i:i + 4]
+    bs = 64 if vlm._ENGINE is not None else 4
+    for i in range(0, len(recs), bs):
+        b = recs[i:i + bs]
         imgs = [_img(r) for r in b]
         texts, _, _ = vlm.generate(model, proc, imgs, [vlm.SVG_PROMPT] * len(b), max_new_tokens=max_new_tokens)
         for r, im, t in zip(b, imgs, texts):
@@ -141,7 +157,9 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
     rng = random.Random(cfg.seed)
     torch.manual_seed(cfg.seed)
     dev = next(model.parameters()).device
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=cfg.lr, weight_decay=0.0)
+    opt = make_optimizer(model, cfg.lr)
+    if cfg.beta > 0:
+        assert hasattr(model, "disable_adapter"), "KL (beta>0) needs a LoRA model (reference = adapter off)"
     E = vlm.eos_ids(proc, model)
     pad = proc.tokenizer.pad_token_id
     G = cfg.group_size
@@ -165,17 +183,28 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
         stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[], gstd=[], trunc=[])
         parts_acc = {}
         opt.zero_grad(set_to_none=True)
+        t0 = time.time()
+        # ---- rollouts: all prompts of this step in ONE generate call (G samples each)
+        picks = []
         for pi in range(cfg.prompts_per_step):
             rec = rng.choice(train_recs)
             img = _img(rec)
             if task == "svg":
-                prompt = vlm.SVG_PROMPT
+                prompt, qa = vlm.SVG_PROMPT, None
             else:
                 qa = rng.choice(rec["qa"])
                 prompt = qa["q"] + vlm.QA_SUFFIX
-            texts, enc, comp = vlm.generate(model, proc, [img] * G, [prompt] * G,
-                                            max_new_tokens=cfg.max_new_tokens if task == "svg" else 24,
-                                            temperature=cfg.temperature, top_p=cfg.top_p)
+            picks.append((rec, img, prompt, qa))
+        all_texts, all_enc, all_comp = vlm.generate(
+            model, proc, [p[1] for p in picks for _ in range(G)], [p[2] for p in picks for _ in range(G)],
+            max_new_tokens=max_len, temperature=cfg.temperature, top_p=cfg.top_p)
+        t_gen = time.time() - t0
+        vlm.engine_sleep()
+        t_train = 0.0
+        for pi, (rec, img, prompt, qa) in enumerate(picks):
+            texts = all_texts[pi * G:(pi + 1) * G]
+            enc = slice_enc(all_enc, pi * G, (pi + 1) * G, len(all_texts))
+            comp = all_comp[pi * G:(pi + 1) * G]
             mask = vlm.completion_mask(comp, E, pad)
             # ---- rewards
             if task == "svg":
@@ -204,6 +233,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             if A.abs().sum() == 0:
                 continue
             # ---- policy gradient (micro-batched)
+            t1 = time.time()
             model.train()
             A = A.to(dev)
             for i in range(0, G, cfg.micro_batch):
@@ -222,14 +252,19 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
                     loss = loss + cfg.beta * (kl * m).sum() / (m.sum() * math.ceil(G / cfg.micro_batch) * cfg.prompts_per_step)
                     stats["kl"].append(((kl * m).sum() / m.sum()).item())
                 loss.backward()
+            t_train += time.time() - t1
+        t1 = time.time()
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        vlm.mark_updated()
+        t_train += time.time() - t1
         row = {"reward/total": float(np.mean(stats["total"])), "reward/std": float(np.std(stats["total"])),
                "valid_rate": float(np.mean(stats["valid"])), "zero_var_frac": stats["zero_var"] / cfg.prompts_per_step,
                "completion_len": float(np.mean(stats["length"])),
                "trunc_rate": float(np.mean(stats["trunc"])),
                "group_std": float(np.mean(stats["gstd"])),     # within-group spread = the actual learning signal
-               "grad_norm": float(gnorm)}
+               "grad_norm": float(gnorm),
+               "time/gen_s": t_gen, "time/train_s": t_train, "time/step_s": time.time() - t0}
         for k, v in parts_acc.items():
             if k != "format":
                 row[f"reward/{k}"] = float(np.mean(v))
@@ -238,7 +273,8 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
         logger.log(step, **row)
         print(f"[grpo] step {step:4d}  R {row['reward/total']:.3f}  valid {row['valid_rate']:.2f}  "
               + "  ".join(f"{k.split('/')[1]} {v:.2f}" for k, v in row.items() if k.startswith("reward/") and k not in ("reward/total", "reward/std"))
-              + f"  | grp_std {row['group_std']:.3f}  trunc {row['trunc_rate']:.2f}  len {row['completion_len']:.0f}")
+              + f"  | grp_std {row['group_std']:.3f}  trunc {row['trunc_rate']:.2f}  len {row['completion_len']:.0f}"
+              + f"  | gen {t_gen:.0f}s train {t_train:.0f}s")
         if val_fixed and ((step + 1) % cfg.eval_every == 0 or step + 1 == cfg.steps):
             run_val(step + 1)
     return model
@@ -249,6 +285,8 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
 # ---------------------------------------------------------------------------
 def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="monitor"):
     """Greedy image->SVG on recs. Returns list of per-sample dicts (with completion)."""
+    if vlm._ENGINE is not None:
+        batch_size = max(batch_size, 64)     # vLLM schedules large batches itself
     out = []
     for i in range(0, len(recs), batch_size):
         b = recs[i:i + batch_size]
@@ -263,6 +301,8 @@ def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="moni
 
 def eval_qa(model, proc, recs, batch_size=16, max_new_tokens=24):
     """Direct QA (no SVG): the transfer test of whether drawing reading improved."""
+    if vlm._ENGINE is not None:
+        batch_size = max(batch_size, 128)
     items = [(r, q) for r in recs for q in r["qa"]]
     out = []
     for i in range(0, len(items), batch_size):
