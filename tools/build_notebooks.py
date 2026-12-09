@@ -24,6 +24,8 @@ if IN_COLAB:
         except Exception:
             pass
         subprocess.run(["git", "clone", "-q", url, CODE], check=True)
+    else:   # always run the latest code
+        subprocess.run(["git", "-C", CODE, "pull", "-q"], check=False)
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE}/requirements.txt"], check=True)
 else:
     CODE = os.path.abspath("..") if os.path.basename(os.getcwd()) == "notebooks" else os.getcwd()
