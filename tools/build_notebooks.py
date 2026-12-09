@@ -428,7 +428,7 @@ from d2u.rewards import DEFAULT_WEIGHTS
 import matplotlib.pyplot as plt, json
 from PIL import Image
 CFG = train.GRPOConfig(steps=100, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
-                       lr=1e-5, beta=0.0, micro_batch=4, sample_every=10,
+                       lr=3e-5, beta=0.0, micro_batch=4, sample_every=10,
                        reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
 TRAIN = splits["train"]
 if EXPERIMENT == "grpo_render_real":
@@ -458,10 +458,11 @@ def on_samples(step, rec, img, texts, results):
 elif EXPERIMENT == "grpo_qa":
     model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
 else:
-    model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples)
+    model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples,
+                       val_recs=splits["val"])
 model.save_pretrained(f"{RUNS}/{EXPERIMENT}/adapter")
 print("saved", f"{RUNS}/{EXPERIMENT}/adapter")'''),
-    md("## Training curves\nLeft: the reward (`total` = render) and the diagnostics that are *not* optimised. Middle: share of valid SVGs and of groups with no learning signal (all samples got the same reward). Right: completion length (watch for length hacking)."),
+    md("## Training curves\nPanel 1: training reward per step. It is noisy because each step draws only 2 images, so it mostly tracks *which* images were drawn. Panel 2: valid SVG rate, groups with no signal, truncated completions, within-group reward spread (the real learning signal). Panel 3: completion length (watch for length hacking). Panel 4: **greedy render reward on a fixed set of 8 val images**, every 20 steps. This is the curve that says whether the policy improves."),
     code(r'''fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
 if fig is not None:
     viz.save(fig, log.dir / "figures/curves.png"); plt.show()'''),
@@ -681,7 +682,7 @@ else:
     if os.path.exists(f"{out}/adapter"):
         print(EXPERIMENT, "done, skipping"); return
     CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
-                           lr=1e-5, micro_batch=4, sample_every=10,
+                           lr=3e-5, micro_batch=4, sample_every=10,
                            reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
     if SMOKE:
         CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=24, micro_batch=2, sample_every=1, reward=CFG.reward)
@@ -707,7 +708,8 @@ else:
     elif EXPERIMENT == "grpo_qa":
         model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
     else:
-        model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples)
+        model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples,
+                       val_recs=splits["val"])
         fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
         if fig is not None:
             viz.save(fig, log.dir / "figures/curves.png"); plt.show()

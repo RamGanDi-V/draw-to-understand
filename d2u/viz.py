@@ -89,8 +89,9 @@ def reward_heatmap(rows, case_names, part_names=("render", "dimcons", "value", "
 
 
 def training_curves(metrics_path, smooth=5):
-    m = [json.loads(l) for l in open(metrics_path)]
-    m = [r for r in m if "reward/total" in r]
+    allm = [json.loads(l) for l in open(metrics_path)]
+    m = [r for r in allm if "reward/total" in r]
+    val = [r for r in allm if "val/total" in r]
     if not m:
         return None
     steps = np.array([r["step"] for r in m])
@@ -102,7 +103,7 @@ def training_curves(metrics_path, smooth=5):
         k = np.ones(smooth) / smooth
         return np.convolve(np.pad(y, (smooth - 1, 0), mode="edge"), k, mode="valid")
 
-    fig, axes = plt.subplots(1, 3, figsize=(17, 4))
+    fig, axes = plt.subplots(1, 4 if val else 3, figsize=(22 if val else 17, 4))
     ax = axes[0]
     for p in ["total"] + PARTS[1:]:
         key = f"reward/{p}"
@@ -112,12 +113,24 @@ def training_curves(metrics_path, smooth=5):
     ax = axes[1]
     ax.plot(steps, sm([r.get("valid_rate", np.nan) for r in m]), label="valid SVG rate", color="#444")
     ax.plot(steps, sm([r.get("zero_var_frac", np.nan) for r in m]), label="groups w/o signal", color="#e377c2")
+    if "trunc_rate" in m[0]:
+        ax.plot(steps, sm([r["trunc_rate"] for r in m]), label="truncated (no EOS)", color="#d62728")
+    if "group_std" in m[0]:
+        ax.plot(steps, sm([r["group_std"] for r in m]), label="within-group reward std", color="#9467bd", ls="--")
     ax.set_ylim(0, 1.02); ax.set_title("validity / learning signal"); ax.set_xlabel("step"); ax.legend(fontsize=8)
     ax = axes[2]
     ax.plot(steps, sm([r.get("completion_len", np.nan) for r in m]), color="#17becf", label="completion tokens")
     ax.set_title("completion length"); ax.set_xlabel("step")
     if "kl" in m[0]:
         ax2 = ax.twinx(); ax2.plot(steps, sm([r["kl"] for r in m]), color="#bcbd22", label="KL"); ax2.set_ylabel("KL")
+    if val:
+        ax = axes[3]
+        vs = [r["step"] for r in val]
+        for k, c in [("val/render", PART_COLORS.get("render", "#1f77b4")), ("val/dimcons", PART_COLORS.get("dimcons", "#2ca02c")),
+                     ("val/value", PART_COLORS.get("value", "#ff7f0e")), ("val/format", "#444")]:
+            if k in val[0]:
+                ax.plot(vs, [r[k] for r in val], "o-", color=c, label=k.split("/")[1])
+        ax.set_title("FIXED val images, greedy  <- trust this curve"); ax.set_xlabel("step"); ax.legend(fontsize=8)
     plt.tight_layout()
     return fig
 

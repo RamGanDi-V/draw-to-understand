@@ -81,7 +81,7 @@ def sft(model, proc, train_recs, cfg: SFTConfig, logger: RunLogger, target_fn=la
             loss = -(lp * m).sum() / m.sum() / cfg.grad_accum
             loss.backward()
             tot += loss.item()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
         if step % cfg.log_every == 0 or step == cfg.steps - 1:
             rec = logger.log(step, **{"sft/loss": tot, "lr": sched.get_last_lr()[0]})
@@ -100,12 +100,16 @@ class GRPOConfig:
     temperature: float = 1.0
     top_p: float = 1.0
     max_new_tokens: int = 1200
-    lr: float = 1e-5
+    lr: float = 3e-5                    # 1e-5 barely moved the LoRA in 100 steps (run 2026-12-09)
+    loss_norm: str = "token"            # "token": divide by #completion tokens actually generated
+                                        # "constant": divide by G*max_new_tokens (Dr. GRPO; weaker per-step update)
     beta: float = 0.0                   # KL to the frozen start policy (0 = off)
     adv_norm: str = "std"               # "std" (GRPO) or "none" (Dr. GRPO)
     reward: str | dict = "render"       # preset name in rewards.DEFAULT_WEIGHTS, or weight dict
     micro_batch: int = 4
     sample_every: int = 10              # save overlays of the current group
+    eval_every: int = 20                # greedy render eval on a FIXED val subset (0 = off)
+    eval_n: int = 8
     seed: int = 0
 
 
@@ -114,9 +118,26 @@ def _qa_reward(rec_qa, completion):
     return float(vlm.qa_correct(pred, rec_qa["a"], rec_qa["kind"], rec_qa.get("unit", "mm")))
 
 
-def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg", on_samples=None):
+def _val_render(model, proc, recs, max_new_tokens, weights):
+    """Greedy SVG on a fixed set of images -> mean render reward etc. This is the curve to
+    watch: the per-step training reward mixes policy change with which 2 images were drawn."""
+    out = {}
+    for i in range(0, len(recs), 4):
+        b = recs[i:i + 4]
+        imgs = [_img(r) for r in b]
+        texts, _, _ = vlm.generate(model, proc, imgs, [vlm.SVG_PROMPT] * len(b), max_new_tokens=max_new_tokens)
+        for r, im, t in zip(b, imgs, texts):
+            res = score(t, im, r.get("svg"), r.get("mm_per_unit"), weights)
+            for k, v in res.parts.items():
+                out.setdefault(k, []).append(v)
+            out.setdefault("total", []).append(res.total)
+    return {f"val/{k}": float(np.mean(v)) for k, v in out.items()}
+
+
+def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg", on_samples=None, val_recs=None):
     """task="svg": proxy task (image -> D2U-SVG) with verifiable layered rewards.
-    task="qa"  : control baseline, RL directly on QA answers of the SAME images."""
+    task="qa"  : control baseline, RL directly on QA answers of the SAME images.
+    val_recs   : if given (svg task), a fixed subset is greedily evaluated every cfg.eval_every steps."""
     rng = random.Random(cfg.seed)
     torch.manual_seed(cfg.seed)
     dev = next(model.parameters()).device
@@ -127,9 +148,21 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
     weights = DEFAULT_WEIGHTS[cfg.reward] if isinstance(cfg.reward, str) else cfg.reward
     # diagnostics are computed (weight 0) and logged, but only `weights` shape the reward
     weights = {**{k: 0.0 for k in ("dimcons", "value", "bind")}, **weights}
+    val_fixed = None
+    if task == "svg" and val_recs and cfg.eval_every > 0:
+        val_fixed = random.Random(1234).sample(list(val_recs), min(cfg.eval_n, len(val_recs)))
 
+    def run_val(step):
+        row = _val_render(model, proc, val_fixed, cfg.max_new_tokens, weights)
+        logger.log(step, **row)
+        print(f"[grpo] step {step:4d}  VAL(greedy, fixed {len(val_fixed)} imgs)  render {row.get('val/render', 0):.3f}  "
+              f"total {row['val/total']:.3f}  valid {row.get('val/format', 0):.2f}")
+
+    if val_fixed:
+        run_val(0)
+    max_len = cfg.max_new_tokens if task == "svg" else 24
     for step in range(cfg.steps):
-        stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[])
+        stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[], gstd=[], trunc=[])
         parts_acc = {}
         opt.zero_grad(set_to_none=True)
         for pi in range(cfg.prompts_per_step):
@@ -158,6 +191,8 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
                 stats["valid"].append(1.0)
             stats["total"] += R.tolist()
             stats["length"] += mask.sum(1).tolist()
+            stats["trunc"] += (mask.sum(1) >= max_len).float().tolist()   # no EOS -> cut off -> usually invalid
+            stats["gstd"].append(float(R.std()))
             # ---- group-relative advantages
             A = R - R.mean()
             if cfg.adv_norm == "std":
@@ -176,7 +211,9 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
                 e = slice_enc(enc, i, j, G)
                 lp = vlm.token_logps(model, e, comp[i:j], mask[i:j])
                 m = mask[i:j].float()
-                loss = -(A[i:j, None] * lp * m).sum() / (G * cfg.max_new_tokens * cfg.prompts_per_step)
+                denom = (mask.sum().clamp(min=1).item() if cfg.loss_norm == "token"
+                         else G * cfg.max_new_tokens) * cfg.prompts_per_step
+                loss = -(A[i:j, None] * lp * m).sum() / denom
                 if cfg.beta > 0:
                     with torch.no_grad(), model.disable_adapter():
                         ref = vlm.token_logps(model, e, comp[i:j], mask[i:j])
@@ -185,11 +222,14 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
                     loss = loss + cfg.beta * (kl * m).sum() / (m.sum() * math.ceil(G / cfg.micro_batch) * cfg.prompts_per_step)
                     stats["kl"].append(((kl * m).sum() / m.sum()).item())
                 loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         row = {"reward/total": float(np.mean(stats["total"])), "reward/std": float(np.std(stats["total"])),
                "valid_rate": float(np.mean(stats["valid"])), "zero_var_frac": stats["zero_var"] / cfg.prompts_per_step,
-               "completion_len": float(np.mean(stats["length"]))}
+               "completion_len": float(np.mean(stats["length"])),
+               "trunc_rate": float(np.mean(stats["trunc"])),
+               "group_std": float(np.mean(stats["gstd"])),     # within-group spread = the actual learning signal
+               "grad_norm": float(gnorm)}
         for k, v in parts_acc.items():
             if k != "format":
                 row[f"reward/{k}"] = float(np.mean(v))
@@ -197,7 +237,10 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             row["kl"] = float(np.mean(stats["kl"]))
         logger.log(step, **row)
         print(f"[grpo] step {step:4d}  R {row['reward/total']:.3f}  valid {row['valid_rate']:.2f}  "
-              + "  ".join(f"{k.split('/')[1]} {v:.2f}" for k, v in row.items() if k.startswith("reward/") and k not in ("reward/total", "reward/std")))
+              + "  ".join(f"{k.split('/')[1]} {v:.2f}" for k, v in row.items() if k.startswith("reward/") and k not in ("reward/total", "reward/std"))
+              + f"  | grp_std {row['group_std']:.3f}  trunc {row['trunc_rate']:.2f}  len {row['completion_len']:.0f}")
+        if val_fixed and ((step + 1) % cfg.eval_every == 0 or step + 1 == cfg.steps):
+            run_val(step + 1)
     return model
 
 
