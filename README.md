@@ -28,10 +28,13 @@ RL simply better?), evaluated zero-shot on drawing QA, including real ADA and BC
 Extensions: `grpo_render_real` (adds unlabelled real ADA figures to the RL pool, QA figures held out) and
 `grpo_render_dimcons` (ablation with a light dimension-consistency term).
 
-## Notebooks (run in order, cell by cell)
+## Notebooks
+
+Either run `00_run_all` top to bottom, or run 01–05 in order (same code, more explanation and plots).
 
 | # | notebook | runtime | GPU | output |
 |---|---|---|---|---|
+| 00 | [**run everything in one notebook**](notebooks/00_run_all.ipynb) | ~8–10 h, or ~1.5 h with `QUICK` (A100) | yes | all of the below; resumable after disconnects |
 | 01 | [data: hard synthetic + real ADA/BCA](notebooks/01_synthetic_data.ipynb) | ~3 min | no | `data/<split>/` images + GT SVG + QA |
 | 02 | [the render reward: what it sees and misses](notebooks/02_rewards_sanity.ipynb) | ~1 min | no | perturbation heatmap, hacking-guard checks |
 | 03 | [zero-shot baseline + SFT warm-up](notebooks/03_baseline_and_sft.ipynb) | ~1 h (A100) | yes | `runs/base`, `runs/sft/adapter` |

@@ -616,6 +616,113 @@ Upload `WORK/runs/eval/REPORT.md` (+ the `figures/` folder) and, for training dy
 ]
 
 
+# ---------------------------------------------------------------------------
+# 00: everything in one notebook (same code as 01, 03, 04, 05; resumable)
+# ---------------------------------------------------------------------------
+NB00 = [
+    md("""
+# 00 · Run everything (one notebook)
+{badge}
+
+Runs the whole PoC top to bottom: data → SFT warm-up → RL experiments → transfer evaluation.
+The separate notebooks 01–05 contain the same steps with more explanation and plots.
+
+* **Runtime:** A100. Full run ≈ 8–10 h (estimate); `QUICK = True` ≈ 1.5 h for a first look.
+* **Resumable:** every stage saves to Google Drive and is skipped when its output already exists, so after a
+  disconnect just run all cells again (Runtime → Run all).
+* **Outputs:** `MyDrive/draw-to-understand/runs/eval/REPORT.md` is the summary to read (and to share).
+""".replace("{badge}", colab_badge("00_run_all.ipynb"))),
+    code(SETUP),
+    code(GPU),
+    code(r'''#@title Plan
+QUICK = False   #@param {type:"boolean"}
+EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons" if time allows
+SFT_STEPS = 120 if QUICK else 400
+RL_STEPS = 20 if QUICK else 100
+if SMOKE:
+    SFT_STEPS, RL_STEPS = 2, 2
+print(dict(QUICK=QUICK, EXPERIMENTS=EXPERIMENTS, SFT_STEPS=SFT_STEPS, RL_STEPS=RL_STEPS))'''),
+    md("## Stage 1 · Data (CPU part, ~3 min; skipped if already built)"),
+    code(r'''if not os.path.exists(f"{DATA}/test_ood_family/data.jsonl"):
+    print("building data ...")'''),
+] 
+
+
+
+def build_nb00():
+    cells = NB00[:-1]                     # drop the placeholder data cell
+    # data: reuse notebook 01's build cells, guarded so they run once
+    guard = 'if not os.path.exists(f"{DATA}/real_ada_pool/data.jsonl"):\n'
+    for c in (NB01[3], NB01[5]):          # synthetic splits, real figures
+        body = "\n".join("    " + l for l in c.source.splitlines())
+        cells.append(code(guard + body + '\nelse:\n    print("data already built")'))
+    cells.append(code(LOAD_DATA))
+    cells.append(md("## Stage 2 · SFT warm-up (skipped if `runs/sft/adapter` exists)"))
+    cells.append(code(r"""from d2u import vlm, train, viz, stats
+from d2u.logger import RunLogger, md_table
+import json, gc, numpy as np, matplotlib.pyplot as plt
+from PIL import Image
+
+def free(m):
+    del m; gc.collect()
+    if torch.cuda.is_available(): torch.cuda.empty_cache()
+
+if not os.path.exists(f"{RUNS}/sft/adapter"):
+    cfg = train.SFTConfig(steps=SFT_STEPS, batch_size=4, grad_accum=2, lr=2e-4)
+    if SMOKE: cfg = train.SFTConfig(steps=2, batch_size=2, grad_accum=1, max_target_tokens=64, log_every=1)
+    model, proc = vlm.load(MODEL_ID, dtype=DTYPE)
+    model = train.sft(model, proc, splits["train"], cfg, RunLogger(f"{RUNS}/sft", dict(model=MODEL_ID, sft=cfg.__dict__)))
+    model.save_pretrained(f"{RUNS}/sft/adapter"); free(model)
+else:
+    print("SFT adapter found, skipping")"""))
+    cells.append(md("## Stage 3 · RL experiments (each skipped if its adapter exists)\nOverlay panels of the current group are saved every 10 steps to `runs/<experiment>/samples/`."))
+    cells.append(code(r"""def run_experiment(EXPERIMENT):
+    out = f"{RUNS}/{EXPERIMENT}"
+    if os.path.exists(f"{out}/adapter"):
+        print(EXPERIMENT, "done, skipping"); return
+    CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
+                           lr=1e-5, micro_batch=4, sample_every=10,
+                           reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
+    if SMOKE:
+        CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=24, micro_batch=2, sample_every=1, reward=CFG.reward)
+    TRAIN = splits["train"]
+    if EXPERIMENT == "grpo_render_real":
+        TRAIN = TRAIN + synth.load_split(f"{DATA}/real_ada_pool") * 4
+    model, proc = vlm.load(MODEL_ID, dtype=DTYPE, adapter_path=f"{RUNS}/sft/adapter")
+    log = RunLogger(out, dict(model=MODEL_ID, experiment=EXPERIMENT, grpo=CFG.__dict__))
+
+    def on_samples(step, rec, img, texts, results):
+        d = log.sample_dir(step)
+        order = sorted(range(len(texts)), key=lambda i: -results[i].total)
+        fig, axes = plt.subplots(3, 4, figsize=(16, 12.5))
+        for row, i in zip(axes, [order[0], order[len(order) // 2], order[-1]]):
+            viz.case_panel(img, texts[i], rec.get("svg"), results[i], title=f"{rec['id']}  sample {i}", ax_row=row)
+        plt.tight_layout(); fig.savefig(d / "best_median_worst.png", dpi=70); plt.close(fig)
+        json.dump([dict(i=i, reward=results[i].total, parts=results[i].parts, error=results[i].error, completion=texts[i])
+                   for i in order], open(d / "group.json", "w"), indent=1)
+
+    print("=" * 30, EXPERIMENT, CFG)
+    if EXPERIMENT == "sft_more":
+        model = train.sft(model, proc, splits["train"], train.SFTConfig(steps=CFG.steps, batch_size=4, grad_accum=2, lr=2e-5), log)
+    elif EXPERIMENT == "grpo_qa":
+        model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
+    else:
+        model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples)
+        fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
+        if fig is not None:
+            viz.save(fig, log.dir / "figures/curves.png"); plt.show()
+    model.save_pretrained(f"{out}/adapter"); free(model)
+
+for e in EXPERIMENTS:
+    run_experiment(e)"""))
+    cells.append(md("## Stage 4 · Transfer evaluation (cached per checkpoint)"))
+    ev = [c for c in NB05[4:]]
+    cells.append(ev[0])
+    cells.append(code('if QUICK and not SMOKE:\n    N_QA, N_SVG = 20, 8\nprint("N_QA", N_QA, "N_SVG", N_SVG)'))
+    cells += ev[1:]
+    return cells
+
+
 def write(name, cells):
     nb = nbf.v4.new_notebook()
     nb.cells = cells
@@ -627,6 +734,7 @@ def write(name, cells):
 
 if __name__ == "__main__":
     NB.mkdir(exist_ok=True)
+    write("00_run_all.ipynb", build_nb00())
     write("01_synthetic_data.ipynb", NB01)
     write("02_rewards_sanity.ipynb", NB02)
     write("03_baseline_and_sft.ipynb", NB03)
