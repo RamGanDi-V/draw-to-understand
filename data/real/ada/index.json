@@ -1,0 +1,1582 @@
+[
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "302.2",
+  "panel": 0,
+  "caption": "Carpet Pile Height",
+  "page": 103,
+  "file": "ada_302_2_0.png",
+  "width": 917,
+  "height": 310
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "302.3",
+  "panel": 0,
+  "caption": "Elongated Openings in Floor or Ground Surfaces",
+  "page": 104,
+  "file": "ada_302_3_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "303.2",
+  "panel": 0,
+  "caption": "Vertical Change in Level",
+  "page": 104,
+  "file": "ada_303_2_0.png",
+  "width": 847,
+  "height": 219
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "303.3",
+  "panel": 0,
+  "caption": "Beveled Change in Level",
+  "page": 105,
+  "file": "ada_303_3_0.png",
+  "width": 871,
+  "height": 298
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "304.3.2",
+  "panel": 0,
+  "caption": "T-Shaped Turning Space",
+  "page": 106,
+  "file": "ada_304_3_2_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "305.3",
+  "panel": 0,
+  "caption": "Clear Floor or Ground Space",
+  "page": 107,
+  "file": "ada_305_3_0.png",
+  "width": 895,
+  "height": 568
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "305.5",
+  "panel": 0,
+  "caption": "Position of Clear Floor or Ground Space",
+  "page": 107,
+  "file": "ada_305_5_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "305.7.1",
+  "panel": 0,
+  "caption": "Maneuvering Clearance in an Alcove, Forward Approach",
+  "page": 108,
+  "file": "ada_305_7_1_0.png",
+  "width": 1315,
+  "height": 515
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "305.7.2",
+  "panel": 0,
+  "caption": "Maneuvering Clearance in an Alcove, Parallel Approach",
+  "page": 108,
+  "file": "ada_305_7_2_0.png",
+  "width": 1527,
+  "height": 449
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "306.2",
+  "panel": 0,
+  "caption": "Toe Clearance",
+  "page": 109,
+  "file": "ada_306_2_0.png",
+  "width": 1347,
+  "height": 588
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "306.3",
+  "panel": 0,
+  "caption": "Knee Clearance",
+  "page": 110,
+  "file": "ada_306_3_0.png",
+  "width": 1271,
+  "height": 606
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "307.2",
+  "panel": 0,
+  "caption": "Limits of Protruding Objects",
+  "page": 111,
+  "file": "ada_307_2_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "307.3",
+  "panel": 0,
+  "caption": "Post-Mounted Protruding Objects",
+  "page": 111,
+  "file": "ada_307_3_0.png",
+  "width": 1527,
+  "height": 752
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "307.4",
+  "panel": 0,
+  "caption": "Vertical Clearance",
+  "page": 112,
+  "file": "ada_307_4_0.png",
+  "width": 1527,
+  "height": 763
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "308.2.1",
+  "panel": 0,
+  "caption": "Unobstructed Forward Reach",
+  "page": 113,
+  "file": "ada_308_2_1_0.png",
+  "width": 1527,
+  "height": 505
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "308.2.2",
+  "panel": 0,
+  "caption": "Obstructed High Forward Reach",
+  "page": 113,
+  "file": "ada_308_2_2_0.png",
+  "width": 1527,
+  "height": 531
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "308.3.1",
+  "panel": 0,
+  "caption": "Unobstructed Side Reach",
+  "page": 114,
+  "file": "ada_308_3_1_0.png",
+  "width": 1527,
+  "height": 582
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "308.3.2",
+  "panel": 0,
+  "caption": "Obstructed High Side Reach",
+  "page": 115,
+  "file": "ada_308_3_2_0.png",
+  "width": 1467,
+  "height": 590
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "403.5.1",
+  "panel": 0,
+  "caption": "Clear Width of an Accessible Route",
+  "page": 117,
+  "file": "ada_403_5_1_0.png",
+  "width": 1527,
+  "height": 473
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "403.5.2",
+  "panel": 0,
+  "caption": "Clear Width at Turn",
+  "page": 117,
+  "file": "ada_403_5_2_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.3",
+  "panel": 0,
+  "caption": "Clear Width of Doorways",
+  "page": 119,
+  "file": "ada_404_2_3_0.png",
+  "width": 1527,
+  "height": 487
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 0,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_0.png",
+  "width": 915,
+  "height": 578
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 1,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_1.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 2,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_2.png",
+  "width": 1266,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 3,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_3.png",
+  "width": 915,
+  "height": 578
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 4,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_4.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 5,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 120,
+  "file": "ada_404_2_4_1_5.png",
+  "width": 915,
+  "height": 578
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 6,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 121,
+  "file": "ada_404_2_4_1_6.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 7,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 121,
+  "file": "ada_404_2_4_1_7.png",
+  "width": 819,
+  "height": 517
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 8,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 121,
+  "file": "ada_404_2_4_1_8.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 9,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 121,
+  "file": "ada_404_2_4_1_9.png",
+  "width": 990,
+  "height": 625
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.1",
+  "panel": 10,
+  "caption": "Maneuvering Clearances at Manual Swinging Doors and Gates",
+  "page": 121,
+  "file": "ada_404_2_4_1_10.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.2",
+  "panel": 0,
+  "caption": "Maneuvering Clearances at Doorways without Doors, Sliding Doors, Gates, and Folding Doors",
+  "page": 122,
+  "file": "ada_404_2_4_2_0.png",
+  "width": 852,
+  "height": 538
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.2",
+  "panel": 1,
+  "caption": "Maneuvering Clearances at Doorways without Doors, Sliding Doors, Gates, and Folding Doors",
+  "page": 122,
+  "file": "ada_404_2_4_2_1.png",
+  "width": 852,
+  "height": 538
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.2",
+  "panel": 2,
+  "caption": "Maneuvering Clearances at Doorways without Doors, Sliding Doors, Gates, and Folding Doors",
+  "page": 122,
+  "file": "ada_404_2_4_2_2.png",
+  "width": 852,
+  "height": 538
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.2",
+  "panel": 3,
+  "caption": "Maneuvering Clearances at Doorways without Doors, Sliding Doors, Gates, and Folding Doors",
+  "page": 122,
+  "file": "ada_404_2_4_2_3.png",
+  "width": 785,
+  "height": 496
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.3",
+  "panel": 0,
+  "caption": "Maneuvering Clearances at Recessed Doors and Gates",
+  "page": 123,
+  "file": "ada_404_2_4_3_0.png",
+  "width": 852,
+  "height": 538
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.3",
+  "panel": 1,
+  "caption": "Maneuvering Clearances at Recessed Doors and Gates",
+  "page": 123,
+  "file": "ada_404_2_4_3_1.png",
+  "width": 1262,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.4.3",
+  "panel": 2,
+  "caption": "Maneuvering Clearances at Recessed Doors and Gates",
+  "page": 123,
+  "file": "ada_404_2_4_3_2.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "404.2.6",
+  "panel": 0,
+  "caption": "Doors in Series and Gates in Series",
+  "page": 124,
+  "file": "ada_404_2_6_0.png",
+  "width": 1527,
+  "height": 849
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "405.7",
+  "panel": 0,
+  "caption": "Ramp Landings",
+  "page": 128,
+  "file": "ada_405_7_0.png",
+  "width": 1527,
+  "height": 718
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "405.9.1",
+  "panel": 0,
+  "caption": "Extended Floor or Ground Surface Edge Protection",
+  "page": 129,
+  "file": "ada_405_9_1_0.png",
+  "width": 915,
+  "height": 413
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "405.9.2",
+  "panel": 0,
+  "caption": "Curb or Barrier Edge Protection",
+  "page": 129,
+  "file": "ada_405_9_2_0.png",
+  "width": 716,
+  "height": 452
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "406.2",
+  "panel": 0,
+  "caption": "Counter Slope of Surfaces Adjacent to Curb Ramps",
+  "page": 130,
+  "file": "ada_406_2_0.png",
+  "width": 1527,
+  "height": 389
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "406.3",
+  "panel": 0,
+  "caption": "Sides of Curb Ramps",
+  "page": 130,
+  "file": "ada_406_3_0.png",
+  "width": 1527,
+  "height": 496
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "406.4",
+  "panel": 0,
+  "caption": "Landings at the Top of Curb Ramps",
+  "page": 131,
+  "file": "ada_406_4_0.png",
+  "width": 1443,
+  "height": 600
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "406.6",
+  "panel": 0,
+  "caption": "Diagonal or Corner Type Curb Ramps",
+  "page": 131,
+  "file": "ada_406_6_0.png",
+  "width": 1527,
+  "height": 701
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "406.7",
+  "panel": 0,
+  "caption": "Islands in Crossings",
+  "page": 132,
+  "file": "ada_406_7_0.png",
+  "width": 1527,
+  "height": 837
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.2.2.2",
+  "panel": 0,
+  "caption": "Visible Hall Signals",
+  "page": 134,
+  "file": "ada_407_2_2_2_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.2.3.1",
+  "panel": 0,
+  "caption": "Floor Designations on Jambs of Elevator Hoistway Entrances",
+  "page": 135,
+  "file": "ada_407_2_3_1_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.2.3.2",
+  "panel": 0,
+  "caption": "Car Designations on Jambs of Destination-Oriented Elevator Hoistway Entrances",
+  "page": 136,
+  "file": "ada_407_2_3_2_0.png",
+  "width": 1527,
+  "height": 848
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.4.1",
+  "panel": 0,
+  "caption": "Elevator Car Dimensions",
+  "page": 138,
+  "file": "ada_407_4_1_0.png",
+  "width": 1264,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.4.1",
+  "panel": 1,
+  "caption": "Elevator Car Dimensions",
+  "page": 138,
+  "file": "ada_407_4_1_1.png",
+  "width": 1251,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.4.1",
+  "panel": 2,
+  "caption": "Elevator Car Dimensions",
+  "page": 138,
+  "file": "ada_407_4_1_2.png",
+  "width": 1184,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.4.1",
+  "panel": 3,
+  "caption": "Elevator Car Dimensions",
+  "page": 138,
+  "file": "ada_407_4_1_3.png",
+  "width": 1230,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "407.4.1",
+  "panel": 4,
+  "caption": "Elevator Car Dimensions",
+  "page": 139,
+  "file": "ada_407_4_1_4.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "408.4.1",
+  "panel": 0,
+  "caption": "Limited-Use/Limited-Application (LULA) Elevator Car Dimensions",
+  "page": 143,
+  "file": "ada_408_4_1_0.png",
+  "width": 1192,
+  "height": 961
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "408.4.1",
+  "panel": 1,
+  "caption": "Limited-Use/Limited-Application (LULA) Elevator Car Dimensions",
+  "page": 143,
+  "file": "ada_408_4_1_1.png",
+  "width": 1261,
+  "height": 961
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "408.4.1",
+  "panel": 2,
+  "caption": "Limited-Use/Limited-Application (LULA) Elevator Car Dimensions",
+  "page": 144,
+  "file": "ada_408_4_1_2.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "409.4.6.2",
+  "panel": 0,
+  "caption": "Location of Private Residence Elevator Control Panel",
+  "page": 146,
+  "file": "ada_409_4_6_2_0.png",
+  "width": 1457,
+  "height": 667
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "410.6",
+  "panel": 0,
+  "caption": "Platform Lift Doors and Gates",
+  "page": 148,
+  "file": "ada_410_6_0.png",
+  "width": 1449,
+  "height": 678
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "502.2",
+  "panel": 0,
+  "caption": "Vehicle Parking Spaces",
+  "page": 150,
+  "file": "ada_502_2_0.png",
+  "width": 1341,
+  "height": 779
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "502.3",
+  "panel": 0,
+  "caption": "Parking Space Access Aisle",
+  "page": 151,
+  "file": "ada_502_3_0.png",
+  "width": 1303,
+  "height": 680
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "503.3",
+  "panel": 0,
+  "caption": "Passenger Loading Zone Access Aisle",
+  "page": 153,
+  "file": "ada_503_3_0.png",
+  "width": 1447,
+  "height": 552
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "504.5",
+  "panel": 0,
+  "caption": "Stair Nosings",
+  "page": 154,
+  "file": "ada_504_5_0.png",
+  "width": 1527,
+  "height": 688
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.4",
+  "panel": 0,
+  "caption": "Handrail Height",
+  "page": 155,
+  "file": "ada_505_4_0.png",
+  "width": 1527,
+  "height": 681
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.5",
+  "panel": 0,
+  "caption": "Handrail Clearance",
+  "page": 156,
+  "file": "ada_505_5_0.png",
+  "width": 986,
+  "height": 295
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.6",
+  "panel": 0,
+  "caption": "Horizontal Projections Below Gripping Surface",
+  "page": 156,
+  "file": "ada_505_6_0.png",
+  "width": 986,
+  "height": 270
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.7.2",
+  "panel": 0,
+  "caption": "Handrail Non-Circular Cross Section",
+  "page": 157,
+  "file": "ada_505_7_2_0.png",
+  "width": 1479,
+  "height": 591
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.10.1",
+  "panel": 0,
+  "caption": "Top and Bottom Handrail Extension at Ramps",
+  "page": 158,
+  "file": "ada_505_10_1_0.png",
+  "width": 1439,
+  "height": 525
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.10.2",
+  "panel": 0,
+  "caption": "Top Handrail Extension at Stairs",
+  "page": 158,
+  "file": "ada_505_10_2_0.png",
+  "width": 1246,
+  "height": 566
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "505.10.3",
+  "panel": 0,
+  "caption": "Bottom Handrail Extension at Stairs",
+  "page": 159,
+  "file": "ada_505_10_3_0.png",
+  "width": 1296,
+  "height": 559
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "602.5",
+  "panel": 0,
+  "caption": "Drinking Fountain Spout Location",
+  "page": 160,
+  "file": "ada_602_5_0.png",
+  "width": 1453,
+  "height": 501
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.2",
+  "panel": 0,
+  "caption": "Water Closet Location",
+  "page": 162,
+  "file": "ada_604_2_0.png",
+  "width": 1210,
+  "height": 625
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.3.1",
+  "panel": 0,
+  "caption": "Size of Clearance at Water Closets",
+  "page": 163,
+  "file": "ada_604_3_1_0.png",
+  "width": 1169,
+  "height": 569
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.3.2",
+  "panel": 0,
+  "caption": "(Exception)",
+  "page": 163,
+  "file": "ada_604_3_2_0.png",
+  "width": 896,
+  "height": 603
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.5.1",
+  "panel": 0,
+  "caption": "Side Wall Grab Bar at Water Closets",
+  "page": 164,
+  "file": "ada_604_5_1_0.png",
+  "width": 955,
+  "height": 600
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.5.2",
+  "panel": 0,
+  "caption": "Rear Wall Grab Bar at Water Closets",
+  "page": 165,
+  "file": "ada_604_5_2_0.png",
+  "width": 955,
+  "height": 600
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.7",
+  "panel": 0,
+  "caption": "Dispenser Outlet Location",
+  "page": 166,
+  "file": "ada_604_7_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.8.1.1",
+  "panel": 0,
+  "caption": "Size of Wheelchair Accessible Toilet Compartment",
+  "page": 167,
+  "file": "ada_604_8_1_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.8.1.2",
+  "panel": 0,
+  "caption": "Wheelchair Accessible Toilet Compartment Doors",
+  "page": 167,
+  "file": "ada_604_8_1_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.8.1.4",
+  "panel": 0,
+  "caption": "Wheelchair Accessible Toilet Compartment Toe Clearance",
+  "page": 168,
+  "file": "ada_604_8_1_4_0.png",
+  "width": 1527,
+  "height": 734
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "604.8.2",
+  "panel": 0,
+  "caption": "Ambulatory Accessible Toilet Compartment",
+  "page": 169,
+  "file": "ada_604_8_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "605.2",
+  "panel": 0,
+  "caption": "Height and Depth of Urinals",
+  "page": 171,
+  "file": "ada_605_2_0.png",
+  "width": 1527,
+  "height": 636
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "607.2",
+  "panel": 0,
+  "caption": "Clearance for Bathtubs",
+  "page": 173,
+  "file": "ada_607_2_0.png",
+  "width": 1527,
+  "height": 652
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "607.4.1",
+  "panel": 0,
+  "caption": "Grab Bars for Bathtubs with Permanent Seats",
+  "page": 174,
+  "file": "ada_607_4_1_0.png",
+  "width": 1527,
+  "height": 432
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "607.4.2",
+  "panel": 0,
+  "caption": "Grab Bars for Bathtubs with Removable In-Tub Seats",
+  "page": 174,
+  "file": "ada_607_4_2_0.png",
+  "width": 1527,
+  "height": 544
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "607.5",
+  "panel": 0,
+  "caption": "Bathtub Control Location",
+  "page": 175,
+  "file": "ada_607_5_0.png",
+  "width": 920,
+  "height": 579
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.2.1",
+  "panel": 0,
+  "caption": "Transfer Type Shower Compartment Size and Clearance",
+  "page": 176,
+  "file": "ada_608_2_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.2.2",
+  "panel": 0,
+  "caption": "Standard Roll-In Type Shower Compartment Size and Clearance",
+  "page": 177,
+  "file": "ada_608_2_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.2.3",
+  "panel": 0,
+  "caption": "Alternate Roll-In Type Shower Compartment Size and Clearance",
+  "page": 177,
+  "file": "ada_608_2_3_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.3.1",
+  "panel": 0,
+  "caption": "Grab Bars for Transfer Type Showers",
+  "page": 178,
+  "file": "ada_608_3_1_0.png",
+  "width": 682,
+  "height": 429
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.3.2",
+  "panel": 0,
+  "caption": "Grab Bars for Standard Roll-In Type Showers",
+  "page": 178,
+  "file": "ada_608_3_2_0.png",
+  "width": 1527,
+  "height": 487
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.3.3",
+  "panel": 0,
+  "caption": "Grab Bars for Alternate Roll-In Type Showers",
+  "page": 179,
+  "file": "ada_608_3_3_0.png",
+  "width": 716,
+  "height": 450
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.5.1",
+  "panel": 0,
+  "caption": "Transfer Type Shower Compartment Control Location",
+  "page": 179,
+  "file": "ada_608_5_1_0.png",
+  "width": 920,
+  "height": 579
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.5.2",
+  "panel": 0,
+  "caption": "Standard Roll-In Type Shower Compartment Control Location",
+  "page": 180,
+  "file": "ada_608_5_2_0.png",
+  "width": 1527,
+  "height": 752
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "608.5.3",
+  "panel": 0,
+  "caption": "Alternate Roll-In Type Shower Compartment Control Location",
+  "page": 181,
+  "file": "ada_608_5_3_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "609.2.2",
+  "panel": 0,
+  "caption": "Grab Bar Non-Circular Cross Section",
+  "page": 182,
+  "file": "ada_609_2_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "609.3",
+  "panel": 0,
+  "caption": "Spacing of Grab Bars",
+  "page": 183,
+  "file": "ada_609_3_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "610.2",
+  "panel": 0,
+  "caption": "Bathtub Seats",
+  "page": 184,
+  "file": "ada_610_2_0.png",
+  "width": 1255,
+  "height": 674
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "610.3",
+  "panel": 0,
+  "caption": "Extent of Seat",
+  "page": 184,
+  "file": "ada_610_3_0.png",
+  "width": 1325,
+  "height": 641
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "610.3.1",
+  "panel": 0,
+  "caption": "Rectangular Shower Seat",
+  "page": 185,
+  "file": "ada_610_3_1_0.png",
+  "width": 1527,
+  "height": 640
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "610.3.2",
+  "panel": 0,
+  "caption": "L-Shaped Shower Seat",
+  "page": 185,
+  "file": "ada_610_3_2_0.png",
+  "width": 1527,
+  "height": 740
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "611.4",
+  "panel": 0,
+  "caption": "Height of Laundry Compartment Opening",
+  "page": 186,
+  "file": "ada_611_4_0.png",
+  "width": 1527,
+  "height": 840
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.2.5",
+  "panel": 0,
+  "caption": "Height of Raised Characters",
+  "page": 188,
+  "file": "ada_703_2_5_0.png",
+  "width": 750,
+  "height": 472
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.3.1",
+  "panel": 0,
+  "caption": "Braille Measurement",
+  "page": 189,
+  "file": "ada_703_3_1_0.png",
+  "width": 1527,
+  "height": 662
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.3.2",
+  "panel": 0,
+  "caption": "Position of Braille",
+  "page": 190,
+  "file": "ada_703_3_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.4.1",
+  "panel": 0,
+  "caption": "Height of Tactile Characters Above Finish Floor or Ground",
+  "page": 190,
+  "file": "ada_703_4_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.4.2",
+  "panel": 0,
+  "caption": "Location of Tactile Signs at Doors",
+  "page": 191,
+  "file": "ada_703_4_2_0.png",
+  "width": 1527,
+  "height": 595
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.6.1",
+  "panel": 0,
+  "caption": "Pictogram Field",
+  "page": 193,
+  "file": "ada_703_6_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.7.2.1",
+  "panel": 0,
+  "caption": "International Symbol of Accessibility",
+  "page": 194,
+  "file": "ada_703_7_2_1_0.png",
+  "width": 682,
+  "height": 429
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.7.2.2",
+  "panel": 0,
+  "caption": "International Symbol of TTY",
+  "page": 194,
+  "file": "ada_703_7_2_2_0.png",
+  "width": 682,
+  "height": 429
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.7.2.3",
+  "panel": 0,
+  "caption": "Volume Control Telephone",
+  "page": 194,
+  "file": "ada_703_7_2_3_0.png",
+  "width": 682,
+  "height": 429
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "703.7.2.4",
+  "panel": 0,
+  "caption": "International Symbol of Access for Hearing Loss",
+  "page": 195,
+  "file": "ada_703_7_2_4_0.png",
+  "width": 682,
+  "height": 429
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "704.2.1.1",
+  "panel": 0,
+  "caption": "Parallel Approach to Telephone",
+  "page": 195,
+  "file": "ada_704_2_1_1_0.png",
+  "width": 1449,
+  "height": 564
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "704.2.1.2",
+  "panel": 0,
+  "caption": "Forward Approach to Telephone",
+  "page": 196,
+  "file": "ada_704_2_1_2_0.png",
+  "width": 785,
+  "height": 494
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "705.1",
+  "panel": 0,
+  "caption": "Size and Spacing of Truncated Domes",
+  "page": 198,
+  "file": "ada_705_1_0.png",
+  "width": 1527,
+  "height": 394
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "707.6.2",
+  "panel": 0,
+  "caption": "Numeric Key Layout",
+  "page": 201,
+  "file": "ada_707_6_2_0.png",
+  "width": 852,
+  "height": 536
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.1.2",
+  "panel": 0,
+  "caption": "Width of Wheelchair Spaces",
+  "page": 203,
+  "file": "ada_802_1_2_0.png",
+  "width": 1527,
+  "height": 659
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.1.3",
+  "panel": 0,
+  "caption": "Depth of Wheelchair Spaces",
+  "page": 204,
+  "file": "ada_802_1_3_0.png",
+  "width": 1527,
+  "height": 690
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.2.1.1",
+  "panel": 0,
+  "caption": "Lines of Sight Over the Heads of Seated Spectators",
+  "page": 205,
+  "file": "ada_802_2_1_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.2.1.2",
+  "panel": 0,
+  "caption": "Lines of Sight Between the Heads of Seated Spectators",
+  "page": 205,
+  "file": "ada_802_2_1_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.2.2.1",
+  "panel": 0,
+  "caption": "Lines of Sight Over the Heads of Standing Spectators",
+  "page": 206,
+  "file": "ada_802_2_2_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "802.2.2.2",
+  "panel": 0,
+  "caption": "Lines of Sight Between the Heads of Standing Spectators",
+  "page": 206,
+  "file": "ada_802_2_2_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "804.2.1",
+  "panel": 0,
+  "caption": "Pass Through Kitchens",
+  "page": 208,
+  "file": "ada_804_2_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "804.2.2",
+  "panel": 0,
+  "caption": "U-Shaped Kitchens",
+  "page": 209,
+  "file": "ada_804_2_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "810.2.2",
+  "panel": 0,
+  "caption": "Dimensions of Bus Boarding and Alighting Areas",
+  "page": 216,
+  "file": "ada_810_2_2_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "810.3",
+  "panel": 0,
+  "caption": "Bus Shelters",
+  "page": 217,
+  "file": "ada_810_3_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "810.10",
+  "panel": 0,
+  "caption": "(Exception)",
+  "page": 219,
+  "file": "ada_810_10_0.png",
+  "width": 1527,
+  "height": 350
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "903.4",
+  "panel": 0,
+  "caption": "Bench Back Support",
+  "page": 223,
+  "file": "ada_903_4_0.png",
+  "width": 1527,
+  "height": 697
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "904.3.2",
+  "panel": 0,
+  "caption": "Check-Out Aisle Counters",
+  "page": 224,
+  "file": "ada_904_3_2_0.png",
+  "width": 887,
+  "height": 558
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "904.4",
+  "panel": 0,
+  "caption": "(Exception)",
+  "page": 225,
+  "file": "ada_904_4_0.png",
+  "width": 1527,
+  "height": 964
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1002.4.4.3",
+  "panel": 0,
+  "caption": "Protrusions in Wheelchair Spaces in Amusement Rides",
+  "page": 229,
+  "file": "ada_1002_4_4_3_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.1",
+  "panel": 0,
+  "caption": "Boat Slip Clearance",
+  "page": 233,
+  "file": "ada_1003_3_1_0.png",
+  "width": 1356,
+  "height": 759
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.1",
+  "panel": 1,
+  "caption": "(Exception 1)",
+  "page": 234,
+  "file": "ada_1003_3_1_1.png",
+  "width": 1527,
+  "height": 654
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.1",
+  "panel": 2,
+  "caption": "(Exception 2)",
+  "page": 234,
+  "file": "ada_1003_3_1_2.png",
+  "width": 955,
+  "height": 367
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.2",
+  "panel": 0,
+  "caption": "Boarding Pier Clearance",
+  "page": 235,
+  "file": "ada_1003_3_2_0.png",
+  "width": 1527,
+  "height": 866
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.2",
+  "panel": 1,
+  "caption": "(Exception 1)",
+  "page": 236,
+  "file": "ada_1003_3_2_1.png",
+  "width": 1487,
+  "height": 633
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1003.3.2",
+  "panel": 2,
+  "caption": "(Exception 2)",
+  "page": 236,
+  "file": "ada_1003_3_2_2.png",
+  "width": 733,
+  "height": 367
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1005.3.2",
+  "panel": 0,
+  "caption": "Extended Ground or Deck Surface at Fishing Piers and Platforms",
+  "page": 238,
+  "file": "ada_1005_3_2_0.png",
+  "width": 1527,
+  "height": 859
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1007.3.2",
+  "panel": 0,
+  "caption": "Golf Club Reach Range Area",
+  "page": 240,
+  "file": "ada_1007_3_2_0.png",
+  "width": 1265,
+  "height": 795
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1008.3.1",
+  "panel": 0,
+  "caption": "Transfer Platforms",
+  "page": 243,
+  "file": "ada_1008_3_1_0.png",
+  "width": 1527,
+  "height": 632
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1008.3.2",
+  "panel": 0,
+  "caption": "Transfer Steps",
+  "page": 244,
+  "file": "ada_1008_3_2_0.png",
+  "width": 1527,
+  "height": 695
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.2.2",
+  "panel": 0,
+  "caption": "Pool Lift Seat Location",
+  "page": 246,
+  "file": "ada_1009_2_2_0.png",
+  "width": 1250,
+  "height": 524
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.2.3",
+  "panel": 0,
+  "caption": "Clear Deck Space at Pool Lifts",
+  "page": 247,
+  "file": "ada_1009_2_3_0.png",
+  "width": 1221,
+  "height": 736
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.2.4",
+  "panel": 0,
+  "caption": "Pool Lift Seat Height",
+  "page": 247,
+  "file": "ada_1009_2_4_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.2.8",
+  "panel": 0,
+  "caption": "Pool Lift Submerged Depth",
+  "page": 248,
+  "file": "ada_1009_2_8_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.3.2",
+  "panel": 0,
+  "caption": "Sloped Entry Submerged Depth",
+  "page": 249,
+  "file": "ada_1009_3_2_0.png",
+  "width": 1527,
+  "height": 343
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.3.3",
+  "panel": 0,
+  "caption": "Handrails for Sloped Entry",
+  "page": 250,
+  "file": "ada_1009_3_3_0.png",
+  "width": 819,
+  "height": 515
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.4.1",
+  "panel": 0,
+  "caption": "Clear Deck Space at Transfer Walls",
+  "page": 250,
+  "file": "ada_1009_4_1_0.png",
+  "width": 1527,
+  "height": 784
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.4.2",
+  "panel": 0,
+  "caption": "Transfer Wall Height",
+  "page": 251,
+  "file": "ada_1009_4_2_0.png",
+  "width": 852,
+  "height": 317
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.4.3",
+  "panel": 0,
+  "caption": "Depth and Length of Transfer Walls",
+  "page": 251,
+  "file": "ada_1009_4_3_0.png",
+  "width": 1527,
+  "height": 718
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.4.5",
+  "panel": 0,
+  "caption": "Grab Bars for Transfer Walls",
+  "page": 252,
+  "file": "ada_1009_4_5_0.png",
+  "width": 1527,
+  "height": 809
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.5.1",
+  "panel": 0,
+  "caption": "Size of Transfer Platform",
+  "page": 252,
+  "file": "ada_1009_5_1_0.png",
+  "width": 1527,
+  "height": 960
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.5.2",
+  "panel": 0,
+  "caption": "Clear Deck Space at Transfer Platform",
+  "page": 253,
+  "file": "ada_1009_5_2_0.png",
+  "width": 1527,
+  "height": 623
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.5.4",
+  "panel": 0,
+  "caption": "Transfer Steps",
+  "page": 253,
+  "file": "ada_1009_5_4_0.png",
+  "width": 1527,
+  "height": 642
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.5.6",
+  "panel": 0,
+  "caption": "Size of Transfer Steps",
+  "page": 254,
+  "file": "ada_1009_5_6_0.png",
+  "width": 1527,
+  "height": 786
+ },
+ {
+  "source": "ADA2010-DOJ",
+  "figure": "1009.5.7",
+  "panel": 0,
+  "caption": "Grab Bars",
+  "page": 254,
+  "file": "ada_1009_5_7_0.png",
+  "width": 1527,
+  "height": 478
+ }
+]

@@ -8,7 +8,7 @@ import re
 import torch
 from PIL import Image
 
-IMG_SIDE = 448  # images are resized to IMG_SIDE x IMG_SIDE before the processor
+IMG_SIDE = 640  # images are letterboxed to IMG_SIDE x IMG_SIDE (never stretched) before the processor
 
 SVG_PROMPT = """Convert this building-code figure into semantic SVG (D2U-SVG).
 Rules:
@@ -27,7 +27,10 @@ QA_SUFFIX = "\nAnswer with only the final answer: a number in mm, yes/no, or a l
 def prep_image(img) -> Image.Image:
     if isinstance(img, str):
         img = Image.open(img)
-    return img.convert("RGB").resize((IMG_SIDE, IMG_SIDE), Image.BICUBIC)
+    if img.size == (IMG_SIDE, IMG_SIDE):
+        return img.convert("RGB")
+    from .real import letterbox
+    return letterbox(img, IMG_SIDE)[0].convert("RGB")
 
 
 def load(model_id="Qwen/Qwen3-VL-2B-Instruct", lora_r=16, lora_vision=False, dtype=torch.bfloat16,
@@ -149,9 +152,16 @@ def parse_answer(text: str, kind: str):
         return None
 
 
-def qa_correct(pred, gold, kind) -> bool:
+def qa_correct(pred, gold, kind, unit="mm") -> bool:
+    """Numbers: mm answers within max(1 %, 5 mm). Inch questions (unit="in") accept the
+    inch value within 0.5 in, or its mm equivalent. Counts must be exact."""
     if pred is None:
         return False
     if kind == "num":
-        return abs(pred - float(gold)) <= max(0.01 * float(gold), 5)
+        g = float(gold)
+        if unit == "in":
+            return abs(pred - g) <= 0.5 or abs(pred - g * 25.4) <= max(0.01 * g * 25.4, 5)
+        if unit == "count" or g < 10:
+            return pred == g
+        return abs(pred - g) <= max(0.01 * g, 5)
     return str(pred).lower() == str(gold).lower()

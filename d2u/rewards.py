@@ -4,8 +4,8 @@
 r_format    yes          XML parses, schema + hacking guards pass  (gate)
 r_render    yes          ink-overlay F-score between render(pred) and the INPUT image
 r_dimcons   yes          each dimension is internally consistent: written text ==
-                         data-value, value ~= geometric length x scale, and the
-                         dimension line spans the anchors it claims to measure
+                         data-value (gate per dimension), value ~= geometric length x
+                         scale, and the dimension line spans the anchors it claims
 r_value     no (GT)      the set of written values matches the ground truth
 r_bind      no (GT)      each GT dimension is bound to the right element class and
                          the right point (edge vs centerline, etc.)
@@ -24,6 +24,7 @@ recall 0 -> reward 0; a page-filling scribble has precision ~0 -> reward ~0.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -73,6 +74,23 @@ def _num(t):
         return None
 
 
+_NUMS = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _text_matches(k) -> bool:
+    """Does what is written agree with data-value (mm)? Accepts mm, or inches (x 25.4)
+    as in ADA's 'inches over millimetres' convention. 'var' dimensions (X < 80) pass."""
+    if k.qual == "var":
+        return bool(k.text)
+    if k.value is None or not k.text:
+        return False
+    nums = [float(n) for t in (k.text, k.text2) if t for n in _NUMS.findall(t)]
+    if not nums:
+        return False
+    v = k.value
+    return any(abs(n - v) <= max(1.0, 0.005 * v) or abs(n * 25.4 - v) <= max(13.0, 0.02 * v) for n in nums)
+
+
 def _span_along(line, p, q):
     """Distance between projections of p and q onto the dim-line direction."""
     x1, y1, x2, y2 = line
@@ -92,16 +110,18 @@ def dimcons_reward(pred: Drawing, mm_per_unit: float | None = None, rel_tol=0.05
         mm_per_unit = float(np.median(implied)) if implied else None
     out = []
     for k, L in zip(dims, lengths):
-        text_ok = k.value is not None and _num(k.text) == k.value
-        if pred.not_to_scale or mm_per_unit is None:
+        text_ok = _text_matches(k)
+        tol = rel_tol if k.qual in (None, "") else 0.20   # min/max/range figures are only roughly to scale
+        if pred.not_to_scale or mm_per_unit is None or k.qual == "var":
             scale_ok = True
         else:
-            scale_ok = bool(k.value and L > 1 and abs(k.value / L / mm_per_unit - 1) <= rel_tol)
+            scale_ok = bool(k.value and L > 1 and abs(k.value / L / mm_per_unit - 1) <= tol)
         _, a = pred.resolve(k.ref_from)
         _, b = pred.resolve(k.ref_to)
         align_ok = a is not None and b is not None and abs(_span_along(k.line, a, b) - L) <= align_tol
         out.append(dict(id=k.id, value=k.value, text_ok=text_ok, scale_ok=scale_ok, align_ok=align_ok))
-    score = float(np.mean([(d["text_ok"] + d["scale_ok"] + d["align_ok"]) / 3 for d in out]))
+    # a dimension whose written text disagrees with its data-value is wrong as a whole
+    score = float(np.mean([d["text_ok"] * (d["scale_ok"] + d["align_ok"]) / 2 for d in out]))
     return score, out
 
 

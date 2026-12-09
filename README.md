@@ -27,7 +27,7 @@ flowchart LR
 
 | # | notebook | runtime | GPU | output |
 |---|---|---|---|---|
-| 01 | [synthetic data](notebooks/01_synthetic_data.ipynb) | ~1 min | no | `data/<split>/` images + GT SVG + QA |
+| 01 | [data: hard synthetic + real ADA/BCA](notebooks/01_synthetic_data.ipynb) | ~3 min | no | `data/<split>/` images + GT SVG + QA |
 | 02 | [reward sanity checks](notebooks/02_rewards_sanity.ipynb) | ~1 min | no | perturbation heatmap, hacking-guard checks |
 | 03 | [zero-shot baseline + SFT warm-up](notebooks/03_baseline_and_sft.ipynb) | ~1 h (A100) | yes | `runs/base`, `runs/sft/adapter` |
 | 04 | [GRPO with verifiable rewards](notebooks/04_grpo.ipynb) | ~2 h per run (A100) | yes | `runs/<experiment>/` curves, samples, adapter |
@@ -55,7 +55,7 @@ D2U_SMOKE=1 D2U_MODEL=/tmp/tiny/qwen3 jupyter nbconvert --execute notebooks/0*.i
 ## The proxy task: D2U-SVG
 
 A deliberately small SVG dialect (`d2u/schema.py`): `rect/line/circle/polyline` with a semantic `class`
-(`wall`, `clear-floor-space`, `door`, `toilet`, `centerline`, `grab-bar`, …) and dimensions as
+(`wall`, `clear-floor-space`, `door`, `toilet`, `centerline`, `handrail`, `wheelchair`, `vehicle`, `leader`, …) and dimensions as
 
 ```xml
 <g class="dim" data-value="455" data-from="sw#tr" data-to="cl#p1">
@@ -63,6 +63,9 @@ A deliberately small SVG dialect (`d2u/schema.py`): `rect/line/circle/polyline` 
 </g>
 ```
 
+Hard figures add `data-qual` (min / max / range / var), `data-upper` for ranges, and a second text line for ADA's
+millimetres under inches; `data-value` is always mm. Symbols (wheelchair, vehicle, person, lavatory) are stored as a
+semantic box and drawn by the renderer, so the SVG stays short.
 `data-from/data-to` name *what* is measured (`element#anchor`). The renderer (`d2u/render.py`) derives all styling from
 semantics and draws extension lines from those references, so a wrong binding is visible in the overlay.
 
@@ -82,17 +85,39 @@ computed on real ADA figures that have no ground-truth SVG.
 
 ![perturbation heatmap](docs/figures/perturbation_heatmap.png)
 
-Notebook 02 shows the key motivation: a **wrong binding** barely changes the render reward (0.98 vs 0.99),
+Notebook 02 shows the key motivation: a **wrong binding** barely changes the render reward (0.97 vs 0.98 for the ground truth),
 so pixel rewards alone cannot teach *what* a dimension measures. The `bind` and `dimcons` terms do.
 
-## Data (`d2u/synth.py`)
+## Data
 
 ![gallery](docs/figures/gallery.png)
 
-Five ADA-style families (clear floor space 305.3, door maneuvering clearance 404.2, water-closet centerline 604.2,
-ramp 405.2, grab bar 604.5). Values are sampled so about half the figures violate the rule, so prior-driven answers
-score about 50 %. Splits: `train` (2000), `val`, `test_id`, `test_ood_style` (heavier lines, larger font, blur, noise),
-`test_ood_family` (grab bars, never trained on).
+| source | format | size | ground truth | role |
+|---|---|---|---|---|
+| synthetic easy (`d2u/synth.py`) | generated | unlimited | full D2U-SVG + QA | warm-up, sanity checks |
+| synthetic hard (`d2u/synth_hard.py`) | generated, ADA drawing conventions | unlimited | full D2U-SVG + QA | SFT + RL, ID / OOD-style / held-out-family tests |
+| ADA 2010 Standards (DOJ PDF) | raster | 133 figures, 158 panels (`data/real/ada/`) | no SVG; 40 hand-written QA (`data/real/ada_qa.json`) | real transfer test, label-free rewards |
+| Singapore BCA Code on Accessibility 2025 | vector PDF | 81 figures (extracted at runtime) | shapes, text positions and written numbers extracted automatically; 8 hand-written QA | real transfer test, `value` reward GT |
+
+**What cannot get ground truth automatically:** element classes and dimension bindings on real figures. ADA figures
+are raster, so even their geometry would need manual tracing; BCA figures give exact geometry and text, but which
+line is a wall and which point a dimension attaches to needs human labels. Some BCA text is stored as outlines, so
+the text extraction is incomplete.
+
+**Hard synthetic families**, each modelled on real ADA figures: `wc_multiview` (604.2 + 604.5.1 + 609.4, plan and
+elevation on one sheet, centerline vs bowl-edge datum), `door_panels` (404.2.4.1, lettered pull/push panels in random
+order, different units per panel), `parking` (502, vehicles, stippled aisle, counting), `reach` (308.2.2, conditional
+rule), `ramp_elev` (405 + 505.10.1, elevation + plan, sometimes NOT TO SCALE with an exaggerated slope), and held-out
+`alcove` (305.7). They follow ADA conventions: inches over millimetres, vertical text, leaders for short dimensions,
+solid poché walls, wheelchair and vehicle symbols, general notes. Compliance labels are balanced (about 50 % yes).
+
+**Splits:** `train` (3000, half easy half hard), `val`, `test_easy`, `test_hard`, `test_ood_style` (scanned look),
+`test_ood_family` (alcoves), `real_ada`, `real_bca`.
+
+**Licences:** ADA 2010 Standards are a U.S. federal work (public domain), so the crops are committed. BCA figures are
+© BCA Singapore and are not committed; notebook 01 extracts them from the PDF at runtime.
+
+![BCA auto GT](docs/figures/bca_autogt.png)
 
 ## Reading results (for humans and for Claude)
 
@@ -103,14 +128,16 @@ To discuss a run, share its `REPORT.md` (+ `figures/`).
 ## Status and next steps
 
 This is a proof of concept. Known gaps before a paper-grade experiment:
-- real figures: semi-automatic GT SVG from the vector BCA figures; label-free rewards on raster ADA figures;
+- real figures: manual class/binding labels for a subset of BCA figures (geometry and text are already extracted); RL on raster ADA figures with label-free rewards;
+- more hand-written QA on real figures (now 40 ADA + 8 BCA items);
 - external transfer sets (e.g. DrawingVQA, ArchPlanVQA, DesignQA rule compliance);
 - faster rollouts (vLLM) to afford more GRPO steps and seeds; multiple seeds per condition;
 - reward ablations beyond `render` vs `full` (drop `bind`, drop `dimcons`).
 
 ## Layout
 ```
-d2u/        schema.py render.py synth.py rewards.py perturb.py vlm.py train.py viz.py logger.py stats.py
+d2u/        schema.py render.py synth.py synth_hard.py real.py rewards.py perturb.py vlm.py train.py viz.py logger.py stats.py
+data/real/  ADA crops (public domain) + hand-written QA for ADA and BCA figures
 notebooks/  01–05 (generated from tools/build_notebooks.py)
 tests/      unit tests + tiny-model smoke test
 tools/      notebook builder, tiny Qwen-VL builder

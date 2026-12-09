@@ -49,11 +49,23 @@ ELEMENT_CLASSES = {
     "grab-bar",           # line (thick)
     "centerline",         # line (dash-dot)
     "outline",            # generic line/rect/polyline
+    # v1 (hard figures): elevations, clutter, annotation
+    "floor",              # line, heavy ground line in elevations
+    "toilet-elev",        # rect, water closet seen from the side
+    "lavatory",           # rect, drawn as basin icon
+    "counter",            # rect, solid shelf / obstruction
+    "handrail",           # line or polyline
+    "vehicle",            # rect, drawn as car icon
+    "wheelchair",         # rect, drawn as wheelchair icon (plan or elevation)
+    "person",             # rect, drawn as standing figure (elevation)
+    "access-aisle",       # rect, stippled
+    "leader",             # polyline from a note/dimension text to its target
+    "approach-arrow",     # line, drawn as a hollow arrow
 }
 ALLOWED_TAGS = {"svg", "g", "line", "rect", "circle", "polyline", "text"}
 ALLOWED_ATTRS = {
     "svg": {"viewBox", "width", "height", "xmlns", "data-not-to-scale"},
-    "g": {"id", "class", "data-value", "data-from", "data-to"},
+    "g": {"id", "class", "data-value", "data-from", "data-to", "data-qual", "data-upper"},
     "line": {"id", "class", "x1", "y1", "x2", "y2"},
     "rect": {"id", "class", "x", "y", "width", "height"},
     "circle": {"id", "class", "cx", "cy", "r"},
@@ -69,8 +81,8 @@ ANCHORS = {
 
 # Hacking guards (see notebooks/02): anything beyond these is rejected.
 LIMITS = dict(
-    max_chars=8000,
-    max_elements=150,
+    max_chars=12000,
+    max_elements=200,
     max_polyline_points=40,
     max_text_len=40,
     coord_margin=0.15,  # coords must stay within viewBox +/- 15 %
@@ -108,12 +120,16 @@ class Shape:
 @dataclass
 class Dim:
     id: str | None
-    value: float | None       # data-value
-    text: str | None          # what is written
+    value: float | None       # data-value, always in mm (lower bound for ranges)
+    text: str | None          # what is written (primary line, e.g. "17 min", "16-18", "X < 80")
     line: tuple | None        # (x1, y1, x2, y2)
     text_xy: tuple | None
     ref_from: str | None      # "elemid#anchor"
     ref_to: str | None
+    qual: str | None = None   # None | "min" | "max" | "range" | "var"
+    upper: float | None = None  # mm, for ranges
+    text2: str | None = None  # optional second line (ADA: millimetres under inches)
+    text2_xy: tuple | None = None
 
 
 @dataclass
@@ -224,6 +240,14 @@ def parse(svg: str, strict: bool = True) -> Drawing:
                     dv = ch.get("data-value")
                     if dv is not None and _NUM.match(dv.strip()):
                         dim.value = float(dv)
+                    q = ch.get("data-qual")
+                    if q is not None:
+                        if q not in ("min", "max", "range", "var"):
+                            raise SchemaError(f"bad data-qual {q!r}")
+                        dim.qual = q
+                    du = ch.get("data-upper")
+                    if du is not None and _NUM.match(du.strip()):
+                        dim.upper = float(du)
                     visit(ch, in_dim=dim)
                     d.dims.append(dim)
                 else:
@@ -237,7 +261,12 @@ def parse(svg: str, strict: bool = True) -> Drawing:
                 x, y = _f(ch, "x"), _f(ch, "y")
                 check_xy(x, y)
                 if in_dim is not None:
-                    in_dim.text, in_dim.text_xy = t, (x, y)
+                    if in_dim.text is None:
+                        in_dim.text, in_dim.text_xy = t, (x, y)
+                    elif in_dim.text2 is None:
+                        in_dim.text2, in_dim.text2_xy = t, (x, y)
+                    else:
+                        raise SchemaError("a dim may contain at most two <text>")
                 else:
                     size = float(ch.get("font-size", 14)) if _NUM.match(ch.get("font-size", "14")) else 14.0
                     d.texts.append(Text(cls or "label", t, (x, y), min(max(size, 6), 40)))
@@ -245,7 +274,7 @@ def parse(svg: str, strict: bool = True) -> Drawing:
 
             if in_dim is not None:
                 if ch.tag != "line":
-                    raise SchemaError("a dim may contain one <line> and one <text>")
+                    raise SchemaError("a dim may contain one <line> and up to two <text>")
                 x1, y1, x2, y2 = (_f(ch, k) for k in ("x1", "y1", "x2", "y2"))
                 check_xy(x1, y1); check_xy(x2, y2)
                 in_dim.line = (x1, y1, x2, y2)
@@ -293,6 +322,10 @@ def _n(v):
     return str(int(round(v)))
 
 
+def _esc(t):
+    return (t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def to_svg(d: Drawing) -> str:
     out = [f'<svg viewBox="0 0 {_n(d.width)} {_n(d.height)}"' + (' data-not-to-scale="true"' if d.not_to_scale else "") + ">"]
     for s in d.shapes:
@@ -308,14 +341,17 @@ def to_svg(d: Drawing) -> str:
             pts = " ".join(f"{_n(x)},{_n(y)}" for x, y in g["points"])
             out.append(f'<polyline{a} class="{s.cls}" points="{pts}"/>')
     for t in d.texts:
-        out.append(f'<text class="{t.cls}" x="{_n(t.xy[0])}" y="{_n(t.xy[1])}">{t.text}</text>')
+        fs = f' font-size="{_n(t.size)}"' if t.size and round(t.size) != 14 else ""
+        out.append(f'<text class="{t.cls}" x="{_n(t.xy[0])}" y="{_n(t.xy[1])}"{fs}>{_esc(t.text)}</text>')
     for k in d.dims:
         a = f' id="{k.id}"' if k.id else ""
         x1, y1, x2, y2 = k.line
+        q = (f' data-qual="{k.qual}"' if k.qual else "") + (f' data-upper="{_n(k.upper)}"' if k.upper is not None else "")
+        t2 = f'<text x="{_n(k.text2_xy[0])}" y="{_n(k.text2_xy[1])}">{_esc(k.text2)}</text>' if k.text2 else ""
         out.append(
-            f'<g{a} class="dim" data-value="{_n(k.value)}" data-from="{k.ref_from}" data-to="{k.ref_to}">'
+            f'<g{a} class="dim" data-value="{_n(k.value)}"{q} data-from="{k.ref_from}" data-to="{k.ref_to}">'
             f'<line x1="{_n(x1)}" y1="{_n(y1)}" x2="{_n(x2)}" y2="{_n(y2)}"/>'
-            f'<text x="{_n(k.text_xy[0])}" y="{_n(k.text_xy[1])}">{k.text}</text></g>'
+            f'<text x="{_n(k.text_xy[0])}" y="{_n(k.text_xy[1])}">{_esc(k.text)}</text>{t2}</g>'
         )
     out.append("</svg>")
     return "\n".join(out)

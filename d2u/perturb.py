@@ -36,7 +36,10 @@ def wrong_value(svg, factor=1.25):
 
 def text_value_mismatch(svg):
     def f(d):
-        d.dims[0].text = str(int(d.dims[0].value) + 100)
+        k = d.dims[0]
+        k.text = str(int(k.value) + 100)
+        if k.text2:
+            k.text2 = str(int(k.value) + 180)
     return _edit(svg, f)
 
 

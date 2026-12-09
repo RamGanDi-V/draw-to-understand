@@ -21,7 +21,12 @@ from .rewards import DEFAULT_WEIGHTS, score
 
 
 def _img(rec):
-    return Image.open(rec["image_abspath"]).convert("L")
+    """Grayscale, letterboxed to the 512 reward frame (real figures are not square)."""
+    im = Image.open(rec["image_abspath"]).convert("L")
+    if im.size[0] != im.size[1]:
+        from .real import letterbox
+        im = letterbox(im, 512)[0]
+    return im
 
 
 def slice_enc(enc, i, j, B):
@@ -49,7 +54,7 @@ class SFTConfig:
     batch_size: int = 4
     grad_accum: int = 2
     lr: float = 2e-4
-    max_target_tokens: int = 1000
+    max_target_tokens: int = 1400
     log_every: int = 10
     seed: int = 0
 
@@ -94,7 +99,7 @@ class GRPOConfig:
     group_size: int = 8                 # G completions per prompt
     temperature: float = 1.0
     top_p: float = 1.0
-    max_new_tokens: int = 900
+    max_new_tokens: int = 1200
     lr: float = 1e-5
     beta: float = 0.0                   # KL to the frozen start policy (0 = off)
     adv_norm: str = "std"               # "std" (GRPO) or "none" (Dr. GRPO)
@@ -106,7 +111,7 @@ class GRPOConfig:
 
 def _qa_reward(rec_qa, completion):
     pred = vlm.parse_answer(completion, rec_qa["kind"])
-    return float(vlm.qa_correct(pred, rec_qa["a"], rec_qa["kind"]))
+    return float(vlm.qa_correct(pred, rec_qa["a"], rec_qa["kind"], rec_qa.get("unit", "mm")))
 
 
 def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg", on_samples=None):
@@ -197,7 +202,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
 # ---------------------------------------------------------------------------
 # Evaluation
 # ---------------------------------------------------------------------------
-def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=900, weights="full"):
+def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="full"):
     """Greedy image->SVG on recs. Returns list of per-sample dicts (with completion)."""
     out = []
     for i in range(0, len(recs), batch_size):
@@ -222,7 +227,8 @@ def eval_qa(model, proc, recs, batch_size=16, max_new_tokens=24):
         for (r, q), t in zip(b, texts):
             p = vlm.parse_answer(t, q["kind"])
             out.append(dict(id=r["id"], family=r["family"], type=q["type"], kind=q["kind"], q=q["q"],
-                            gold=q["a"], answer=t.strip()[:80], correct=vlm.qa_correct(p, q["a"], q["kind"])))
+                            tags=",".join(q.get("tags", [])), gold=q["a"], answer=t.strip()[:80],
+                            correct=vlm.qa_correct(p, q["a"], q["kind"], q.get("unit", "mm"))))
         print(f"[eval_qa] {min(i + batch_size, len(items))}/{len(items)}")
     return out
 

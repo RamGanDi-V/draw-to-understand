@@ -1,0 +1,13 @@
+{
+ "_about": "Hand-written QA on Singapore BCA Code on Accessibility 2025 figures. Images are NOT redistributed: notebook 01 extracts them at runtime from the PDF (d2u.real.extract_bca). Answers checked against the rendered figures by hand (2026-12-09).",
+ "items": [
+  {"file": "bca_fig24.png", "figure": "24", "type": "value", "kind": "num", "tags": ["multi-panel"], "q": "For a one-way swing door (panel a), what is the minimum clear floor space on the pull side, in mm (give one side of the square)?", "a": 1500},
+  {"file": "bca_fig24.png", "figure": "24", "type": "value", "kind": "num", "tags": ["datum", "multi-panel"], "q": "For a one-way swing door (panel a), what minimum clear space is required beyond the leading edge of the door on the pull side, in mm?", "a": 600},
+  {"file": "bca_fig24.png", "figure": "24", "type": "value", "kind": "num", "tags": ["multi-panel"], "q": "For a sliding door (panel c), what is the minimum clear space beside the leading edge of the door, in mm?", "a": 300},
+  {"file": "bca_fig24.png", "figure": "24", "type": "comply", "kind": "yesno", "tags": ["multi-panel"], "q": "A two-way swing door has a 1200 x 1200 mm clear floor space on each side and 300 mm beside the leading edge on each side. Does it meet panel (b)?", "a": "yes"},
+  {"file": "bca_fig25.png", "figure": "25", "type": "value", "kind": "num", "tags": ["datum"], "q": "On the pull side, what is the maximum distance from the leading edge of the door leaf to the surface of the adjacent column or thick wall, in mm?", "a": 150},
+  {"file": "bca_fig25.png", "figure": "25", "type": "value", "kind": "num", "tags": ["datum"], "q": "On the push side, what is the maximum distance from the leading edge of the door leaf to the surface of the adjacent column or thick wall, in mm?", "a": 250},
+  {"file": "bca_fig28.png", "figure": "28", "type": "value", "kind": "num", "tags": ["not-to-scale"], "q": "What is the maximum height of the bottom of the vision panel above the floor, in mm?", "a": 900},
+  {"file": "bca_fig28.png", "figure": "28", "type": "value", "kind": "num", "tags": ["not-to-scale"], "q": "The top of the vision panel must be at least how high above the floor, in mm?", "a": 1500}
+ ]
+}

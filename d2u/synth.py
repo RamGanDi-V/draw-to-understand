@@ -271,13 +271,19 @@ def make_sample(seed: int, family: str | None = None, ood_style=False, nts_prob=
                 mm_per_unit=b.s, meta=meta, qa=qa, style=asdict(style))
 
 
-def build_split(out_dir, n, seed0, families=None, ood_style=False, nts_prob=0.0):
-    """Write images + jsonl. Returns the list of records (without PIL images)."""
+def build_split(out_dir, n, seed0, families=None, ood_style=False, nts_prob=0.0, difficulty="easy"):
+    """Write images + jsonl. Returns the list of records (without PIL images).
+    difficulty: "easy" (v0 families), "hard" (synth_hard families) or "mix" (half/half)."""
+    from .synth_hard import HARD_FAMILIES, HARD_TRAIN, make_hard_sample
     out = Path(out_dir); (out / "images").mkdir(parents=True, exist_ok=True)
     recs = []
     for i in range(n):
         fam = None if families is None else families[i % len(families)]
-        smp = make_sample(seed0 + i, fam, ood_style, nts_prob)
+        hard = (fam in HARD_FAMILIES) if fam else (difficulty == "hard" or (difficulty == "mix" and i % 2 == 1))
+        if hard:
+            smp = make_hard_sample(seed0 + i, fam, ood_style)
+        else:
+            smp = make_sample(seed0 + i, fam, ood_style, nts_prob)
         p = out / "images" / f"{smp['id']}.png"
         smp["image"].save(p)
         rec = {k: v for k, v in smp.items() if k != "image"}
