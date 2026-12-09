@@ -1,0 +1,187 @@
+"""Layered, verifiable rewards for image -> D2U-SVG.
+
+            label-free?  what it checks
+r_format    yes          XML parses, schema + hacking guards pass  (gate)
+r_render    yes          ink-overlay F-score between render(pred) and the INPUT image
+r_dimcons   yes          each dimension is internally consistent: written text ==
+                         data-value, value ~= geometric length x scale, and the
+                         dimension line spans the anchors it claims to measure
+r_value     no (GT)      the set of written values matches the ground truth
+r_bind      no (GT)      each GT dimension is bound to the right element class and
+                         the right point (edge vs centerline, etc.)
+
+"label-free" rewards need only the raster figure, so they can also be computed
+on real ADA/BCA figures that have no ground-truth SVG.
+
+White-background collapse
+-------------------------
+Pixel MSE/SSIM rewards on sparse line drawings are maximised by an almost
+empty canvas (most pixels are white). SymVAE (arXiv 2512.03126) reports this
+collapse and fixes it with normalisation. We avoid it by construction: r_render
+is an F-score over ink pixels only, with a distance tolerance. An empty SVG has
+recall 0 -> reward 0; a page-filling scribble has precision ~0 -> reward ~0.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt
+
+from .render import Style, ink_mask, render
+from .schema import Drawing, SchemaError, extract_svg, parse
+
+DEFAULT_WEIGHTS = {
+    # PoC presets. "full" is the proposed method; the others are ablations.
+    "full":        dict(render=0.35, dimcons=0.20, value=0.20, bind=0.25),
+    "render":      dict(render=1.0),
+    "render+dim":  dict(render=0.5, dimcons=0.25, value=0.25),
+    "label_free":  dict(render=0.6, dimcons=0.4),
+}
+
+
+@dataclass
+class RewardResult:
+    total: float
+    parts: dict = field(default_factory=dict)
+    info: dict = field(default_factory=dict)
+    error: str | None = None
+
+
+# ---------------------------------------------------------------------------
+def render_reward(pred: Drawing, ref_img, tol: float = 3.0):
+    P = ink_mask(render(pred, Style()))
+    ref = ref_img.convert("L")
+    if ref.size != P.shape[::-1]:
+        ref = ref.resize(P.shape[::-1])
+    R = ink_mask(ref)
+    if P.sum() == 0 or R.sum() == 0:
+        return 0.0, dict(precision=0.0, recall=0.0)
+    dR = distance_transform_edt(~R)
+    dP = distance_transform_edt(~P)
+    prec = float((dR[P] <= tol).mean())
+    rec = float((dP[R] <= tol).mean())
+    f = 0.0 if prec + rec == 0 else 2 * prec * rec / (prec + rec)
+    return f, dict(precision=prec, recall=rec)
+
+
+def _num(t):
+    try:
+        return float(str(t).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def _span_along(line, p, q):
+    """Distance between projections of p and q onto the dim-line direction."""
+    x1, y1, x2, y2 = line
+    L = math.hypot(x2 - x1, y2 - y1) or 1e-9
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    return abs((q[0] - p[0]) * ux + (q[1] - p[1]) * uy)
+
+
+def dimcons_reward(pred: Drawing, mm_per_unit: float | None = None, rel_tol=0.05, align_tol=6.0):
+    """Label-free dimension consistency. Returns (score, per-dim details)."""
+    dims = [k for k in pred.dims if k.line is not None]
+    if not dims:
+        return 0.0, []
+    lengths = [math.hypot(k.line[2] - k.line[0], k.line[3] - k.line[1]) for k in dims]
+    implied = [k.value / L for k, L in zip(dims, lengths) if k.value and L > 1]
+    if mm_per_unit is None:
+        mm_per_unit = float(np.median(implied)) if implied else None
+    out = []
+    for k, L in zip(dims, lengths):
+        text_ok = k.value is not None and _num(k.text) == k.value
+        if pred.not_to_scale or mm_per_unit is None:
+            scale_ok = True
+        else:
+            scale_ok = bool(k.value and L > 1 and abs(k.value / L / mm_per_unit - 1) <= rel_tol)
+        _, a = pred.resolve(k.ref_from)
+        _, b = pred.resolve(k.ref_to)
+        align_ok = a is not None and b is not None and abs(_span_along(k.line, a, b) - L) <= align_tol
+        out.append(dict(id=k.id, value=k.value, text_ok=text_ok, scale_ok=scale_ok, align_ok=align_ok))
+    score = float(np.mean([(d["text_ok"] + d["scale_ok"] + d["align_ok"]) / 3 for d in out]))
+    return score, out
+
+
+def _match_values(pred_vals, gt_vals, rel=0.01, abs_mm=5):
+    used, pairs = set(), []
+    for gi, g in enumerate(gt_vals):
+        best = None
+        for pi, p in enumerate(pred_vals):
+            if pi in used or p is None:
+                continue
+            if abs(p - g) <= max(rel * g, abs_mm):
+                best = pi; break
+        if best is not None:
+            used.add(best); pairs.append((gi, best))
+    return pairs
+
+
+def value_reward(pred: Drawing, gt: Drawing):
+    pv = [k.value for k in pred.dims]
+    gv = [k.value for k in gt.dims]
+    pairs = _match_values(pv, gv)
+    if not gv:
+        return 1.0, pairs
+    p = len(pairs) / max(len(pv), 1); r = len(pairs) / len(gv)
+    return (0.0 if p + r == 0 else 2 * p * r / (p + r)), pairs
+
+
+def bind_reward(pred: Drawing, gt: Drawing, pairs, tol=8.0):
+    """For each GT dimension: is the matched predicted dimension attached to
+    the same KIND of element at the same POINT (both ends, order-free)?"""
+    if not gt.dims:
+        return 1.0, []
+    det = []
+    pm = {gi: pi for gi, pi in pairs}
+    for gi, g in enumerate(gt.dims):
+        ends_g = [gt.resolve(g.ref_from), gt.resolve(g.ref_to)]
+        if gi not in pm:
+            det.append(dict(gt=g.id, matched=False, score=0.0)); continue
+        k = pred.dims[pm[gi]]
+        ends_p = [pred.resolve(k.ref_from), pred.resolve(k.ref_to)]
+
+        def end_ok(ge, pe):
+            (gs, gp), (ps, pp) = ge, pe
+            if ps is None or pp is None or gs is None:
+                return 0.0
+            cls_ok = ps.cls == gs.cls
+            pos_ok = math.hypot(pp[0] - gp[0], pp[1] - gp[1]) <= tol
+            return 0.5 * cls_ok + 0.5 * pos_ok
+
+        s1 = end_ok(ends_g[0], ends_p[0]) + end_ok(ends_g[1], ends_p[1])
+        s2 = end_ok(ends_g[0], ends_p[1]) + end_ok(ends_g[1], ends_p[0])
+        sc = max(s1, s2) / 2
+        det.append(dict(gt=g.id, pred=k.id, matched=True, score=sc,
+                        gt_refs=(g.ref_from, g.ref_to), pred_refs=(k.ref_from, k.ref_to)))
+    return float(np.mean([d["score"] for d in det])), det
+
+
+# ---------------------------------------------------------------------------
+def score(completion: str, ref_img, gt_svg: str | None = None, mm_per_unit: float | None = None,
+          weights: dict | str = "full") -> RewardResult:
+    """Score one model completion. `ref_img` is the input raster image."""
+    w = DEFAULT_WEIGHTS[weights] if isinstance(weights, str) else weights
+    svg = extract_svg(completion)
+    if svg is None:
+        return RewardResult(0.0, dict(format=0.0), error="no <svg> block")
+    try:
+        pred = parse(svg)
+    except SchemaError as e:
+        return RewardResult(0.0, dict(format=0.0), error=str(e))
+    parts, info = dict(format=1.0), {}
+    if "render" in w:
+        parts["render"], info["render"] = render_reward(pred, ref_img)
+    if "dimcons" in w:
+        parts["dimcons"], info["dimcons"] = dimcons_reward(pred, mm_per_unit)
+    gt = parse(gt_svg) if gt_svg and ({"value", "bind"} & set(w)) else None
+    if gt is not None:
+        v, pairs = value_reward(pred, gt)
+        if "value" in w:
+            parts["value"] = v
+        if "bind" in w:
+            parts["bind"], info["bind"] = bind_reward(pred, gt, pairs)
+    total = sum(w[k] * parts.get(k, 0.0) for k in w) / sum(w.values())
+    return RewardResult(float(total), parts, info)
