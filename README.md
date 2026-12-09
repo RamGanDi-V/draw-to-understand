@@ -6,31 +6,36 @@ Building-code figures (ADA, Singapore BCA, …) carry requirements that the text
 dimension is measured from, whether a clearance is on the pull side, what the centerline datum is. Current VLMs read
 the *numbers* well but often bind them to the wrong thing. This repository tests one idea:
 
-> Train a small open VLM with RL on a **proxy task** (convert the figure into a *semantic* SVG) using rewards that a
-> program can verify (render overlay, dimension consistency, dimension→element binding), and check whether that makes
-> the model better at **reading** drawings: answering drawing questions and compliance judgements *without* drawing.
+> **Main idea.** While an RL loop pushes a VLM to close the gap between a drawing and the render of the SVG it
+> writes for that drawing, the model has to look at every line, symbol and number. The hypothesis is that this makes
+> it **read** drawings better: answer drawing questions and compliance judgements *without* drawing.
 
-The SVG is the training signal, not the product.
+The SVG is the training signal, not the product. The training reward is just the drawing-render gap
+(ink-overlay F-score, gated by schema validity). It needs no labels, so it also runs on real raster figures.
 
 ```mermaid
 flowchart LR
-  A[parametric ADA-style figures<br/>+ exact GT SVG + QA] --> B[SFT warm-up<br/>image → D2U-SVG]
+  A[hard ADA-style figures<br/>+ real ADA figures] --> B[SFT warm-up<br/>image → D2U-SVG]
   B --> C{GRPO}
-  C -->|render + dimcons + value + bind| D[grpo_full]
-  C -->|render only| E[grpo_render]
-  C -->|QA answer reward| F[grpo_qa]
-  B -->|more SFT, same compute| G[sft_more]
-  D & E & F & G --> H[direct QA transfer test<br/>ID · OOD style · unseen family]
+  C -->|reward = render gap| D[grpo_render]
+  C -->|answer correctness| F[grpo_qa]
+  B -->|more SFT, same updates| G[sft_more]
+  D & F & G --> H[zero-shot QA transfer<br/>synthetic ID/OOD · real ADA · real BCA]
 ```
+
+The decisive comparison is `grpo_render` vs `sft_more` (is it just more training?) vs `grpo_qa` (is direct answer
+RL simply better?), evaluated zero-shot on drawing QA, including real ADA and BCA figures no checkpoint was trained on.
+Extensions: `grpo_render_real` (adds unlabelled real ADA figures to the RL pool, QA figures held out) and
+`grpo_render_dimcons` (ablation with a light dimension-consistency term).
 
 ## Notebooks (run in order, cell by cell)
 
 | # | notebook | runtime | GPU | output |
 |---|---|---|---|---|
 | 01 | [data: hard synthetic + real ADA/BCA](notebooks/01_synthetic_data.ipynb) | ~3 min | no | `data/<split>/` images + GT SVG + QA |
-| 02 | [reward sanity checks](notebooks/02_rewards_sanity.ipynb) | ~1 min | no | perturbation heatmap, hacking-guard checks |
+| 02 | [the render reward: what it sees and misses](notebooks/02_rewards_sanity.ipynb) | ~1 min | no | perturbation heatmap, hacking-guard checks |
 | 03 | [zero-shot baseline + SFT warm-up](notebooks/03_baseline_and_sft.ipynb) | ~1 h (A100) | yes | `runs/base`, `runs/sft/adapter` |
-| 04 | [GRPO with verifiable rewards](notebooks/04_grpo.ipynb) | ~2 h per run (A100) | yes | `runs/<experiment>/` curves, samples, adapter |
+| 04 | [GRPO: closing the drawing-SVG gap](notebooks/04_grpo.ipynb) | ~2–3 h per run (A100) | yes | `runs/<experiment>/` curves, samples, adapter |
 | 05 | [transfer evaluation](notebooks/05_transfer_eval.ipynb) | ~15 min per checkpoint | yes | `runs/eval/REPORT.md` |
 
 Notebooks 01–02 are committed with their outputs. 03–05 need a GPU and are committed clean.
@@ -69,24 +74,27 @@ semantic box and drawn by the renderer, so the SVG stays short.
 `data-from/data-to` name *what* is measured (`element#anchor`). The renderer (`d2u/render.py`) derives all styling from
 semantics and draws extension lines from those references, so a wrong binding is visible in the overlay.
 
-## Rewards (`d2u/rewards.py`)
+## Reward (`d2u/rewards.py`)
 
-| term | needs GT? | checks |
-|---|---|---|
-| `format` (gate) | no | XML parses; whitelisted tags/attributes only; no `<image>`, base64, `style`, `path`, `transform`; size/coordinate limits |
-| `render` | no | ink-pixel F-score (3 px tolerance) between render(prediction) and the **input image** |
-| `dimcons` | no | text == `data-value`; value ≈ length × scale; the dimension line spans the anchors it references |
-| `value` | yes | written numbers match the ground truth (F1) |
-| `bind` | yes | each GT dimension is attached to the right element class and point |
+**Training reward = `format` gate × `render`.**
+
+| term | needs GT? | role | checks |
+|---|---|---|---|
+| `format` | no | gate | XML parses; whitelisted tags/attributes only; no `<image>`, base64, `style`, `path`, `transform`; size/coordinate limits |
+| `render` | no | **reward** | ink-pixel F-score (3 px tolerance) between render(prediction) and the **input image** |
+| `dimcons` | no | ablation only | text == `data-value`; value ≈ length × scale; the dimension line spans the anchors it references |
+| `value` | yes | diagnostic | written numbers match the ground truth (F1) |
+| `bind` | yes | diagnostic | each GT dimension is attached to the right element class and point |
 
 `render` is an F-score over ink, not pixel MSE, which avoids the *white-background collapse* reported by SymVAE
-(arXiv 2512.03126): an empty SVG scores exactly 0. `render` and `dimcons` need only the raster image, so they can be
-computed on real ADA figures that have no ground-truth SVG.
+(arXiv 2512.03126): an empty SVG scores exactly 0.
 
 ![perturbation heatmap](docs/figures/perturbation_heatmap.png)
 
-Notebook 02 shows the key motivation: a **wrong binding** barely changes the render reward (0.97 vs 0.98 for the ground truth),
-so pixel rewards alone cannot teach *what* a dimension measures. The `bind` and `dimcons` terms do.
+Notebook 02 states the limit of the signal openly: the render reward drops for missing or misplaced geometry and for
+every hack, but barely moves for a wrong number or a wrong binding (a few pixels). Whether chasing pixel agreement
+over many figures still teaches the model to read numbers and datums is exactly what notebook 05 measures, and the
+logged `value` / `bind` diagnostics show whether they improve as a side effect.
 
 ## Data
 

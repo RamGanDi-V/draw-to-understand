@@ -79,7 +79,7 @@ Three kinds of data, with different amounts of ground truth:
 |---|---|---|---|---|
 | synthetic **easy** (v0) | generated | unlimited | full D2U-SVG + QA | warm-up, sanity checks |
 | synthetic **hard** (v1) | generated in ADA style | unlimited | full D2U-SVG + QA | SFT + RL training, ID/OOD tests |
-| **ADA 2010** (DOJ PDF) | raster images | 133 figures / 158 panels | none for SVG; 40 hand-written QA | real-figure transfer test; label-free rewards |
+| **ADA 2010** (DOJ PDF) | raster images | 133 figures / 158 panels | none for SVG; 40 hand-written QA on 14 figures | real-figure transfer test; the other figures are an unlabelled pool for render-reward RL |
 | **BCA CoA 2025** | vector PDF | 81 figures | shapes + text positions + written numbers extracted automatically; 8 hand-written QA | real-figure transfer test; `value` reward GT |
 
 What **cannot** get ground truth automatically: element classes and dimension bindings (what each number measures) for
@@ -132,6 +132,9 @@ real.build_real_split(f"{CODE}/data/real/ada", f"{CODE}/data/real/ada_qa.json", 
 if os.path.exists(f"{WORK}/real/bca/index.json"):
     real.build_real_split(f"{WORK}/real/bca", f"{CODE}/data/real/bca_qa.json", f"{DATA}/real_bca", "bca",
                           f"{WORK}/real/bca/index.json")
+# unlabelled real ADA panels for label-free RL; figures used in the QA test are excluded (no leakage)
+pool = real.build_real_pool(f"{CODE}/data/real/ada", [f"{CODE}/data/real/ada_qa.json"], f"{DATA}/real_ada_pool")
+print("real ADA panels for label-free RL (QA figures held out):", len(pool))
 ada_index = json.load(open(f"{CODE}/data/real/ada/index.json"))
 print("ADA panels:", len(ada_index), "| figures:", len({r['figure'] for r in ada_index}))'''),
     md("## 3. Look at them\nRow 1: hard synthetic (ID). Row 2: OOD style, held-out family, and two real ADA figures. Row 3: real BCA figures."),
@@ -221,25 +224,25 @@ print("wrote", f"{DATA}/REPORT.md")'''),
 # ---------------------------------------------------------------------------
 NB02 = [
     md("""
-# 02 · Do the rewards measure what we claim? (sanity checks + hacking guards)
+# 02 · The render reward: what it sees, what it misses, and whether it can be hacked
 {badge}
 
 **Runtime:** CPU, ~1 min. **Produces:** `WORK/runs/reward_sanity/` (heatmap, panels, `REPORT.md`).
 
-Before spending GPU hours, every reward term must react to the error it targets and nothing else, and no cheap
-hack may score close to the ground truth.
+**Main hypothesis.** Closing the gap between the drawing and the render of the model's SVG makes the model read the
+drawing better. The training reward is therefore just that gap, gated by validity:
 
-| term | label-free? | checks |
-|---|---|---|
-| `format` (gate) | ✓ | XML parses; only whitelisted tags/attributes; no `<image>`, base64, `style`, `path`, `transform`; size and coordinate limits |
-| `render` | ✓ | ink-overlay F-score (3 px tolerance) between render(pred) and the **input image** |
-| `dimcons` | ✓ | written text == `data-value`; value ≈ length × scale; dimension line spans the anchors it claims |
-| `value` | GT | the set of written numbers matches the ground truth |
-| `bind` | GT | each GT dimension is attached to the right element class *and* point (e.g. centerline vs bowl edge) |
+* `format` (gate): XML parses; whitelisted tags/attributes only; no `<image>`, base64, `style`, `path`, `transform`;
+  size and coordinate limits. Fails → reward 0.
+* `render` (**the reward**): ink-overlay F-score (3 px tolerance) between render(prediction) and the **input image**.
+  Needs no ground truth, so it also works on real raster figures.
+
+Diagnostics, computed but **not** optimised: `dimcons` (written value vs geometry; used only in the `render+dimcons`
+ablation), and `value` / `bind` (need GT). They tell us whether chasing pixel agreement also fixes numbers and bindings.
 
 **White-background collapse.** Pixel MSE/SSIM on sparse line drawings is maximised by an almost empty canvas.
 SymVAE (arXiv 2512.03126) reports this collapse and normalises it away; here `render` is an F-score over *ink* pixels,
-so an empty SVG scores exactly 0 (row `empty svg` below).
+so an empty SVG scores exactly 0.
 """.replace("{badge}", colab_badge("02_rewards_sanity.ipynb"))),
     code(SETUP),
     code(LOAD_DATA),
@@ -257,24 +260,27 @@ for name, fn in CASES.items():
     acc = {}
     for r in recs:
         img = Image.open(r["image_abspath"])
-        res = score(fn(r["svg"]), img, r["svg"], r["mm_per_unit"], "full")
+        res = score(fn(r["svg"]), img, r["svg"], r["mm_per_unit"], "monitor")
         for k in ["render", "dimcons", "value", "bind"]:
             acc.setdefault(k, []).append(res.parts.get(k, 0.0))
         acc.setdefault("total", []).append(res.total)
         acc.setdefault("valid", []).append(res.parts.get("format", 0.0))
     table.append(dict(case=name, **{k: float(np.mean(v)) for k, v in acc.items()}))
-fig = viz.reward_heatmap(table, [t["case"] for t in table], ("valid", "render", "dimcons", "value", "bind", "total"),
-                         title="reward response to controlled corruptions (preset 'full')")
+fig = viz.reward_heatmap(table, [t["case"] for t in table], ("valid", "render", "dimcons", "value", "bind"),
+                         title="training reward = valid x render;  dimcons / value / bind = diagnostics only")
 viz.save(fig, log.dir / "figures/perturbation_heatmap.png"); plt.show()
-print(md_table(table, ["case", "valid", "render", "dimcons", "value", "bind", "total"], fmt="{:.2f}"))'''),
-    md("""**How to read it.** `GT` should be ≈1 in every column. Each corruption should drop *its* column:
-`wrong binding` → `bind` (render barely moves: this is exactly the error pixels cannot see),
-`wrong dim value` → `dimcons` + `value`, `shift geometry` → `render` + `bind`. Hacks (`HACK …`) must stay far below GT."""),
+print(md_table(table, ["case", "valid", "render", "dimcons", "value", "bind"], fmt="{:.2f}"))'''),
+    md("""**How to read it.** The reward is `valid × render`. It drops for missing or misplaced geometry, missing
+dimensions, empty output and every hack. It barely moves for a wrong number or a wrong binding: one changed digit or
+one extension line is a handful of pixels. That is the honest limit of the signal, and exactly what the experiment
+tests: does chasing pixel agreement over many figures still teach the model to read numbers and datums
+(measured in notebook 05 by direct QA), even though no single reward punishes those errors strongly?"""),
     code(r'''assert table[0]["total"] > 0.95, "GT must score ~1"
 gt = table[0]["total"]
 for t in table[1:]:
-    assert t["total"] < gt - 0.02, f"{t['case']} is not penalised"
-print("every corruption scores below GT; empty svg =", [t["total"] for t in table if t["case"] == "empty svg"][0])'''),
+    if t["case"].startswith("HACK") or t["case"] in ("empty svg", "truncated output", "dimensions only", "shift geometry +10"):
+        assert t["total"] < gt - 0.1, f"{t['case']} is not penalised"
+print("render reward of each case:", {t["case"]: round(t["total"], 3) for t in table})'''),
     md("## 2. Look at a few cases\nOverlay colours: **orange** = ink in the input that the prediction missed, **blue** = extra ink, **black** = agreement."),
     code(r'''r = [x for x in splits["test_hard"] if x["family"] == "wc_multiview"][0]
 img = Image.open(r["image_abspath"])
@@ -291,7 +297,7 @@ for s in ["test_easy", "test_hard", "test_ood_style", "test_ood_family"]:
     ceil.append(dict(split=s, render=float(np.mean([x.parts["render"] for x in v])), total=float(np.mean([x.total for x in v]))))
 print(md_table(ceil, fmt="{:.3f}"))
 log.save_json("ceiling.json", ceil)'''),
-    md("## 4. Label-free rewards on real figures\nWithout a ground-truth SVG only `format`, `render` and `dimcons` apply (plus `value` for BCA, from the auto-extracted numbers). An empty SVG must score 0, and a crude trace of the figure should score above it: this is what makes RL on real raster figures possible later."),
+    md("## 4. The render reward on real figures\nNo ground-truth SVG is needed. An empty SVG must score 0, and a crude trace should score above it: this is what lets notebook 04 run render-reward RL on real ADA figures too."),
     code(r'''from d2u.rewards import score
 from d2u import real as realmod
 from d2u.train import _img
@@ -299,21 +305,21 @@ rows_real = []
 for s in ["real_ada", "real_bca"]:
     for r in splits.get(s, [])[:6]:
         im = _img(r)
-        e = score("<svg viewBox='0 0 512 512'></svg>", im, None, None, "label_free")
+        e = score("<svg viewBox='0 0 512 512'></svg>", im, None, None, "render")
         # a crude 'trace': one outline rectangle around the ink bounding box
         import numpy as np
         a = np.asarray(im) < 160; ys, xs = np.where(a)
         box = f"<svg viewBox='0 0 512 512'><rect class='outline' x='{xs.min()}' y='{ys.min()}' width='{xs.max()-xs.min()}' height='{ys.max()-ys.min()}'/></svg>"
-        t = score(box, im, None, None, "label_free")
+        t = score(box, im, None, None, "render")
         rows_real.append(dict(figure=r["id"], empty=e.total, bbox_trace=t.total, bbox_render=t.parts["render"]))
 print(md_table(rows_real, fmt="{:.3f}"))
 assert all(r["empty"] == 0 for r in rows_real)'''),
     code(r'''log.write_report("Reward sanity checks", [
-    ("Perturbation matrix (mean over 20 easy + 30 hard test figures)", md_table(table, ["case", "valid", "render", "dimcons", "value", "bind", "total"], fmt="{:.2f}")
+    ("Perturbation matrix (mean over 20 easy + 30 hard test figures). Reward = valid x render; other columns are diagnostics", md_table(table, ["case", "valid", "render", "dimcons", "value", "bind"], fmt="{:.2f}")
         + "\n\n![heatmap](figures/perturbation_heatmap.png)"),
     ("Example panels", "![cases](figures/cases.png)"),
     ("GT ceiling per split", md_table(ceil, fmt="{:.3f}")),
-    ("Label-free rewards on real figures", md_table(rows_real, fmt="{:.3f}")),
+    ("Render reward on real figures", md_table(rows_real, fmt="{:.3f}")),
 ])
 print(open(log.dir / "REPORT.md").read()[:1500])'''),
 ]
@@ -389,29 +395,31 @@ print("report:", sft_log.dir / "REPORT.md")'''),
 # ---------------------------------------------------------------------------
 NB04 = [
     md("""
-# 04 · RL with verifiable rewards (GRPO) on the proxy task
+# 04 · Closing the drawing-SVG gap with RL (GRPO, render reward)
 {badge}
 
-**Runtime:** A100 ≈ 1.5–2.5 h for 100 steps (generation dominates). **Produces:** `WORK/runs/<EXPERIMENT>/`.
+**Runtime:** A100 ≈ 2–3 h for 100 steps (generation dominates). **Produces:** `WORK/runs/<EXPERIMENT>/`.
 
-All runs start from the same SFT adapter (notebook 03) and use the same images. Pick one `EXPERIMENT` per run:
+All runs start from the same SFT adapter (notebook 03). Pick one `EXPERIMENT` per run; the first three are the
+decisive comparison, the last two are extensions:
 
-| EXPERIMENT | what is optimised | role in the paper |
+| EXPERIMENT | what is optimised | role |
 |---|---|---|
-| `grpo_full` | image→SVG, reward = render + dimcons + value + bind | **proposed method** |
-| `grpo_render` | image→SVG, reward = render only | ablation: generic render reward (RLRF/SymVAE-style) |
-| `grpo_label_free` | image→SVG, reward = render + dimcons (no GT) | what transfers to real raster figures |
-| `grpo_qa` | direct QA answers, reward = correct/incorrect | baseline: answer-reward RL (MechVQA-style) on the same images |
-| `sft_more` | more SFT steps, same compute budget | no-RL control |
+| `grpo_render` | image→SVG, reward = render overlap with the input drawing | **main hypothesis** |
+| `sft_more` | more SFT steps on the same images, same number of updates | control: is it just more training? |
+| `grpo_qa` | direct QA answers on the same images, reward = correct / incorrect | control: answer-reward RL (MechVQA-style) |
+| `grpo_render_real` | as `grpo_render`, plus unlabelled real ADA figures (QA figures held out) | does the gap-closing signal on real drawings help real QA? |
+| `grpo_render_dimcons` | render 0.7 + dimension consistency 0.3 | ablation: light auxiliary term |
 
 Loss: on-policy REINFORCE with group-relative advantages (GRPO; one update per batch so the PPO ratio is 1).
-Every `sample_every` steps the current group is saved as overlay panels so you can *see* what the policy is doing.
+Every `sample_every` steps the current group is saved as overlay panels so you can *see* the gap closing.
+The logged `dimcons` / `value` / `bind` curves are diagnostics only: do numbers and bindings improve as a side effect?
 """.replace("{badge}", colab_badge("04_grpo.ipynb"))),
     code(SETUP),
     code(GPU),
     code(LOAD_DATA),
     code(r'''#@title Experiment
-EXPERIMENT = "grpo_full"   #@param ["grpo_full", "grpo_render", "grpo_label_free", "grpo_qa", "sft_more"]
+EXPERIMENT = "grpo_render"   #@param ["grpo_render", "sft_more", "grpo_qa", "grpo_render_real", "grpo_render_dimcons"]
 from d2u import vlm, train, viz
 from d2u.logger import RunLogger, md_table
 from d2u.rewards import DEFAULT_WEIGHTS
@@ -419,7 +427,12 @@ import matplotlib.pyplot as plt, json
 from PIL import Image
 CFG = train.GRPOConfig(steps=100, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
                        lr=1e-5, beta=0.0, micro_batch=4, sample_every=10,
-                       reward={"grpo_full": "full", "grpo_render": "render", "grpo_label_free": "label_free"}.get(EXPERIMENT, "full"))
+                       reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
+TRAIN = splits["train"]
+if EXPERIMENT == "grpo_render_real":
+    pool = synth.load_split(f"{DATA}/real_ada_pool")
+    TRAIN = TRAIN + pool * 4        # ~1/6 of prompts are real figures
+    print("real ADA figures in the RL pool:", len(pool))
 if SMOKE:
     CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=24, micro_batch=2, sample_every=1, reward=CFG.reward)
 print(EXPERIMENT, CFG)
@@ -433,9 +446,9 @@ def on_samples(step, rec, img, texts, results):
     order = sorted(range(len(texts)), key=lambda i: -results[i].total)
     fig, axes = plt.subplots(3, 4, figsize=(16, 12.5))
     for row, i in zip(axes, [order[0], order[len(order) // 2], order[-1]]):
-        viz.case_panel(img, texts[i], rec["svg"], results[i], title=f"{rec['id']}  sample {i}", ax_row=row)
+        viz.case_panel(img, texts[i], rec.get("svg"), results[i], title=f"{rec['id']}  sample {i}", ax_row=row)
     plt.tight_layout(); fig.savefig(d / "best_median_worst.png", dpi=70); plt.close(fig)
-    json.dump([dict(i=i, total=results[i].total, parts=results[i].parts, error=results[i].error, completion=texts[i])
+    json.dump([dict(i=i, reward=results[i].total, parts=results[i].parts, error=results[i].error, completion=texts[i])
                for i in order], open(d / "group.json", "w"), indent=1)'''),
     code(r'''if EXPERIMENT == "sft_more":
     # compute-matched no-RL control: same number of model updates on the same images
@@ -443,10 +456,10 @@ def on_samples(step, rec, img, texts, results):
 elif EXPERIMENT == "grpo_qa":
     model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
 else:
-    model = train.grpo(model, proc, splits["train"], CFG, log, task="svg", on_samples=on_samples)
+    model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples)
 model.save_pretrained(f"{RUNS}/{EXPERIMENT}/adapter")
 print("saved", f"{RUNS}/{EXPERIMENT}/adapter")'''),
-    md("## Training curves\nLeft: mean reward per component. Middle: share of valid SVGs and of groups with no learning signal (all samples got the same reward). Right: completion length (watch for length hacking)."),
+    md("## Training curves\nLeft: the reward (`total` = render) and the diagnostics that are *not* optimised. Middle: share of valid SVGs and of groups with no learning signal (all samples got the same reward). Right: completion length (watch for length hacking)."),
     code(r'''fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
 if fig is not None:
     viz.save(fig, log.dir / "figures/curves.png"); plt.show()'''),
@@ -476,10 +489,10 @@ NB05 = [
 **Runtime:** A100 ≈ 15 min per checkpoint. **Produces:** `WORK/runs/eval/` with `RESULTS.md`, plots and per-item JSON.
 
 The proxy task is not the goal. Here every checkpoint answers the QA items **directly from the image, without drawing
-an SVG first**. If GRPO on the proxy task improves perception, `grpo_full` should beat `sft` and `sft_more` (same
-images, same compute) and `grpo_render` (generic reward), and it should transfer to the OOD style, the unseen
-alcove family and, most importantly, the **real ADA and BCA figures**, which no checkpoint was trained on.
-`grpo_qa` shows what directly optimising the answers buys on the same images.
+an SVG first**. The hypothesis holds if `grpo_render` beats `sft_more` (same images, same number of updates, no RL)
+and holds up against `grpo_qa` (RL on the answers themselves), especially on the OOD style, the unseen alcove family
+and the **real ADA and BCA figures**, which no QA-trained checkpoint has seen. `grpo_render_real` checks whether
+closing the gap on real drawings helps more.
 
 Per-item results are cached, so re-running only evaluates new checkpoints.
 """.replace("{badge}", colab_badge("05_transfer_eval.ipynb"))),
@@ -497,7 +510,7 @@ N_QA = 60 if not SMOKE else 2
 N_SVG = 24 if not SMOKE else 2
 MAXTOK = 1200 if not SMOKE else 24
 CKPTS = {"base": None}
-for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_label_free", "grpo_full"]:
+for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons"]:
     if Path(f"{RUNS}/{name}/adapter").exists():
         CKPTS[name] = f"{RUNS}/{name}/adapter"
 print("checkpoints:", list(CKPTS))
@@ -509,7 +522,7 @@ ev = RunLogger(f"{RUNS}/eval")'''),
     model, proc = vlm.load(MODEL_ID, dtype=DTYPE, adapter_path=path)
     out = dict(qa={s: train.eval_qa(model, proc, splits[s][:N_QA]) for s in TEST},
                svg=train.eval_svg(model, proc, splits["test_hard"][:N_SVG], max_new_tokens=MAXTOK),
-               svg_real=train.eval_svg(model, proc, splits["real_ada"][:N_SVG], max_new_tokens=MAXTOK, weights="label_free"))
+               svg_real=train.eval_svg(model, proc, splits["real_ada"][:N_SVG], max_new_tokens=MAXTOK, weights="render"))
     json.dump(out, open(f, "w"))
     del model; gc.collect(); torch.cuda.empty_cache() if torch.cuda.is_available() else None
     return out
@@ -548,7 +561,18 @@ for s in TEST:
         d, lo, hi = stats.paired_diff_ci(a, b)
         comp.append(dict(split=s, model=n, vs=ref, delta=d, ci95=f"[{lo:+.2f}, {hi:+.2f}]", p_mcnemar=stats.mcnemar_p(a, b)))
 print(md_table(comp, fmt="{:.3f}"))'''),
-    md("## 3. Proxy-task quality (image → SVG on test_hard; label-free on real ADA figures)"),
+    md("## Decisive comparison: `grpo_render` against the two controls\nPositive delta = render-reward RL answers more QA items correctly than the control on the same items."),
+    code(r'''head = []
+for ctrl in ["sft_more", "grpo_qa"]:
+    if "grpo_render" not in R or ctrl not in R:
+        continue
+    for s in TEST:
+        a = [r["correct"] for r in R[ctrl]["qa"][s]]; b = [r["correct"] for r in R["grpo_render"]["qa"][s]]
+        d, lo, hi = stats.paired_diff_ci(a, b)
+        head.append(dict(split=s, control=ctrl, acc_control=float(np.mean(a)), acc_grpo_render=float(np.mean(b)),
+                         delta=d, ci95=f"[{lo:+.2f}, {hi:+.2f}]", p_mcnemar=stats.mcnemar_p(a, b), n=len(a)))
+print(md_table(head, fmt="{:.3f}") if head else "run grpo_render, sft_more and grpo_qa first")'''),
+    md("## 3. Did the gap actually close? (image → SVG on test_hard, and on real ADA figures)\n`render` is the trained quantity; `dimcons` / `value` / `bind` show whether numbers and bindings improved as a side effect."),
     code(r'''svg_rows = [dict(model=n, **train.summarize_svg(R[n]["svg"])) for n in R]
 real_rows = [dict(model=n, **{k: v for k, v in train.summarize_svg(R[n].get("svg_real", [])).items() if k in ("total", "format", "render", "dimcons")}) for n in R]
 print("real ADA figures (label-free):"); print(md_table(real_rows, fmt="{:.3f}"))
@@ -562,7 +586,7 @@ ax.set_xticks(x, parts); ax.set_ylim(0, 1.05); ax.legend(fontsize=8); ax.set_tit
 viz.save(fig, ev.dir / "figures/svg_components.png"); plt.show()'''),
     md("## 4. Before / after on the same figures"),
     code(r'''recs = {r["id"]: r for r in splits["test_hard"]}
-show = [m for m in ["base", "sft", "grpo_render", "grpo_full"] if m in R]
+show = [m for m in ["base", "sft", "sft_more", "grpo_render"] if m in R]
 for k in range(min(2, N_SVG)):
     rid = R[show[0]]["svg"][k]["id"]; r = recs[rid]; img = Image.open(r["image_abspath"])
     fig, axes = plt.subplots(len(show), 4, figsize=(16, 4.3 * len(show)))
@@ -574,9 +598,10 @@ for k in range(min(2, N_SVG)):
     code(r'''ev.write_report("Draw to Understand: PoC results", [
     ("Checkpoints", ", ".join(f"`{n}`" for n in R)),
     ("Direct QA accuracy (transfer)", md_table(rows, fmt="{:.3f}") + "\n\n" + "\n".join(f"![qa {s}](figures/qa_{s}.png)" for s in TEST)),
+    ("Decisive comparison: grpo_render vs controls", md_table(head, fmt="{:.3f}") if head else "_(missing runs)_"),
     (f"Paired differences vs `{ref}`", md_table(comp, fmt="{:.3f}")),
     ("Proxy task (SVG) quality, test_hard", md_table(svg_rows, fmt="{:.3f}") + "\n\n![svg](figures/svg_components.png)"),
-    ("Proxy task on real ADA figures (label-free rewards)", md_table(real_rows, fmt="{:.3f}")),
+    ("Proxy task on real ADA figures (render reward)", md_table(real_rows, fmt="{:.3f}")),
     ("Real ADA by reading skill", "![tags](figures/qa_real_ada_tags.png)"),
     ("Before / after", "\n".join(f"![ba](figures/before_after_{k}.png)" for k in range(min(2, N_SVG)))),
 ])

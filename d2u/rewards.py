@@ -1,8 +1,12 @@
 """Layered, verifiable rewards for image -> D2U-SVG.
 
+Training reward (main hypothesis): r_render, gated by r_format. The other terms are
+computed for diagnosis (does pixel agreement also fix numbers and bindings?) and for
+one ablation (render+dimcons); they are not optimised in the main run.
+
             label-free?  what it checks
 r_format    yes          XML parses, schema + hacking guards pass  (gate)
-r_render    yes          ink-overlay F-score between render(pred) and the INPUT image
+r_render    yes          ink-overlay F-score between render(pred) and the INPUT image  <- reward
 r_dimcons   yes          each dimension is internally consistent: written text ==
                          data-value (gate per dimension), value ~= geometric length x
                          scale, and the dimension line spans the anchors it claims
@@ -34,11 +38,14 @@ from .render import Style, ink_mask, render
 from .schema import Drawing, SchemaError, extract_svg, parse
 
 DEFAULT_WEIGHTS = {
-    # PoC presets. "full" is the proposed method; the others are ablations.
-    "full":        dict(render=0.35, dimcons=0.20, value=0.20, bind=0.25),
-    "render":      dict(render=1.0),
-    "render+dim":  dict(render=0.5, dimcons=0.25, value=0.25),
-    "label_free":  dict(render=0.6, dimcons=0.4),
+    # Main hypothesis: closing the gap between the drawing and the render of the model's
+    # SVG teaches the model to read the drawing. So the training reward is render only.
+    "render":         dict(render=1.0),
+    # Ablation: add the label-free dimension-consistency term as a light auxiliary signal.
+    "render+dimcons": dict(render=0.7, dimcons=0.3),
+    # Evaluation/monitoring: total = render, but dimcons/value/bind are still computed and
+    # logged as diagnostics (weight 0, never optimised).
+    "monitor":        dict(render=1.0, dimcons=0.0, value=0.0, bind=0.0),
 }
 
 
@@ -181,7 +188,7 @@ def bind_reward(pred: Drawing, gt: Drawing, pairs, tol=8.0):
 
 # ---------------------------------------------------------------------------
 def score(completion: str, ref_img, gt_svg: str | None = None, mm_per_unit: float | None = None,
-          weights: dict | str = "full") -> RewardResult:
+          weights: dict | str = "monitor") -> RewardResult:
     """Score one model completion. `ref_img` is the input raster image."""
     w = DEFAULT_WEIGHTS[weights] if isinstance(weights, str) else weights
     svg = extract_svg(completion)

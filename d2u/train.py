@@ -103,7 +103,7 @@ class GRPOConfig:
     lr: float = 1e-5
     beta: float = 0.0                   # KL to the frozen start policy (0 = off)
     adv_norm: str = "std"               # "std" (GRPO) or "none" (Dr. GRPO)
-    reward: str | dict = "full"         # preset name in rewards.DEFAULT_WEIGHTS, or weight dict
+    reward: str | dict = "render"       # preset name in rewards.DEFAULT_WEIGHTS, or weight dict
     micro_batch: int = 4
     sample_every: int = 10              # save overlays of the current group
     seed: int = 0
@@ -125,6 +125,8 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
     pad = proc.tokenizer.pad_token_id
     G = cfg.group_size
     weights = DEFAULT_WEIGHTS[cfg.reward] if isinstance(cfg.reward, str) else cfg.reward
+    # diagnostics are computed (weight 0) and logged, but only `weights` shape the reward
+    weights = {**{k: 0.0 for k in ("dimcons", "value", "bind")}, **weights}
 
     for step in range(cfg.steps):
         stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[])
@@ -202,7 +204,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
 # ---------------------------------------------------------------------------
 # Evaluation
 # ---------------------------------------------------------------------------
-def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="full"):
+def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="monitor"):
     """Greedy image->SVG on recs. Returns list of per-sample dicts (with completion)."""
     out = []
     for i in range(0, len(recs), batch_size):

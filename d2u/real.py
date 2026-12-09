@@ -217,3 +217,29 @@ def value_reward_from_list(pred, values, rel=0.01, abs_mm=5):
         return None
     p = len(pairs) / max(len(pv), 1); r = len(pairs) / len(gv)
     return 0.0 if p + r == 0 else 2 * p * r / (p + r)
+
+
+def build_real_pool(img_dir, exclude_qa_jsons, out_dir, source="ada", size=512):
+    """Unlabelled real figures for label-free RL (render reward needs only the image).
+    Every panel of a figure that appears in any QA file is excluded, so the real-figure
+    test set never leaks into training."""
+    from PIL import Image
+    img_dir, out = Path(img_dir), Path(out_dir)
+    (out / "images").mkdir(parents=True, exist_ok=True)
+    held = set()
+    for jf in exclude_qa_jsons:
+        for q in json.loads(Path(jf).read_text())["items"]:
+            held.add(q["figure"].split("(")[0])
+    index = json.loads((img_dir / "index.json").read_text())
+    recs = []
+    for r in index:
+        if r["figure"] in held:
+            continue
+        img, _ = letterbox(Image.open(img_dir / r["file"]), size)
+        img.save(out / "images" / r["file"])
+        recs.append(dict(id=f"{source}-pool-{r['file'][:-4]}", family=f"{source}-pool", source=source,
+                         image_path=f"images/{r['file']}", svg=None, mm_per_unit=None, qa=[], caption=r.get("caption")))
+    with open(out / "data.jsonl", "w") as fh:
+        for r in recs:
+            fh.write(json.dumps(r) + "\n")
+    return recs
