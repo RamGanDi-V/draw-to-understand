@@ -43,6 +43,11 @@ DEFAULT_WEIGHTS = {
     "render":         dict(render=1.0),
     # Ablation: add the label-free dimension-consistency term as a light auxiliary signal.
     "render+dimcons": dict(render=0.7, dimcons=0.3),
+    # Cycle-2 variant (2026-12-10 reward diagnostic): half plain render, half per-class render F1.
+    # Needs the GT SVG (synthetic data); without GT the clsf1 term is dropped and render is used alone.
+    # Plain render barely notices a missing symbol (-0.03) but collapses at a 4px shift (-0.43);
+    # per-class F1 drops 0.11 for one missing symbol and 0.33 when all symbols are missing.
+    "render+clsf1":   dict(render=0.5, clsf1=0.5),
     # Evaluation/monitoring: total = render, but dimcons/value/bind are still computed and
     # logged as diagnostics (weight 0, never optimised).
     "monitor":        dict(render=1.0, dimcons=0.0, value=0.0, bind=0.0),
@@ -72,6 +77,41 @@ def render_reward(pred: Drawing, ref_img, tol: float = 3.0):
     rec = float((dP[R] <= tol).mean())
     f = 0.0 if prec + rec == 0 else 2 * prec * rec / (prec + rec)
     return f, dict(precision=prec, recall=rec)
+
+
+def _f_tol(P, R, tol):
+    if P.sum() == 0 or R.sum() == 0:
+        return 0.0
+    dR, dP = distance_transform_edt(~R), distance_transform_edt(~P)
+    p, r = float((dR[P] <= tol).mean()), float((dP[R] <= tol).mean())
+    return 0.0 if p + r == 0 else 2 * p * r / (p + r)
+
+
+def _class_layers(d: Drawing):
+    """One Drawing per element class, plus one with only the annotation (dimensions + text)."""
+    out = {}
+    for c in sorted({s.cls for s in d.shapes}):
+        out[c] = Drawing(d.width, d.height, shapes=[s for s in d.shapes if s.cls == c])
+    out["_annotation"] = Drawing(d.width, d.height, dims=list(d.dims), texts=list(d.texts))
+    return out
+
+
+def clsf1_reward(pred: Drawing, gt: Drawing, tol: float = 3.0):
+    """Semantic render reward: render every class of the GT and of the prediction on its own
+    canvas and average the tolerance F-score over the classes (GT classes, plus any class only
+    the prediction draws, which scores 0). A symbol drawn with the wrong
+    class, or missing, costs its whole class instead of a few pixels of a shared canvas."""
+    G, Pd = _class_layers(gt), _class_layers(pred)
+    per = {}
+    for c, g in G.items():
+        Rg = ink_mask(render(g, Style()))
+        if Rg.sum() == 0:
+            continue
+        per[c] = _f_tol(ink_mask(render(Pd[c], Style())), Rg, tol) if c in Pd else 0.0
+    for c in Pd:   # classes the figure does not contain count as a failed class (no free hallucination)
+        if c not in G and c != "_annotation" and ink_mask(render(Pd[c], Style())).any():
+            per[c] = 0.0
+    return (float(np.mean(list(per.values()))) if per else 0.0), dict(per_class=per)
 
 
 def _num(t):
@@ -203,8 +243,13 @@ def score(completion: str, ref_img, gt_svg: str | None = None, mm_per_unit: floa
         parts["render"], info["render"] = render_reward(pred, ref_img)
     if "dimcons" in w:
         parts["dimcons"], info["dimcons"] = dimcons_reward(pred, mm_per_unit)
-    gt = parse(gt_svg) if gt_svg and ({"value", "bind"} & set(w)) else None
-    if gt is not None:
+    gt = parse(gt_svg) if gt_svg and ({"value", "bind", "clsf1"} & set(w)) else None
+    if "clsf1" in w:
+        if gt is not None:
+            parts["clsf1"], info["clsf1"] = clsf1_reward(pred, gt)
+        else:   # no GT (real figures): fall back to the label-free terms only
+            w = {k: v for k, v in w.items() if k != "clsf1"}
+    if gt is not None and ({"value", "bind"} & set(w)):
         v, pairs = value_reward(pred, gt)
         if "value" in w:
             parts["value"] = v

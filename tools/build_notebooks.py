@@ -418,6 +418,7 @@ decisive comparison, the last two are extensions:
 | `grpo_qa` | direct QA answers on the same images, reward = correct / incorrect | control: answer-reward RL (MechVQA-style) |
 | `grpo_render_real` | as `grpo_render`, plus unlabelled real ADA figures (QA figures held out) | does the gap-closing signal on real drawings help real QA? |
 | `grpo_render_dimcons` | render 0.7 + dimension consistency 0.3 | ablation: light auxiliary term |
+| `grpo_render_cls` | render 0.5 + per-class render F1 0.5 (GT SVG) | semantic render: a missing or mislabelled symbol costs its whole class |
 
 Loss: on-policy REINFORCE with group-relative advantages (GRPO; one update per batch so the PPO ratio is 1).
 Every `sample_every` steps the current group is saved as overlay panels so you can *see* the gap closing.
@@ -427,7 +428,7 @@ The logged `dimcons` / `value` / `bind` curves are diagnostics only: do numbers 
     code(GPU),
     code(LOAD_DATA),
     code(r'''#@title Experiment
-EXPERIMENT = "grpo_render"   #@param ["grpo_render", "sft_more", "grpo_qa", "grpo_render_real", "grpo_render_dimcons"]
+EXPERIMENT = "grpo_render"   #@param ["grpo_render", "sft_more", "grpo_qa", "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls"]
 from d2u import vlm, train, viz
 from d2u.logger import RunLogger, md_table
 from d2u.rewards import DEFAULT_WEIGHTS
@@ -435,7 +436,7 @@ import matplotlib.pyplot as plt, json
 from PIL import Image
 CFG = train.GRPOConfig(steps=100, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
                        lr=3e-5, beta=0.0, micro_batch=4, sample_every=10,
-                       reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
+                       reward={"grpo_render_dimcons": "render+dimcons", "grpo_render_cls": "render+clsf1"}.get(EXPERIMENT, "render"))
 TRAIN = splits["train"]
 if EXPERIMENT == "grpo_render_real":
     pool = synth.load_split(f"{DATA}/real_ada_pool")
@@ -520,7 +521,7 @@ N_SVG = 24 if not SMOKE else 2
 MAXTOK = 1200 if not SMOKE else 24
 TRAIN_MODE = globals().get("TRAIN_MODE", "lora_lm")
 CKPTS = {"base": None}
-for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons"]:
+for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls"]:
     if Path(f"{RUNS}/{name}/adapter").exists():
         CKPTS[name] = f"{RUNS}/{name}/adapter"
 print("checkpoints:", list(CKPTS))
@@ -581,14 +582,15 @@ for s in TEST:
 print(md_table(comp, fmt="{:.3f}"))'''),
     md("## Decisive comparison: `grpo_render` against the two controls\nPositive delta = render-reward RL answers more QA items correctly than the control on the same items."),
     code(r'''head = []
-for ctrl in ["sft_more", "grpo_qa"]:
-    if "grpo_render" not in R or ctrl not in R:
-        continue
-    for s in TEST:
-        a = [r["correct"] for r in R[ctrl]["qa"][s]]; b = [r["correct"] for r in R["grpo_render"]["qa"][s]]
-        d, lo, hi = stats.paired_diff_ci(a, b)
-        head.append(dict(split=s, control=ctrl, acc_control=float(np.mean(a)), acc_grpo_render=float(np.mean(b)),
-                         delta=d, ci95=f"[{lo:+.2f}, {hi:+.2f}]", p_mcnemar=stats.mcnemar_p(a, b), n=len(a)))
+for treat in ["grpo_render", "grpo_render_cls"]:
+    for ctrl in ["sft_more", "grpo_qa"]:
+        if treat not in R or ctrl not in R:
+            continue
+        for s in TEST:
+            a = [r["correct"] for r in R[ctrl]["qa"][s]]; b = [r["correct"] for r in R[treat]["qa"][s]]
+            d, lo, hi = stats.paired_diff_ci(a, b)
+            head.append(dict(split=s, model=treat, control=ctrl, acc_control=float(np.mean(a)), acc_model=float(np.mean(b)),
+                             delta=d, ci95=f"[{lo:+.2f}, {hi:+.2f}]", p_mcnemar=stats.mcnemar_p(a, b), n=len(a)))
 print(md_table(head, fmt="{:.3f}") if head else "run grpo_render, sft_more and grpo_qa first")'''),
     md("## 3. Did the gap actually close? (image → SVG on test_hard, and on real ADA figures)\n`render` is the trained quantity; `dimcons` / `value` / `bind` show whether numbers and bindings improved as a side effect."),
     code(r'''svg_rows = [dict(model=n, **train.summarize_svg(R[n]["svg"])) for n in R]
@@ -662,7 +664,7 @@ QUICK = False   #@param {type:"boolean"}
 TRAIN_MODE = "lora_lm"   #@param ["lora_lm", "lora_lm_vis", "full"]
 USE_VLLM = True   #@param {type:"boolean"}
 VLLM_GB = 9.0     # GPU memory for vLLM (weights + KV cache); the rest is for training. Same on L4 and A100.
-EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons" if time allows
+EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls" if time allows
 SFT_STEPS = 120 if QUICK else 400
 RL_STEPS = 20 if QUICK else 100
 if SMOKE:
@@ -725,7 +727,7 @@ else:
         print(EXPERIMENT, "done, skipping"); return
     CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=2, group_size=8, temperature=1.0, max_new_tokens=1200,
                            lr=LR[1], micro_batch=MICRO, sample_every=10,
-                           reward="render+dimcons" if EXPERIMENT == "grpo_render_dimcons" else "render")
+                           reward={"grpo_render_dimcons": "render+dimcons", "grpo_render_cls": "render+clsf1"}.get(EXPERIMENT, "render"))
     if SMOKE:
         CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=24, micro_batch=2, sample_every=1, reward=CFG.reward)
     TRAIN = splits["train"]
