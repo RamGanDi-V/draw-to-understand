@@ -256,6 +256,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
         t1 = time.time()
         gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        opt.zero_grad(set_to_none=True)   # free grads now: the val eval / next rollout needs that memory
         vlm.mark_updated()
         t_train += time.time() - t1
         row = {"reward/total": float(np.mean(stats["total"])), "reward/std": float(np.std(stats["total"])),
