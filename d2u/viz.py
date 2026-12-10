@@ -107,22 +107,22 @@ def training_curves(metrics_path, smooth=5):
     ax = axes[0]
     for p in ["total"] + PARTS[1:]:
         key = f"reward/{p}"
-        if key in m[0]:
-            ax.plot(steps, sm([r[key] for r in m]), label=p, color=PART_COLORS[p], lw=2.4 if p == "total" else 1.4)
+        if any(key in r for r in m):   # a fully invalid group logs no part rewards: count it as 0
+            ax.plot(steps, sm([r.get(key, 0.0) for r in m]), label=p, color=PART_COLORS[p], lw=2.4 if p == "total" else 1.4)
     ax.set_title("mean reward per component (smoothed)"); ax.set_xlabel("step"); ax.set_ylim(0, 1.02); ax.legend(fontsize=8)
     ax = axes[1]
     ax.plot(steps, sm([r.get("valid_rate", np.nan) for r in m]), label="valid SVG rate", color="#444")
     ax.plot(steps, sm([r.get("zero_var_frac", np.nan) for r in m]), label="groups w/o signal", color="#e377c2")
     if "trunc_rate" in m[0]:
-        ax.plot(steps, sm([r["trunc_rate"] for r in m]), label="truncated (no EOS)", color="#d62728")
+        ax.plot(steps, sm([r.get("trunc_rate", np.nan) for r in m]), label="truncated (no EOS)", color="#d62728")
     if "group_std" in m[0]:
-        ax.plot(steps, sm([r["group_std"] for r in m]), label="within-group reward std", color="#9467bd", ls="--")
+        ax.plot(steps, sm([r.get("group_std", np.nan) for r in m]), label="within-group reward std", color="#9467bd", ls="--")
     ax.set_ylim(0, 1.02); ax.set_title("validity / learning signal"); ax.set_xlabel("step"); ax.legend(fontsize=8)
     ax = axes[2]
     ax.plot(steps, sm([r.get("completion_len", np.nan) for r in m]), color="#17becf", label="completion tokens")
     ax.set_title("completion length"); ax.set_xlabel("step")
     if "kl" in m[0]:
-        ax2 = ax.twinx(); ax2.plot(steps, sm([r["kl"] for r in m]), color="#bcbd22", label="KL"); ax2.set_ylabel("KL")
+        ax2 = ax.twinx(); ax2.plot(steps, sm([r.get("kl", np.nan) for r in m]), color="#bcbd22", label="KL"); ax2.set_ylabel("KL")
     if val:
         ax = axes[3]
         vs = [r["step"] for r in val]
