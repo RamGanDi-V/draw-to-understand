@@ -165,6 +165,8 @@ def _diag_tab(rows_state):
         models = gr.Dropdown([], multiselect=True, label="models (empty = all)")
         conds = gr.Dropdown([], multiselect=True, label="conditions (empty = all)")
         hm_cond = gr.Dropdown(["full"], value="full", label="heatmap condition")
+        group = gr.Radio(["level", "template"], value="level", label="group rows by",
+                         info="template = finer split for Studio sets (others keep their level)")
     load = gr.Button("Load", variant="primary")
     summ = gr.Markdown()
     piv = gr.Dataframe(interactive=False, wrap=True)
@@ -234,10 +236,13 @@ def _diag_tab(rows_state):
 
     refresh.click(lambda: gr.update(choices=results.find_files()), None, files)
 
-    def do_load(files, up, models, conds, hmc):
+    def do_load(files, up, models, conds, hmc, group):
         paths = list(files or []) + [f if isinstance(f, str) else f.name for f in (up or [])]
         rows = results.load(paths)
         df = results.frame(rows, models, conds)
+        if group == "template" and not df.empty:
+            t = df.template.fillna("")
+            df = df.assign(level=df.level.where(t == "", df.dataset + ":" + t))
         if df.empty:
             raise gr.Error("No rows. Pick at least one result file.")
         all_df = results.frame(rows)
@@ -257,9 +262,9 @@ def _diag_tab(rows_state):
                 gr.update(choices=cond_list, value=hmc))
 
     load_outs = [rows_state, summ, piv, hm, brk, allrows, models, conds, hm_cond]
-    load.click(do_load, [files, up, models, conds, hm_cond], load_outs)
+    load.click(do_load, [files, up, models, conds, hm_cond, group], load_outs)
     ev = go.click(do_run, [iset, spec, key, budget, rconds, limit, files], [prog, files]).then(
-        do_load, [files, up, models, conds, hm_cond], load_outs)
+        do_load, [files, up, models, conds, hm_cond, group], load_outs)
     stop.click(None, None, None, cancels=[ev])
 
 
@@ -322,6 +327,7 @@ def _gallery_tab(rows_state):
     with gr.Row():
         with gr.Column(scale=3):
             pic = gr.Image(type="pil", label="what the model saw", height=560)
+            ref = gr.Image(type="pil", label="reference (original sheet for cf, oracle crop for full@)", height=360)
         with gr.Column(scale=2):
             qtext = gr.Markdown()
             lab = gr.Radio(results.ERROR_TYPES, label="error type")
@@ -345,11 +351,12 @@ def _gallery_tab(rows_state):
         r = rs[evt.index[0]]
         im, q = results.item_image(r)
         prev = results.labels().get((r["model"], r["id"], r["cond"]), {})
+        rim, rcap = results.item_compare(r)
         md = (f"**{r['model']}** · `{r['id']}` · {r['cond']} · {r['level']}\n\n**Q:** {q}\n\n"
-              f"**pred:** {r['pred']}\n\n**gold:** {r['gold']}")
-        return r, im, md, prev.get("label"), prev.get("note", "")
+              f"**pred:** {r['pred']}\n\n**gold:** {r['gold']}" + (f"\n\n_reference: {rcap}_" if rcap else ""))
+        return r, im, rim, md, prev.get("label"), prev.get("note", "")
 
-    wrong.select(pick, sub, [cur, pic, qtext, lab, note])
+    wrong.select(pick, sub, [cur, pic, ref, qtext, lab, note])
 
     def do_save(r, lab, note):
         if not r or not lab:

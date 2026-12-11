@@ -95,8 +95,10 @@ def heatmap(df, cond="full"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    d = df[df.cond == cond]
-    fig, ax = plt.subplots(figsize=(8, 3.2))
+    # Studio sets name the as-designed sheet full@1.00: show it under "full" too
+    d = df[df.cond.isin(["full", "full@1.00"])] if cond == "full" else df[df.cond == cond]
+    ncol = d.level.nunique() if not d.empty else 1
+    fig, ax = plt.subplots(figsize=(max(8, 0.55 * ncol + 3), max(2.4, 0.45 * d.model.nunique() + 1.6)))
     if d.empty:
         ax.text(0.5, 0.5, f"no rows for condition '{cond}'", ha="center"); ax.axis("off")
         return fig
@@ -160,6 +162,24 @@ def item_image(row):
         return _caltrans_image(iid, row.get("cond", "full"))
     except Exception as e:  # missing download, offline, unknown id
         return None, f"(image not available: {e})"
+
+
+def item_compare(row):
+    """A second view for the gallery: the original sheet for a cf row (what changed), the oracle crop
+    for a full-sheet row of a Studio set (was the evidence readable at all?)."""
+    try:
+        st = _studio_set(row.get("set"))
+        if st is None:
+            return None, ""
+        it = next(i for i in st.items if i["id"] == row["id"])
+        if row["cond"] == "cf":
+            return st.input(it, "full@1.00")[0], f"original (gold {it['answer']}); edited gold {it['cf']['answer']}"
+        if row["cond"].startswith("full@"):
+            v = st.input(it, "crop")
+            return (v[0], "oracle crop of the evidence (1.00 sheet)") if v else (None, "")
+    except Exception as e:
+        return None, f"({e})"
+    return None, ""
 
 
 def _studio_set(name):
