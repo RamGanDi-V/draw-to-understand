@@ -22,7 +22,7 @@ Everything the app writes goes to `work/workbench/` (override with `D2U_WORK`).
 | 2 Diagnostics | working | **Run models on an item set**: Studio exports (conditions `full@1.00 / full@0.50 / ... / crop / text / cf`) or the built-in ADA / Caltrans (v1, v2) diagnostics; runners `baseline:majority`, `hf:<model>` local, `openrouter:<model>` with a USD cap; resumable; results auto-loaded) and a viewer that loads result JSONL (`data/diag/results`, `work/workbench/results`, Drive `diag/`, or upload): model × dataset:level × condition table, `cf_pair` (and `cf_pair_flipped`: only pairs whose answer the edit changed), answer-bias warning (levels the majority guess already solves), heatmap, **accuracy vs annotation text px** (from the scale ladder; dotted = oracle crop). | `d2u/workbench/results.py` on `d2u/diag.py` formats |
 | 3 Runs | viewer | Any `RunLogger` folder: metric curves (overlay runs), REPORT.md, config, rollout sample images per step. | `d2u/workbench/runs.py` |
 | 4 Error gallery | working | Wrong answers from tab 2, shows what the model saw (ADA crops, Caltrans sheets incl. crop/cf conditions, qagen sheets), error-type labels → `work/workbench/error_labels.jsonl`. | `results.item_image` |
-| 5 Compliance | stub | Upload drawing + rules → local model pass/fail with evidence, compared with the rule oracle. | — |
+| 5 Compliance | working | Rule thresholds (door width, corridor clear width, doors to outside, windows) on the Studio plan → oracle verdicts with violations marked on the sheet; "Ask model" poses the same rules on the sheet image and reports agreement with the oracle. | `d2u/workbench/compliance.py` |
 
 ## Design rules
 
@@ -34,4 +34,4 @@ Everything the app writes goes to `work/workbench/` (override with `D2U_WORK`).
 
 1. Runs: launch on Colab / GPU server and follow progress.
 2. Error gallery: Claude pre-labels, human confirms; export figure panels for the paper.
-3. Compliance demo with the trained local model.
+3. Compliance: uploaded drawings (no oracle) and the trained local adapter as a model choice.

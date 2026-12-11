@@ -49,3 +49,12 @@ def test_builtin_ada(tmp_path, monkeypatch):
     r = evalrun.make_runner("baseline:majority", st)
     out = [row for _, _, row in evalrun.run(st, r, ["full"], limit=5) if row]
     assert len(out) == 5 and all(o["level"].startswith("ADA-") for o in out)
+
+
+def test_compliance():
+    from d2u.workbench import compliance
+    p = studio.load_plan("synthetic", 0, 8)
+    rows = compliance.check(p, door_min=2000)
+    assert rows and not all(r["ok"] for r in rows if r["rule"] == "door width")
+    assert compliance.marked_sheet(p, studio.make_style(30, 9, 1, 1.5, True, True), rows) is not None
+    assert all(q["answer"] in ("yes", "no") or q["answer_type"] == "rooms" for q in compliance.questions(p))

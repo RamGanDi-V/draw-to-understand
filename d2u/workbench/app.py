@@ -13,16 +13,15 @@ import time
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import gradio as gr  # noqa: E402
 
-from ..qagen import qa as qa_mod
-from . import evalrun, results, runs, studio
+from ..qagen import qa
+from . import compliance, evalrun, results, runs, studio
 
 INTRO = """# Draw-to-Understand workbench
 **Studio** makes drawings and rule-checked QA · **Diagnostics** compares models on the same items ·
-**Runs** shows training logs · **Error gallery** labels wrong answers · **Compliance** is the end-use demo (planned)."""
+**Runs** shows training logs · **Error gallery** labels wrong answers · **Compliance** checks rules on the Studio plan (oracle vs model)."""
 
 
-def _studio_tab():
-    sess = gr.State(studio.Session())
+def _studio_tab(sess):
     with gr.Row():
         with gr.Column(scale=1, min_width=280):
             gr.Markdown("### Source")
@@ -47,7 +46,7 @@ def _studio_tab():
                 legend = gr.Checkbox(True, label="legend")
             gr.Markdown("### QA")
             per_t = gr.Slider(0, 20, 0, step=1, label="items per template (0 = all)")
-            tmpl = gr.Dropdown(list(qa_mod.TEMPLATES), multiselect=True, label="templates (empty = all)")
+            tmpl = gr.Dropdown(list(qa.TEMPLATES), multiselect=True, label="templates (empty = all)")
             bal = gr.Checkbox(False, label="balance answers (anti-shortcut)")
             go = gr.Button("Render + generate QA", variant="primary")
         with gr.Column(scale=3):
@@ -361,27 +360,72 @@ def _gallery_tab(rows_state):
     save.click(do_save, [cur, lab, note], saved)
 
 
-def _compliance_tab():
-    gr.Markdown("""### Compliance demo (planned)
-Upload a drawing, pick rules, and a **local** model answers each rule with pass/fail and the region it used.
-The rule-checked answers from Studio (L4 templates: door width, corridor clear width, egress door count,
-windowless rooms) are the oracle this view will compare against.
-
-Next steps: (1) local model loader (Qwen3-VL / the trained adapter), (2) rule list from the L4 templates and
-from ADA/BCA clauses, (3) show the model's evidence box next to the oracle's evidence.""")
+def _compliance_tab(sess):
+    gr.Markdown("Rule check on the plan rendered in **Studio**. The oracle computes each verdict from the model "
+                "behind the drawing and marks violations in red; **Ask a model** poses the same rules as questions "
+                "on the sheet image and compares. End goal: a small local model that matches the oracle.")
     with gr.Row():
-        gr.Image(type="pil", label="drawing", interactive=True)
-        gr.CheckboxGroup(["door clear width ≥ threshold", "corridor clear width ≥ threshold",
-                          "egress within N doors", "habitable rooms have a window"], label="rules")
-    gr.Button("Check (not wired yet)", interactive=False)
+        with gr.Column(scale=1, min_width=280):
+            door_min = gr.Slider(700, 1000, 850, step=5, label="door clear width ≥ (mm)")
+            corr_min = gr.Slider(900, 2000, 1200, step=10, label="corridor clear width ≥ (mm)")
+            max_doors = gr.Slider(1, 5, 2, step=1, label="doors to pass to reach outside ≤")
+            win = gr.Checkbox(True, label="habitable rooms need a window")
+            show_ok = gr.Checkbox(False, label="also mark passing elements (green)")
+            chk = gr.Button("Check plan (oracle)", variant="primary")
+            gr.Markdown("### Ask a model")
+            spec = gr.Dropdown(evalrun.HF_DEFAULTS + evalrun.OR_DEFAULTS, value=evalrun.HF_DEFAULTS[0],
+                               allow_custom_value=True, label="model")
+            key = gr.Textbox(type="password", label="OpenRouter key (if openrouter:)")
+            budget = gr.Number(2.0, label="budget cap (USD)")
+            ask = gr.Button("Ask model the same rules")
+        with gr.Column(scale=3):
+            summ = gr.Markdown()
+            img = gr.Image(type="pil", label="violations marked", height=620)
+            tab = gr.Dataframe(headers=["rule", "element", "where", "value", "required", "verdict"],
+                               interactive=False, wrap=True, max_height=360,
+                               column_widths=["22%", "9%", "33%", "13%", "13%", "10%"])
+            cmp_md = gr.Markdown()
+            cmp = gr.Dataframe(headers=["question", "oracle", "model", "agree"], interactive=False, wrap=True,
+                               max_height=360, column_widths=["60%", "13%", "17%", "10%"])
+
+    def do_check(s, dm, cm, md, w, so):
+        if not s.plan:
+            raise gr.Error("Render a plan in Studio first.")
+        rows = compliance.check(s.plan, dm, cm, md, w)
+        t = [[r["rule"], r["element"], r["where"], r["value"], r["required"], "pass" if r["ok"] else "FAIL"]
+             for r in sorted(rows, key=lambda r: r["ok"])]
+        return compliance.summary(rows), compliance.marked_sheet(s.plan, s.style, rows, so), t
+
+    chk.click(do_check, [sess, door_min, corr_min, max_doors, win, show_ok], [summ, img, tab])
+
+    def do_ask(s, dm, cm, md, w, spec, key, budget):
+        if not s.plan:
+            raise gr.Error("Render a plan in Studio first.")
+        items = compliance.questions(s.plan, dm, cm, md, w)
+        try:
+            r = evalrun.make_runner(spec, None, key or None, budget)
+        except Exception as e:
+            raise gr.Error(str(e))
+        image = studio.sheet_image(s.rendered)
+        out, agree = [], 0
+        for k, it in enumerate(items):
+            pred = r(it, image, it["prompt"], evalrun.PLAN_SYS)
+            ok = qa.score(it, pred) > 0
+            agree += ok
+            out.append([it["question"], it["answer"], pred[:80], "✓" if ok else "✗"])
+            yield f"{r.name}: {k + 1}/{len(items)} · agreement {agree / (k + 1):.2f}", out
+        yield f"**{r.name}** agrees with the oracle on {agree} of {len(items)} rule questions", out
+
+    ask.click(do_ask, [sess, door_min, corr_min, max_doors, win, spec, key, budget], [cmp_md, cmp])
 
 
 def build():
     with gr.Blocks(title="D2U workbench") as demo:
         gr.Markdown(INTRO)
         rows_state = gr.State([])
+        sess = gr.State(studio.Session())
         with gr.Tab("1 · Studio"):
-            _studio_tab()
+            _studio_tab(sess)
         with gr.Tab("2 · Diagnostics"):
             _diag_tab(rows_state)
         with gr.Tab("3 · Runs"):
@@ -389,7 +433,7 @@ def build():
         with gr.Tab("4 · Error gallery"):
             _gallery_tab(rows_state)
         with gr.Tab("5 · Compliance"):
-            _compliance_tab()
+            _compliance_tab(sess)
     return demo
 
 

@@ -35,7 +35,8 @@ def _norm(r, src):
     return dict(model=model, id=iid, cond=r.get("cond", "full"), dataset=ds or "ada",
                 level=f"{ds}:{level}" if ds else level, template=r.get("template", ""),
                 pred=str(r.get("pred", ""))[:400], gold=str(r.get("gold", r.get("answer", ""))),
-                ok=bool(ok), text_px=r.get("text_px"), cf_flipped=r.get("cf_flipped"), source=os.path.basename(src))
+                ok=bool(ok), text_px=r.get("text_px"), cf_flipped=r.get("cf_flipped"), set=r.get("set"),
+                source=os.path.basename(src))
 
 
 def load(paths):
@@ -146,6 +147,12 @@ def item_image(row):
         return None, "(text-only condition: no image)"
     iid = row["id"]
     try:
+        st = _studio_set(row.get("set"))
+        if st is not None:
+            it = next(i for i in st.items if i["id"] == iid)
+            img, prompt, gold = st.input(it, row["cond"])
+            extra = f"\n\n_edit: {it['cf']['edit']}_" if row["cond"] == "cf" else ""
+            return img, prompt + extra
         if iid.startswith("ada") and "_" in iid:
             return _ada_image(iid)
         if iid.startswith("synth-"):
@@ -153,6 +160,18 @@ def item_image(row):
         return _caltrans_image(iid, row.get("cond", "full"))
     except Exception as e:  # missing download, offline, unknown id
         return None, f"(image not available: {e})"
+
+
+def _studio_set(name):
+    from . import evalrun
+    if not name:
+        return None
+    p = os.path.join(evalrun.WORK, "datasets", name, "qa.json")
+    if not os.path.exists(p):
+        return None
+    if ("studio", p) not in _CACHE:
+        _CACHE[("studio", p)] = evalrun.open_set(p)
+    return _CACHE[("studio", p)]
 
 
 def _ada_image(iid):
