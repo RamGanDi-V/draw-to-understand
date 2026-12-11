@@ -88,6 +88,7 @@ def _studio_tab():
                 name = gr.Textbox(label="item set name (optional)", scale=2)
                 factors = gr.CheckboxGroup(["0.75", "0.50", "0.35", "0.25"], value=["0.50", "0.25"], scale=2,
                                            label="also render at scale (annotation-size ladder)")
+                twins = gr.Checkbox(True, label="counterfactual twin per plan (cf condition)", scale=1)
                 exp = gr.Button("Export PNG + SVG + QA (zip)", scale=1)
             zipf = gr.File(label="download")
 
@@ -143,14 +144,14 @@ def _studio_tab():
 
     ladder_btn.click(do_ladder, sess, ladder_gal)
 
-    def do_export(s, name, factors):
+    def do_export(s, name, factors, twins):
         if not s.plan:
             raise gr.Error("Render a plan first.")
-        z = studio.export(s, name or None, [1.0, *map(float, factors or [])])
+        z = studio.export(s, name or None, [1.0, *map(float, factors or [])], cf_twins=twins)
         gr.Info(f"Item set saved: {z[:-4]}  (pick it in Diagnostics → Run models)")
         return z
 
-    exp.click(do_export, [sess, name, factors], zipf)
+    exp.click(do_export, [sess, name, factors, twins], zipf)
 
 
 def _diag_tab(rows_state):
@@ -172,8 +173,9 @@ def _diag_tab(rows_state):
     with gr.Accordion("Rows (first 500 after filters)", open=False):
         allrows = gr.Dataframe(interactive=False, wrap=True, max_height=400)
     brk = gr.Plot(label="accuracy vs annotation size")
-    with gr.Accordion("Run models on a Studio item set", open=False):
-        gr.Markdown("Export an item set in **Studio** first. `baseline:majority` is free and needs no model. "
+    with gr.Accordion("Run models on an item set", open=False):
+        gr.Markdown("Item sets: your **Studio** exports (newest first) and the built-in ADA / Caltrans diagnostics "
+                    "(Caltrans downloads its PDF once). `baseline:majority` is free and needs no model. "
                     "`hf:` loads a local model (GPU recommended). `openrouter:` is paid and stops at the budget. "
                     "Results go to `work/workbench/results/` and resume where they stopped.")
         with gr.Row():
@@ -187,7 +189,7 @@ def _diag_tab(rows_state):
             key = gr.Textbox(type="password", label="OpenRouter key (or env OPENROUTER_API_KEY)", scale=2)
             budget = gr.Number(5.0, label="budget cap (USD)", scale=1)
         with gr.Row():
-            c0 = evalrun.conditions(evalrun.load_set(sets0[0])[0]) if sets0 else []
+            c0 = evalrun.conditions(sets0[0]) if sets0 else []
             rconds = gr.CheckboxGroup(c0, value=c0, label="conditions", scale=4)
             limit = gr.Number(0, label="first N items (0 = all)", precision=0, scale=1)
         with gr.Row():
@@ -198,8 +200,8 @@ def _diag_tab(rows_state):
     def set_conds(p):
         if not p:
             return gr.update(choices=[], value=[])
-        cs = evalrun.conditions(evalrun.load_set(p)[0])
-        return gr.update(choices=cs, value=cs)
+        cs = evalrun.conditions(p)
+        return gr.update(choices=cs, value=[c for c in cs if c not in ("hires", "ocr", "m3", "m4")])
 
     def refresh_sets():
         ss = evalrun.item_sets()
@@ -211,14 +213,14 @@ def _diag_tab(rows_state):
     def do_run(p, spec, key, budget, conds, limit, cur_files):
         if not p or not conds:
             raise gr.Error("Pick an item set and at least one condition.")
-        items, _ = evalrun.load_set(p)
         try:
-            r = evalrun.make_runner(spec, items, key or None, budget)
+            iset_obj = evalrun.open_set(p)
+            r = evalrun.make_runner(spec, iset_obj, key or None, budget)
         except Exception as e:
             raise gr.Error(str(e))
         ok = n = 0
         t0 = last = time.time()
-        for k, tot, row in evalrun.run(p, r, conds, limit):
+        for k, tot, row in evalrun.run(iset_obj, r, conds, limit):
             if row:
                 n += 1; ok += row["ok"]
                 if time.time() - last < 0.5:
@@ -227,7 +229,7 @@ def _diag_tab(rows_state):
                 cost = f" · ${r.spent:.2f}" if hasattr(r, "spent") else ""
                 yield (f"**{r.name}** {k}/{tot} · acc so far {ok / n:.2f}{cost} · {time.time() - t0:.0f}s\n\n"
                        f"`{row['cond']}` `{row['id']}` → `{row['pred'][:60]}` (gold `{row['gold']}`)"), gr.update()
-        out = evalrun.out_path(os.path.dirname(p), r.name)
+        out = evalrun.out_path(iset_obj.name, r.name)
         yield (f"**done** · {n} new answers · acc {ok / max(n, 1):.2f} · `{out}` (added to the result files above)",
                gr.update(choices=results.find_files(), value=list(dict.fromkeys([*(cur_files or []), out]))))
 
@@ -244,6 +246,12 @@ def _diag_tab(rows_state):
         hmc = hmc if hmc in cond_list else ("full" if "full" in cond_list else cond_list[0])
         md = (f"{len(df)} answers · {df.model.nunique()} models · {df.id.nunique()} items · "
               f"overall accuracy {df.ok.mean():.2f}")
+        warn = results.bias_warnings(all_df)
+        if warn:
+            md += ("\n\n⚠️ **Answer bias**: these levels can be answered without reading the drawing "
+                   "(balance their answers before trusting them): " + " · ".join(warn))
+        elif "baseline-majority" not in set(all_df.model):
+            md += "\n\nTip: run `baseline:majority` on the same item set to see which levels are guessable."
         return (rows, md, results.pivot(df), results.heatmap(df, hmc), results.breakdown(df),
                 df.drop(columns=["source"]).head(500),
                 gr.update(choices=sorted(all_df.model.unique())), gr.update(choices=cond_list),

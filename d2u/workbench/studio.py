@@ -223,12 +223,14 @@ def cf_table(rows, only_flipped=True):
 
 
 # ----------------------------------------------------------------------------- export
-def export(s: Session, name=None, factors=(1.0,), pad=60):
+def export(s: Session, name=None, factors=(1.0,), pad=60, cf_twins=True):
     """Write an item set: sheets (PNG + SVG GT, one per scale factor), qa.json, manifest; return the zip path.
 
     factors < 1 re-render the same plans with px/m and text px scaled down (the annotation-size ladder).
     Each item gets images {factor: file}, text_px {factor: px} and crop_box (oracle crop on the 1.0 sheet),
-    so d2u.workbench.evalrun can ask models under full@f / crop / text without the Studio session."""
+    so d2u.workbench.evalrun can ask models under full@f / crop / text without the Studio session.
+    cf_twins: one random structural edit per plan (seeded), rendered like the 1.0 sheet; every item of that
+    plan gets cf = {image, answer (recomputed on the edited plan), edit} -> condition 'cf' and cf_pair."""
     name = name or f"{s.plan.name.replace(':', '_')}_{time.strftime('%Y%m%d-%H%M%S')}"
     out = os.path.join(WORK, "datasets", name)
     os.makedirs(out, exist_ok=True)
@@ -249,9 +251,20 @@ def export(s: Session, name=None, factors=(1.0,), pad=60):
                 fh.write(sh["svg"])
             files[(pname, f)] = fn
         boxes[pname] = r1["sheets"][0]["boxes"]
-    if s.rendered_cf:
-        sh = s.rendered_cf["sheets"][0]
-        sh["image"].save(os.path.join(out, "counterfactual_after.png"))
+    twins = {}
+    if cf_twins:
+        for k, (pname, (plan, _)) in enumerate(plans.items()):
+            if pname == s.plan.name and s.plan_cf is not None:      # the edit chosen in the UI
+                pc, desc, rc = s.plan_cf, s.cf_desc, s.rendered_cf
+            else:
+                try:
+                    pc, desc = edits.random_edit(plan, seed=k)
+                except (IndexError, ValueError):
+                    continue
+                rc = sheet.render(pc, sheet.SheetStyle(**base))
+            fn = f"{pname.replace(':', '_').replace(' ', '_')}_cf.png"
+            rc["sheets"][0]["image"].save(os.path.join(out, fn))
+            twins[pname] = (pc, desc, fn)
     keep = ("id", "plan", "template", "level", "kind", "answer_type", "question", "prompt", "answer", "evidence",
             "params")
     rows = []
@@ -263,6 +276,11 @@ def export(s: Session, name=None, factors=(1.0,), pad=60):
         if bx:
             r["crop_box"] = [int(min(b[0] for b in bx) - pad), int(min(b[1] for b in bx) - pad),
                              int(max(b[2] for b in bx) + pad), int(max(b[3] for b in bx) + pad)]
+        if it["plan"] in twins:
+            pc, desc, fn = twins[it["plan"]]
+            new = qa.make_item(pc, it["template"], it["params"])
+            if new is not None:
+                r["cf"] = dict(image=fn, answer=new["answer"], edit=desc)
         rows.append(r)
     with open(os.path.join(out, "qa.json"), "w") as f:
         json.dump(rows, f, indent=1)
@@ -271,7 +289,10 @@ def export(s: Session, name=None, factors=(1.0,), pad=60):
             json.dump(dict(edit=s.cf_desc, rows=s.cf_rows), f, indent=1)
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump(dict(plan=s.plan.name, source=s.plan.source, style=base, factors=factors,
-                       n_items=len(rows), plans=list(plans), edit=s.cf_desc or None), f, indent=1)
+                       n_items=len(rows), plans=list(plans),
+                       cf_edits={k: v[1] for k, v in twins.items()},
+                       cf_flipped=sum(1 for r in rows if "cf" in r and r["cf"]["answer"] != r["answer"])),
+                  f, indent=1)
     return shutil.make_archive(out, "zip", out)
 
 

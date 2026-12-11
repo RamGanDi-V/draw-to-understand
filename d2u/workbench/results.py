@@ -35,7 +35,7 @@ def _norm(r, src):
     return dict(model=model, id=iid, cond=r.get("cond", "full"), dataset=ds or "ada",
                 level=f"{ds}:{level}" if ds else level, template=r.get("template", ""),
                 pred=str(r.get("pred", ""))[:400], gold=str(r.get("gold", r.get("answer", ""))),
-                ok=bool(ok), text_px=r.get("text_px"), source=os.path.basename(src))
+                ok=bool(ok), text_px=r.get("text_px"), cf_flipped=r.get("cf_flipped"), source=os.path.basename(src))
 
 
 def load(paths):
@@ -67,11 +67,27 @@ def pivot(df):
     t = df.pivot_table(index=["model", "level"], columns="cond", values="ok", aggfunc="mean").round(2)
     t = t.join(df.groupby(["model", "level"]).id.nunique().rename("n"))
     w = df.pivot_table(index=["model", "level", "id"], columns="cond", values="ok", aggfunc="first")
-    if {"full", "cf"} <= set(w.columns):
-        pr = w.dropna(subset=["cf", "full"])
-        pr = (pr["full"].astype(bool) & pr["cf"].astype(bool)).groupby(level=[0, 1]).mean().round(2)
+    base = "full" if "full" in w.columns else "full@1.00"
+    if {base, "cf"} <= set(w.columns):
+        pr = w.dropna(subset=["cf", base])
+        pr = (pr[base].astype(bool) & pr["cf"].astype(bool)).groupby(level=[0, 1]).mean().round(2)
         t = t.join(pr.rename("cf_pair"))
+        if "cf_flipped" in df:   # pair accuracy only where the edit changed the answer (the hard pairs)
+            fl = df[(df.cond == "cf") & (df.cf_flipped == True)][["model", "id"]]  # noqa: E712
+            wf = w.reset_index().merge(fl, on=["model", "id"]).set_index(["model", "level", "id"])
+            if len(wf):
+                pf = (wf[base].astype(bool) & wf["cf"].astype(bool)).groupby(level=[0, 1]).mean().round(2)
+                t = t.join(pf.rename("cf_pair_flipped"))
     return t.reset_index()
+
+
+def bias_warnings(df, thr=0.6):
+    """Levels where the prior-only majority baseline already scores >= thr: the answers are guessable."""
+    b = df[df.model == "baseline-majority"]
+    if b.empty:
+        return []
+    acc = b.groupby("level").agg(acc=("ok", "mean"), n=("id", "nunique"))
+    return [f"`{lv}`: majority guess {r.acc:.2f} on {int(r.n)} items" for lv, r in acc.iterrows() if r.acc >= thr]
 
 
 def heatmap(df, cond="full"):

@@ -19,7 +19,7 @@ Everything the app writes goes to `work/workbench/` (override with `D2U_WORK`).
 | Tab | Status | What it does | Code |
 |---|---|---|---|
 | 1 Studio | working | Synthetic plan / Duplex IFC / uploaded IFC → sheet PNG + semantic SVG GT. Knobs: scale (px/m), text px, density, line width, schedule, legend, presets. Rule QA (14 templates), click an item to see evidence highlighted + oracle crop. Scale ladder. Counterfactual edit (remove door, door width, remove window, corridor width) with before/after/diff and the answers that flip. Batch of seeds for the leave-one-plan-out shortcut check. Export an item set (zip: PNG + SVG per plan and per ladder scale, qa.json with images/text_px/crop_box per item, manifest). | `d2u/workbench/studio.py` on `d2u/qagen` |
-| 2 Diagnostics | working | **Run models on a Studio item set** (conditions `full@1.00 / full@0.50 / ... / crop / text`; runners `baseline:majority`, `hf:<model>` local, `openrouter:<model>` with a USD cap; resumable; results auto-loaded) and a viewer that loads result JSONL (`data/diag/results`, `work/workbench/results`, Drive `diag/`, or upload): model × dataset:level × condition table, `cf_pair`, heatmap, **accuracy vs annotation text px** (from the scale ladder; dotted = oracle crop). | `d2u/workbench/results.py` on `d2u/diag.py` formats |
+| 2 Diagnostics | working | **Run models on an item set**: Studio exports (conditions `full@1.00 / full@0.50 / ... / crop / text / cf`) or the built-in ADA / Caltrans (v1, v2) diagnostics; runners `baseline:majority`, `hf:<model>` local, `openrouter:<model>` with a USD cap; resumable; results auto-loaded) and a viewer that loads result JSONL (`data/diag/results`, `work/workbench/results`, Drive `diag/`, or upload): model × dataset:level × condition table, `cf_pair` (and `cf_pair_flipped`: only pairs whose answer the edit changed), answer-bias warning (levels the majority guess already solves), heatmap, **accuracy vs annotation text px** (from the scale ladder; dotted = oracle crop). | `d2u/workbench/results.py` on `d2u/diag.py` formats |
 | 3 Runs | viewer | Any `RunLogger` folder: metric curves (overlay runs), REPORT.md, config, rollout sample images per step. | `d2u/workbench/runs.py` |
 | 4 Error gallery | working | Wrong answers from tab 2, shows what the model saw (ADA crops, Caltrans sheets incl. crop/cf conditions, qagen sheets), error-type labels → `work/workbench/error_labels.jsonl`. | `results.item_image` |
 | 5 Compliance | stub | Upload drawing + rules → local model pass/fail with evidence, compared with the rule oracle. | — |
@@ -32,7 +32,6 @@ Everything the app writes goes to `work/workbench/` (override with `D2U_WORK`).
 
 ## Roadmap (next slices)
 
-1. Diagnostics: counterfactual pair accuracy on Studio sets (export the edited twin as its own condition); Caltrans/ADA sets as runnable item sets.
-2. Runs: launch on Colab / GPU server and follow progress.
-3. Error gallery: Claude pre-labels, human confirms; export figure panels for the paper.
-4. Compliance demo with the trained local model.
+1. Runs: launch on Colab / GPU server and follow progress.
+2. Error gallery: Claude pre-labels, human confirms; export figure panels for the paper.
+3. Compliance demo with the trained local model.

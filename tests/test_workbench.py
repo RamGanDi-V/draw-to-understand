@@ -29,12 +29,23 @@ def test_itemset_run(tmp_path, monkeypatch):
                      per_template=2)
     s = studio.add_batch(s, [1, 2], per_template=2)
     studio.export(s, "set", [1.0, 0.5])
-    p = evalrun.item_sets()[0]
-    items, _ = evalrun.load_set(p)
-    conds = evalrun.conditions(items)
-    assert conds == ["full@1.00", "full@0.50", "crop", "text"]
-    r = evalrun.make_runner("baseline:majority", items)
-    out = [row for _, _, row in evalrun.run(p, r, conds) if row]
-    assert len(out) == len(items) * 4
-    df = results.frame(results.load([evalrun.out_path(p.rsplit("/", 2)[0] + "/set", r.name)]))
+    spec = evalrun.item_sets()[0]
+    conds = evalrun.conditions(spec)
+    assert conds == ["full@1.00", "full@0.50", "crop", "text", "cf"]
+    st = evalrun.open_set(spec)
+    assert any(it["cf"]["answer"] != it["answer"] for it in st.items if "cf" in it)
+    r = evalrun.make_runner("baseline:majority", st)
+    out = [row for _, _, row in evalrun.run(st, r, conds) if row]
+    assert len(out) >= len(st.items) * 4
+    df = results.frame(results.load([evalrun.out_path(st.name, r.name)]))
     assert results.breakdown(df) is not None
+    assert "cf_pair" in results.pivot(df).columns
+
+
+def test_builtin_ada(tmp_path, monkeypatch):
+    from d2u.workbench import evalrun
+    monkeypatch.setattr(evalrun, "WORK", str(tmp_path))
+    st = evalrun.open_set("builtin:ada")
+    r = evalrun.make_runner("baseline:majority", st)
+    out = [row for _, _, row in evalrun.run(st, r, ["full"], limit=5) if row]
+    assert len(out) == 5 and all(o["level"].startswith("ADA-") for o in out)
