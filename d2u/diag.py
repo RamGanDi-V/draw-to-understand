@@ -542,6 +542,7 @@ def run(runner, doc, items, conds=CONDITIONS, out_path=None, log=print):
             scored = final_answer(ans) if c == "draw" else ans
             r = {"model": runner.name, "id": it.id, "cond": c, "level": it.level, "type": it.type,
                  "pred": ans, "gold": gold, "ok": score(scored, gold, it.kind)}
+            r.update(getattr(runner, "last", None) or {})
             rows.append(r)
             if out_path:
                 with open(out_path, "a") as f:
@@ -678,8 +679,13 @@ class OpenRouterRunner:
                     raise RuntimeError(f"{self.model}: {e} {detail}") from e
                 self.log(f"  retry {attempt + 1}: {e} {detail}")
                 time.sleep(10 * (attempt + 1))
-        OpenRouterRunner.spent += float((out.get("usage") or {}).get("cost") or 0)
-        return (out["choices"][0]["message"].get("content") or "").strip()
+        u = out.get("usage") or {}
+        OpenRouterRunner.spent += float(u.get("cost") or 0)
+        ch = out["choices"][0]
+        # an empty answer usually means the reasoning used up max_tokens: keep why, so it is not mistaken for a guess
+        self.last = {"finish": ch.get("finish_reason"), "out_tokens": u.get("completion_tokens"),
+                     "reason_tokens": (u.get("completion_tokens_details") or {}).get("reasoning_tokens")}
+        return (ch["message"].get("content") or "").strip()
 
 
 def openrouter_models(vendors=("openai", "google", "anthropic", "qwen")):

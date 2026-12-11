@@ -95,6 +95,7 @@ def run(runner, items, conds=CONDS, out_path=None, log=print, what=("door", "win
                 r = {"model": runner.name, "id": it["id"], "bin": it["bin"], "q": q, "cond": c, "gt": gt,
                      "pred": pred, "ok": pred == gt, "rel_err": None if pred is None else (pred - gt) / gt,
                      "raw": ans[-300:]}
+                r.update(getattr(runner, "last", None) or {})
                 if out_path:
                     with open(out_path, "a") as f:
                         f.write(json.dumps(r) + "\n")
