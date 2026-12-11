@@ -32,7 +32,7 @@ WORK = os.environ.get("D2U_WORK", "work/workbench")
 HF_DEFAULTS = ["hf:Qwen/Qwen3-VL-2B-Instruct", "hf:Qwen/Qwen3.5-2B", "hf:Qwen/Qwen3-VL-8B-Instruct"]
 OR_DEFAULTS = ["openrouter:openai/gpt-6.2-astra", "openrouter:google/gemini-4-neon",
                "openrouter:anthropic/claude-fable-5.2"]
-BUILTIN = ["builtin:ada", "builtin:caltrans", "builtin:caltrans_v2"]
+BUILTIN = ["builtin:ada", "builtin:ada_v2", "builtin:caltrans", "builtin:caltrans_v2"]
 PLAN_SYS = "You are reading a technical floor-plan drawing. Follow the answer format exactly."
 
 
@@ -91,14 +91,18 @@ class StudioSet:
         return it["template"], it["plan"]
 
 
+ADA_FILES = {"builtin:ada": "data/real/ada_qa.json", "builtin:ada_v2": "data/real/ada_qa_v2.json"}
+
+
 class AdaSet:
-    name = "ada"
     system = "You are reading a figure from accessibility building standards. Follow the answer format exactly."
 
-    def __init__(self):
-        with open("data/real/ada_qa.json") as f:
+    def __init__(self, path="data/real/ada_qa.json"):
+        with open(path) as f:
             raw = json.load(f)["items"]
-        self.items = [dict(it, id=f"ada{i:02d}_{it['figure']}") for i, it in enumerate(raw)]
+        self.name = os.path.splitext(os.path.basename(path))[0].replace("_qa", "")    # ada / ada_v2
+        # v1 ids are positional (ada00_604.2); v2 items carry a stable id
+        self.items = [dict(it, id=it.get("id") or f"ada{i:02d}_{it['figure']}") for i, it in enumerate(raw)]
 
     def conditions(self):
         return ["full", "text"]
@@ -160,12 +164,12 @@ class CaltransSet:
 
 def item_sets():
     studio = sorted(glob.glob(os.path.join(WORK, "datasets", "*", "qa.json")), key=os.path.getmtime, reverse=True)
-    return studio + BUILTIN
+    return studio + [b for b in BUILTIN if b not in ADA_FILES or os.path.exists(ADA_FILES[b])]
 
 
 def open_set(spec):
-    if spec == "builtin:ada":
-        return AdaSet()
+    if spec in ADA_FILES:
+        return AdaSet(ADA_FILES[spec])
     if spec.startswith("builtin:caltrans"):
         return CaltransSet(v2=spec.endswith("_v2"))
     return StudioSet(spec)
@@ -177,7 +181,7 @@ def conditions(spec):
 
 def _builtin_conds(spec):
     from .. import diag
-    if spec == "builtin:ada":
+    if spec in ADA_FILES:
         return ["full", "text"]
     base = diag.CONDITIONS_V2 if spec.endswith("_v2") else diag.CONDITIONS
     return [c for c in base if c not in ("draw", "struct")] + list(diag.CONDITIONS_SIZE)

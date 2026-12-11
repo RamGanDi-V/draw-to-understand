@@ -153,7 +153,7 @@ def item_image(row):
             img, prompt, gold = st.input(it, row["cond"])
             extra = f"\n\n_edit: {it['cf']['edit']}_" if row["cond"] == "cf" else ""
             return img, prompt + extra
-        if iid.startswith("ada") and "_" in iid:
+        if iid.startswith("ada"):
             return _ada_image(iid)
         if iid.startswith("synth-"):
             return _qagen_image(iid)
@@ -175,9 +175,16 @@ def _studio_set(name):
 
 
 def _ada_image(iid):
+    """v1 ids are positional (ada00_604.2), v2 ids are stable (ada-604.2-1)."""
     from PIL import Image
-    items = _CACHE.setdefault("ada", json.load(open("data/real/ada_qa.json"))["items"])
-    it = items[int(iid[3:5])]
+    if "ada" not in _CACHE:
+        idx = {}
+        for path in ("data/real/ada_qa.json", "data/real/ada_qa_v2.json"):
+            if os.path.exists(path):
+                for i, it in enumerate(json.load(open(path))["items"]):
+                    idx[it.get("id") or f"ada{i:02d}_{it['figure']}"] = it
+        _CACHE["ada"] = idx
+    it = _CACHE["ada"][iid]
     return Image.open(os.path.join("data/real/ada", it["file"])).convert("RGB"), it["q"]
 
 
