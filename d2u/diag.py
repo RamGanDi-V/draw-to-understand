@@ -216,6 +216,21 @@ def _canon(s: str) -> str:
     return re.sub(r"[^a-z0-9#@/\-]", "", s.lower().replace("’", "'"))
 
 
+_ECHO = re.compile(r"answer with only[^\n]*|a number(?: in inches)?, yes/no, or a letter\.?", re.I)
+
+
+def _choice(ans: str):
+    """Option letter from a free answer. Strict on purpose: a 2B model often echoes the
+    instruction ("... or a letter") or starts with the article "A", which a plain \\b[a-e]\\b
+    search scores as option A."""
+    t = _ECHO.sub(" ", ans).strip()
+    m = re.match(r"^\(?([A-Ea-e])\)?(?:[.):\s]|$)", t)
+    if m and (len(t) <= 4 or m.group(1).isupper() and not re.match(r"^A [a-z]", t)):
+        return m.group(1).upper()
+    m = re.search(r"(?:answer|option)(?: is)?\W{0,4}\(?([A-E])\b", t, re.I)
+    return m.group(1).upper() if m else None
+
+
 def score(pred: str, gold: str, kind: str) -> bool:
     """Lenient but exact on the value: dimensions compared in inches, counts as integers,
     text and lists case/space-insensitive (lists as sets)."""
@@ -229,8 +244,8 @@ def score(pred: str, gold: str, kind: str) -> bool:
         m = re.search(r"-?\d+(?:\.\d+)?", p.replace(",", ""))
         return bool(m) and abs(float(m.group(0)) - float(gold)) < 1e-6
     if kind == "choice":
-        m = re.search(r"\b([A-E])\b", p.upper())
-        return bool(m) and m.group(1) == gold.upper()
+        c = _choice(pred)
+        return c is not None and c == gold.upper()
     if kind == "list":
         sp = {_canon(x) for x in re.split(r"[,;\n]| and ", p) if _canon(x)}
         sg = {_canon(x) for x in gold.split(",") if _canon(x)}
@@ -316,6 +331,30 @@ def run(runner, doc, items, conds=CONDITIONS, out_path=None, log=print):
 
 
 # ---------------------------------------------------------------- control: simple code figures (ADA)
+# One instruction per answer kind. A shared "a number, yes/no, or a letter" instruction made
+# Qwen3-VL-2B answer "Yes" to most number questions, which measures prompt following, not reading.
+_ADA_SUFFIX = {"num": "Answer with only the number{unit}.", "yesno": "Answer with only yes or no.",
+               "choice": "Answer with only the letter of the correct option."}
+
+
+def _ada_ok(ans: str, it: dict) -> bool:
+    from .vlm import parse_answer, qa_correct
+    if it["kind"] == "choice":
+        return _choice(ans) == str(it["a"]).upper()
+    return qa_correct(parse_answer(_ECHO.sub(" ", ans), it["kind"]), it["a"], it["kind"], it.get("unit", "mm"))
+
+
+def rescore_ada(rows, qa_json):
+    """Re-score saved ADA rows with the current parser (rows from an older parser version)."""
+    with open(qa_json) as f:
+        items = json.load(f)["items"]
+    by_id = {f"ada{i:02d}_{it['figure']}": it for i, it in enumerate(items)}
+    for r in rows:
+        if r["id"] in by_id:
+            r["ok"] = bool(_ada_ok(r["pred"], by_id[r["id"]]))
+    return rows
+
+
 def run_ada(runner, qa_json, img_dir, conds=("full", "text"), out_path=None, log=print):
     """The same model and conditions on the hand-checked real ADA figure QA (simple figures),
     so the Caltrans numbers have a 'simple regulatory figure' reference point."""
@@ -336,9 +375,9 @@ def run_ada(runner, qa_json, img_dir, conds=("full", "text"), out_path=None, log
             head = "(The figure is not shown. Answer as best you can.)\n" if c == "text" else ""
             unit = it.get("unit", "mm")
             text = (f"{head}This is a figure from the 2010 ADA Standards for Accessible Design.\n{it['q']}\n"
-                    f"Answer with only the final answer: a number{' in inches' if unit == 'in' else ''}, yes/no, or a letter.")
+                    + _ADA_SUFFIX[it["kind"]].format(unit=" in inches" if unit == "in" else ""))
             ans = runner(img, text)
-            ok = qa_correct(parse_answer(ans, it["kind"]), it["a"], it["kind"], unit)
+            ok = _ada_ok(ans, it)
             r = {"model": runner.name, "id": iid, "cond": c, "level": "ADA-" + it["type"], "pred": ans,
                  "gold": str(it["a"]), "ok": bool(ok)}
             rows.append(r)
@@ -355,7 +394,15 @@ def summary(rows):
     df = pd.DataFrame(rows)
     t = df.pivot_table(index=["model", "level"], columns="cond", values="ok", aggfunc="mean").round(2)
     n = df.groupby(["model", "level"]).id.nunique().rename("n")
-    return t.join(n)
+    t = t.join(n)
+    # counterfactual pair accuracy: right on the original AND on the edited sheet (a model that
+    # repeats a wrong prior can be 'right' on the edit by luck; the pair cannot)
+    w = df.pivot_table(index=["model", "level", "id"], columns="cond", values="ok", aggfunc="first")
+    if {"full", "cf"} <= set(w.columns):
+        pair = w.dropna(subset=["cf"])
+        pair = (pair["full"].astype(bool) & pair["cf"].astype(bool)).groupby(level=[0, 1]).mean().round(2)
+        t = t.join(pair.rename("cf_pair"))
+    return t
 
 
 class OpenRouterRunner:
@@ -396,7 +443,7 @@ def plot_summary(rows, title=""):
     models = sorted(df.model.unique())
     fig, axes = plt.subplots(1, len(models), figsize=(1.3 * len(order) * len(models) + 1, 3.2), squeeze=False)
     for ax, m in zip(axes[0], models):
-        t = df[df.model == m].pivot_table(index="level", columns="cond", values="ok", aggfunc="mean")[order]
+        t = df[df.model == m].pivot_table(index="level", columns="cond", values="ok", aggfunc="mean").reindex(columns=order)
         ax.imshow(t.values, vmin=0, vmax=1, cmap="RdYlGn", aspect="auto")
         ax.set_xticks(range(len(order)), order)
         ax.set_yticks(range(len(t.index)), t.index)
