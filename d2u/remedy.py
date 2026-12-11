@@ -14,6 +14,10 @@ accuracy collapses below ~4-5 px. This module asks the same items, on exactly th
   m{k}z   one-step agentic zoom: the model first sees the overview (the m{k} image) and returns
           the box it needs; that box is cut from the sharp render (at most the m1 resolution, at
           most ~2.9 MP) and the model answers from overview + zoom. Two calls per item.
+  m{k}h   just send it big ("any-resolution encoder"): the sharp sheet set as ONE image of up to
+          HIRES_PIXELS (~24 MP, under GPT's 30,000-patch cap for detail=original). Whether this helps
+          depends on the provider: Claude downsizes anything above 2,576 px long edge / 4,784 tokens,
+          Gemini spends a fixed 1,120 (high) or 2,240 (ultra_high) tokens per image whatever its size.
   m{k}o   oracle zoom: as m{k}z but the zoom is the item's evidence box (or the target sheet when an
           item has none), i.e. a perfect locator. Upper bound for any zoom tool.
 
@@ -34,7 +38,8 @@ from PIL import Image
 from d2u import diag
 
 TILE_OVERLAP = 0.15
-REMEDIES = ("m3t", "m4t", "m3z", "m4z", "m3o", "m4o")
+REMEDIES = ("m3z", "m4z", "m3o", "m4o", "m3h", "m4h", "m3t", "m4t")
+HIRES_PIXELS = 24_000_000
 
 
 def _k(cond: str) -> int:
@@ -139,6 +144,12 @@ def ask(runner, doc, item, cond: str, log=print) -> dict:
     q = diag.prompt(item, "full")
     budget = diag.MOSAIC_PIXELS
     box = None
+    if cond.endswith("h"):
+        imgs = [_fit(hi, HIRES_PIXELS)]
+        text = _head(k, r, c).replace("The first image shows", "The image shows") + q
+        ans = runner(imgs, text, max_pixels=HIRES_PIXELS)
+        return {"model": runner.name, "id": item.id, "cond": cond, "level": item.level, "type": item.type,
+                "pred": ans, "gold": item.a, "ok": diag.score(ans, item.a, item.kind), "box": None, "n_img": 1}
     if cond.endswith("t"):
         tl = tiles(hi, k)
         imgs = [over] + [_fit(t, budget) for t, _ in tl]
