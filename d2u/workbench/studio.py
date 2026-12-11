@@ -223,32 +223,55 @@ def cf_table(rows, only_flipped=True):
 
 
 # ----------------------------------------------------------------------------- export
-def export(s: Session, name=None):
-    """Write sheet PNG/SVG (+ edited twin), QA JSON and a manifest; return the zip path."""
-    name = name or f"{s.plan.name}_{time.strftime('%Y%m%d-%H%M%S')}"
+def export(s: Session, name=None, factors=(1.0,), pad=60):
+    """Write an item set: sheets (PNG + SVG GT, one per scale factor), qa.json, manifest; return the zip path.
+
+    factors < 1 re-render the same plans with px/m and text px scaled down (the annotation-size ladder).
+    Each item gets images {factor: file}, text_px {factor: px} and crop_box (oracle crop on the 1.0 sheet),
+    so d2u.workbench.evalrun can ask models under full@f / crop / text without the Studio session."""
+    name = name or f"{s.plan.name.replace(':', '_')}_{time.strftime('%Y%m%d-%H%M%S')}"
     out = os.path.join(WORK, "datasets", name)
     os.makedirs(out, exist_ok=True)
-    sheets = [(s.plan.name, s.rendered), (s.plan.name + "_cf", s.rendered_cf)]
-    sheets += [(n, r) for n, (_, r) in s.extra.items()]
-    for tag, r in sheets:
-        if not r:
-            continue
-        for sh in r["sheets"]:
-            sh["image"].save(os.path.join(out, f"{tag}_{sh['name']}.png"))
-            with open(os.path.join(out, f"{tag}_{sh['name']}.svg"), "w") as f:
-                f.write(sh["svg"])
+    factors = sorted({1.0, *map(float, factors)}, reverse=True)
+    plans = {s.plan.name: (s.plan, s.rendered), **s.extra}
+    base = {k: v for k, v in s.style.__dict__.items() if k != "highlight"}
+    files, boxes = {}, {}
+    for pname, (plan, r1) in plans.items():
+        stem = pname.replace(":", "_").replace(" ", "_")
+        for f in factors:
+            r = r1 if f == 1.0 else sheet.render(plan, sheet.SheetStyle(
+                **{**base, "px_per_m": base["px_per_m"] * f, "text_px": max(3.0, base["text_px"] * f),
+                   "line_px": max(0.5, base["line_px"] * f ** 0.5)}))
+            sh = r["sheets"][0]
+            fn = f"{stem}_{sh['name']}@{f:.2f}.png"
+            sh["image"].save(os.path.join(out, fn))
+            with open(os.path.join(out, fn[:-4] + ".svg"), "w") as fh:
+                fh.write(sh["svg"])
+            files[(pname, f)] = fn
+        boxes[pname] = r1["sheets"][0]["boxes"]
+    if s.rendered_cf:
+        sh = s.rendered_cf["sheets"][0]
+        sh["image"].save(os.path.join(out, "counterfactual_after.png"))
     keep = ("id", "plan", "template", "level", "kind", "answer_type", "question", "prompt", "answer", "evidence",
             "params")
+    rows = []
+    for it in s.items:
+        r = {k: it[k] for k in keep if k in it}
+        r["images"] = {f"{f:.2f}": files[(it["plan"], f)] for f in factors}
+        r["text_px"] = {f"{f:.2f}": round(max(3.0, base["text_px"] * f), 2) for f in factors}
+        bx = [boxes[it["plan"]][e] for e in it["evidence"] if e in boxes[it["plan"]]]
+        if bx:
+            r["crop_box"] = [int(min(b[0] for b in bx) - pad), int(min(b[1] for b in bx) - pad),
+                             int(max(b[2] for b in bx) + pad), int(max(b[3] for b in bx) + pad)]
+        rows.append(r)
     with open(os.path.join(out, "qa.json"), "w") as f:
-        json.dump([{k: it[k] for k in keep if k in it} for it in s.items], f, indent=1)
+        json.dump(rows, f, indent=1)
     if s.cf_rows:
         with open(os.path.join(out, "counterfactual.json"), "w") as f:
             json.dump(dict(edit=s.cf_desc, rows=s.cf_rows), f, indent=1)
     with open(os.path.join(out, "manifest.json"), "w") as f:
-        json.dump(dict(plan=s.plan.name, source=s.plan.source,
-                       style={k: v for k, v in s.style.__dict__.items() if k != "highlight"},
-                       n_items=len(s.items), plans=[s.plan.name, *s.extra], edit=s.cf_desc or None,
-                       images="<plan>_<sheet>.png; each QA item's 'plan' names its image"), f, indent=1)
+        json.dump(dict(plan=s.plan.name, source=s.plan.source, style=base, factors=factors,
+                       n_items=len(rows), plans=list(plans), edit=s.cf_desc or None), f, indent=1)
     return shutil.make_archive(out, "zip", out)
 
 

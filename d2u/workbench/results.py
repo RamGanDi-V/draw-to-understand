@@ -35,7 +35,7 @@ def _norm(r, src):
     return dict(model=model, id=iid, cond=r.get("cond", "full"), dataset=ds or "ada",
                 level=f"{ds}:{level}" if ds else level, template=r.get("template", ""),
                 pred=str(r.get("pred", ""))[:400], gold=str(r.get("gold", r.get("answer", ""))),
-                ok=bool(ok), source=os.path.basename(src))
+                ok=bool(ok), text_px=r.get("text_px"), source=os.path.basename(src))
 
 
 def load(paths):
@@ -94,6 +94,28 @@ def heatmap(df, cond="full"):
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8)
     ax.set_title(f"accuracy, condition = {cond}", fontsize=9)
     fig.colorbar(im, ax=ax, fraction=0.03)
+    fig.tight_layout()
+    return fig
+
+
+def breakdown(df):
+    """Accuracy vs. annotation text size (px) per model, from full@F ladder rows; None if there are none."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    d = df[df.cond.str.startswith("full@") & df.text_px.notna()] if "text_px" in df else df.iloc[:0]
+    if d.empty:
+        return None
+    fig, ax = plt.subplots(figsize=(6, 3.2))
+    for m, g in d.groupby("model"):
+        a = g.groupby("text_px").ok.agg(["mean", "count"]).sort_index()
+        ax.plot(a.index, a["mean"], marker="o", label=f"{m}")
+    if "crop" in set(df.cond):
+        for m, g in df[df.cond == "crop"].groupby("model"):
+            ax.axhline(g.ok.mean(), ls=":", lw=1, color="gray")
+    ax.set_xlabel("annotation text height on the image (px)"); ax.set_ylabel("accuracy")
+    ax.set_ylim(-0.02, 1.02); ax.grid(alpha=0.3); ax.legend(fontsize=7)
+    ax.set_title("where reading breaks (dotted: oracle crop)", fontsize=9)
     fig.tight_layout()
     return fig
 

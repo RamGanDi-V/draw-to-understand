@@ -8,12 +8,13 @@ Tabs: 1 Studio (drawing difficulty) · 2 Diagnostics · 3 Runs · 4 Error galler
 from __future__ import annotations
 
 import os
+import time
 
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import gradio as gr  # noqa: E402
 
 from ..qagen import qa as qa_mod
-from . import results, runs, studio
+from . import evalrun, results, runs, studio
 
 INTRO = """# Draw-to-Understand workbench
 **Studio** makes drawings and rule-checked QA · **Diagnostics** compares models on the same items ·
@@ -82,8 +83,11 @@ def _studio_tab():
                 diff_crop = gr.Image(type="pil", label="zoom on the change", height=380)
             cf_tab = gr.Dataframe(headers=["template", "question", "answer", "answer after edit"], interactive=False,
                                   wrap=True, max_height=260, column_widths=["18%", "52%", "15%", "15%"])
+            gr.Markdown("### Export as an item set (Diagnostics can run models on it)")
             with gr.Row():
-                name = gr.Textbox(label="export name (optional)", scale=3)
+                name = gr.Textbox(label="item set name (optional)", scale=2)
+                factors = gr.CheckboxGroup(["0.75", "0.50", "0.35", "0.25"], value=["0.50", "0.25"], scale=2,
+                                           label="also render at scale (annotation-size ladder)")
                 exp = gr.Button("Export PNG + SVG + QA (zip)", scale=1)
             zipf = gr.File(label="download")
 
@@ -139,12 +143,14 @@ def _studio_tab():
 
     ladder_btn.click(do_ladder, sess, ladder_gal)
 
-    def do_export(s, name):
+    def do_export(s, name, factors):
         if not s.plan:
             raise gr.Error("Render a plan first.")
-        return studio.export(s, name or None)
+        z = studio.export(s, name or None, [1.0, *map(float, factors or [])])
+        gr.Info(f"Item set saved: {z[:-4]}  (pick it in Diagnostics → Run models)")
+        return z
 
-    exp.click(do_export, [sess, name], zipf)
+    exp.click(do_export, [sess, name, factors], zipf)
 
 
 def _diag_tab(rows_state):
@@ -163,13 +169,67 @@ def _diag_tab(rows_state):
     summ = gr.Markdown()
     piv = gr.Dataframe(interactive=False, wrap=True)
     hm = gr.Plot()
-    with gr.Accordion("All rows", open=False):
+    with gr.Accordion("Rows (first 500 after filters)", open=False):
         allrows = gr.Dataframe(interactive=False, wrap=True, max_height=400)
-    with gr.Accordion("Run models on items (next step)", open=False):
-        gr.Markdown("Planned: pick an item set (Studio export, Caltrans, ADA) and a model (local HF on a GPU, "
-                    "OpenRouter with a budget cap) and stream results into `work/workbench/results/`. "
-                    "Until then run `notebooks/06_diagnostic_caltrans.ipynb` / `tools/run_diag_colab.py` and "
-                    "load the JSONL here.")
+    brk = gr.Plot(label="accuracy vs annotation size")
+    with gr.Accordion("Run models on a Studio item set", open=False):
+        gr.Markdown("Export an item set in **Studio** first. `baseline:majority` is free and needs no model. "
+                    "`hf:` loads a local model (GPU recommended). `openrouter:` is paid and stops at the budget. "
+                    "Results go to `work/workbench/results/` and resume where they stopped.")
+        with gr.Row():
+            sets0 = evalrun.item_sets()
+            iset = gr.Dropdown(sets0, value=sets0[0] if sets0 else None, label="item set", scale=4,
+                               info="newest first")
+            iref = gr.Button("↻", scale=0, min_width=40)
+        with gr.Row():
+            spec = gr.Dropdown(["baseline:majority"] + evalrun.HF_DEFAULTS + evalrun.OR_DEFAULTS,
+                               value="baseline:majority", allow_custom_value=True, label="model", scale=3)
+            key = gr.Textbox(type="password", label="OpenRouter key (or env OPENROUTER_API_KEY)", scale=2)
+            budget = gr.Number(5.0, label="budget cap (USD)", scale=1)
+        with gr.Row():
+            c0 = evalrun.conditions(evalrun.load_set(sets0[0])[0]) if sets0 else []
+            rconds = gr.CheckboxGroup(c0, value=c0, label="conditions", scale=4)
+            limit = gr.Number(0, label="first N items (0 = all)", precision=0, scale=1)
+        with gr.Row():
+            go = gr.Button("Run", variant="primary")
+            stop = gr.Button("Stop")
+        prog = gr.Markdown()
+
+    def set_conds(p):
+        if not p:
+            return gr.update(choices=[], value=[])
+        cs = evalrun.conditions(evalrun.load_set(p)[0])
+        return gr.update(choices=cs, value=cs)
+
+    def refresh_sets():
+        ss = evalrun.item_sets()
+        return gr.update(choices=ss, value=ss[0] if ss else None), set_conds(ss[0] if ss else None)
+
+    iref.click(refresh_sets, None, [iset, rconds])
+    iset.change(set_conds, iset, rconds)
+
+    def do_run(p, spec, key, budget, conds, limit, cur_files):
+        if not p or not conds:
+            raise gr.Error("Pick an item set and at least one condition.")
+        items, _ = evalrun.load_set(p)
+        try:
+            r = evalrun.make_runner(spec, items, key or None, budget)
+        except Exception as e:
+            raise gr.Error(str(e))
+        ok = n = 0
+        t0 = last = time.time()
+        for k, tot, row in evalrun.run(p, r, conds, limit):
+            if row:
+                n += 1; ok += row["ok"]
+                if time.time() - last < 0.5:
+                    continue
+                last = time.time()
+                cost = f" · ${r.spent:.2f}" if hasattr(r, "spent") else ""
+                yield (f"**{r.name}** {k}/{tot} · acc so far {ok / n:.2f}{cost} · {time.time() - t0:.0f}s\n\n"
+                       f"`{row['cond']}` `{row['id']}` → `{row['pred'][:60]}` (gold `{row['gold']}`)"), gr.update()
+        out = evalrun.out_path(os.path.dirname(p), r.name)
+        yield (f"**done** · {n} new answers · acc {ok / max(n, 1):.2f} · `{out}` (added to the result files above)",
+               gr.update(choices=results.find_files(), value=list(dict.fromkeys([*(cur_files or []), out]))))
 
     refresh.click(lambda: gr.update(choices=results.find_files()), None, files)
 
@@ -184,12 +244,16 @@ def _diag_tab(rows_state):
         hmc = hmc if hmc in cond_list else ("full" if "full" in cond_list else cond_list[0])
         md = (f"{len(df)} answers · {df.model.nunique()} models · {df.id.nunique()} items · "
               f"overall accuracy {df.ok.mean():.2f}")
-        return (rows, md, results.pivot(df), results.heatmap(df, hmc), df.drop(columns=["source"]),
+        return (rows, md, results.pivot(df), results.heatmap(df, hmc), results.breakdown(df),
+                df.drop(columns=["source"]).head(500),
                 gr.update(choices=sorted(all_df.model.unique())), gr.update(choices=cond_list),
                 gr.update(choices=cond_list, value=hmc))
 
-    load.click(do_load, [files, up, models, conds, hm_cond],
-               [rows_state, summ, piv, hm, allrows, models, conds, hm_cond])
+    load_outs = [rows_state, summ, piv, hm, brk, allrows, models, conds, hm_cond]
+    load.click(do_load, [files, up, models, conds, hm_cond], load_outs)
+    ev = go.click(do_run, [iset, spec, key, budget, rconds, limit, files], [prog, files]).then(
+        do_load, [files, up, models, conds, hm_cond], load_outs)
+    stop.click(None, None, None, cancels=[ev])
 
 
 def _runs_tab():
