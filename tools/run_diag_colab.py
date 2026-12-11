@@ -57,6 +57,12 @@ if V2:
 TAG = "_v2" if V2 else ""
 pdf = diag.fetch_pdf(f"{os.path.dirname(OUT)}/sources")
 ITEMS = diag.load_items(f"{CODE}/data/diag/caltrans_items{TAG}.json")
+# CC=True: floor-plan counting density ladder (CubiCasa5K), see d2u/cc.py
+CC = g.get("CC", False)
+if CC:
+    from d2u import cc
+    V2, TAG = True, "_cc"
+    CC_ITEMS = cc.build(f"{os.path.dirname(OUT)}/cubicasa")
 # SIZE=True: size ladder on all items of v1 + v2 (sheet mosaics 1x1 .. 4x4 at a fixed pixel budget)
 if g.get("SIZE", False):
     V2, TAG = True, "_size"     # V2 only to skip ADA
@@ -80,7 +86,10 @@ def frontier_job():
         for m in front:
             try:
                 r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD, log=log)
-                diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
+                if CC:
+                    cc.run(r, CC_ITEMS, out_path=f"{OUT}/cc_frontier.jsonl", log=log)
+                else:
+                    diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
                 if not V2:
                     diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
                 log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
@@ -100,7 +109,10 @@ def open_job():
         try:
             log(f"open model {m}")
             r = diag.HFRunner(m, device_map=DEVICE_MAP)
-            diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans{TAG}.jsonl", log=log)
+            if CC:
+                cc.run(r, CC_ITEMS, out_path=f"{OUT}/cc.jsonl", log=log)
+            else:
+                diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans{TAG}.jsonl", log=log)
             if not V2:
                 diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada.jsonl", log=log)
             del r

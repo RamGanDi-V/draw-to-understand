@@ -501,7 +501,7 @@ class HFRunner:
     def __call__(self, image, text, max_pixels=PIXELS["full"], max_new_tokens=64) -> str:
         import torch
         content = ([{"type": "image", "image": image}] if image is not None else []) + [{"type": "text", "text": text}]
-        msgs = [{"role": "system", "content": [{"type": "text", "text": SYSTEM}]}, {"role": "user", "content": content}]
+        msgs = [{"role": "system", "content": [{"type": "text", "text": getattr(self, "system", SYSTEM)}]}, {"role": "user", "content": content}]
         kw = dict(add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt")
         extra = {"images_kwargs": {"max_pixels": max_pixels}} if image is not None else {}
         try:
@@ -656,7 +656,7 @@ class OpenRouterRunner:
             content.insert(0, {"type": "image_url", "image_url": {"url": url}})
         body = {"model": self.model, "max_tokens": max(max_new_tokens or 0, self.max_new_tokens),
                 "reasoning": {"effort": self.effort}, "usage": {"include": True},
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
+                "messages": [{"role": "system", "content": getattr(self, "system", SYSTEM)}, {"role": "user", "content": content}]}
         for attempt in range(4):
             try:
                 req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
