@@ -866,6 +866,26 @@ fig.savefig(f"{OUT}/caltrans_heatmap.png", dpi=150); plt.show()"""),
 df = pd.DataFrame(rows)
 bad = df[(df.cond == "full") & (~df.ok) & (~df.level.str.startswith("ADA"))][["model", "id", "level", "pred", "gold"]]
 bad.sort_values(["id", "model"])"""),
+    md("""## v2: five failure types where frontier models still fail
+Batch 1 turned out easy for frontier models (GPT / Gemini / Claude about 1.0 on the full sheet). v2 (47 items, 8 sheets)
+targets the failure types reported in recent benchmarks: hint-free whole-sheet **search**, **symbol_count**ing with no text
+to lean on, **line_follow**ing (leaders, table arrows, pipe runs), **cross_view** (section cut / detail bubble <-> the view it
+cuts), and **cross_sheet** references. Two new conditions test the "draw to understand" idea without any training:
+
+* `struct`: the sheet image **plus** the vector primitives of the evidence region (lines, circles, words with coordinates)
+  read from the PDF. Perception is handed over; if accuracy stays low, composing the primitives is the problem.
+* `draw`: the model first redraws the relevant part as a small SVG, then answers. If this beats `full`, making structure
+  explicit helps even before any RL."""),
+    code(r"""#@title Run v2 (same runner; writes caltrans_v2.jsonl / caltrans_frontier_v2.jsonl)
+V2 = True
+FRONTIER = ["openai/gpt-6.2-astra", "google/gemini-4-neon", "anthropic/claude-fable-5.2"]   # same as batch 1
+BUDGET_USD = 24.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+    code(r"""#@title v2 accuracy by failure type x condition
+rows2 = [json.loads(l) for f in ["caltrans_v2.jsonl", "caltrans_frontier_v2.jsonl"] if os.path.exists(f"{OUT}/{f}") for l in open(f"{OUT}/{f}")]
+d2 = pd.DataFrame(rows2)
+display(d2.pivot_table(index=["model", "type"], columns="cond", values="ok", aggfunc="mean").round(2))
+display(d2.pivot_table(index="model", columns="cond", values="ok", aggfunc="mean").round(2))"""),
 ]
 
 

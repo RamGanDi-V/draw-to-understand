@@ -2,8 +2,9 @@
 at the same time (frontier calls are network-bound, so they run in a background thread).
 
 Use from notebook 06 after the setup cell:  %run -i tools/run_diag_colab.py
-Reads MODELS, CONDS, RUN_OPEN, RUN_FRONTIER, FRONTIER, BUDGET_USD, OUT, DEVICE_MAP, CODE from the
-notebook if set. Open-model rows go to OUT/caltrans.jsonl and OUT/ada.jsonl, frontier rows to
+Reads MODELS, CONDS, RUN_OPEN, RUN_FRONTIER, FRONTIER, BUDGET_USD, OUT, DEVICE_MAP, CODE, V2 from the
+notebook if set. V2=True runs the v2 item set (data/diag/caltrans_items_v2.json, five frontier
+failure types, conditions full/crop/text/struct/draw), writes *_v2.jsonl files and skips ADA. Open-model rows go to OUT/caltrans.jsonl and OUT/ada.jsonl, frontier rows to
 OUT/caltrans_frontier.jsonl and OUT/ada_frontier.jsonl (separate files: two writers). Progress is
 logged to OUT/run_log.txt so it can be followed from the Colab terminal (tail -f).
 """
@@ -50,8 +51,12 @@ def openrouter_key():
     return None
 
 
+V2 = g.get("V2", False)
+if V2:
+    CONDS = g.get("CONDS_V2", diag.CONDITIONS_V2)
+TAG = "_v2" if V2 else ""
 pdf = diag.fetch_pdf(f"{os.path.dirname(OUT)}/sources")
-ITEMS = diag.load_items(f"{CODE}/data/diag/caltrans_items.json")
+ITEMS = diag.load_items(f"{CODE}/data/diag/caltrans_items{TAG}.json")
 ADA_QA, ADA_IMG = f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada"
 
 
@@ -69,8 +74,9 @@ def frontier_job():
         for m in front:
             try:
                 r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD, log=log)
-                diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier.jsonl", log=log)
-                diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
+                diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
+                if not V2:
+                    diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
                 log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
             except diag.BudgetExceeded:
                 raise
@@ -88,8 +94,9 @@ def open_job():
         try:
             log(f"open model {m}")
             r = diag.HFRunner(m, device_map=DEVICE_MAP)
-            diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl", log=log)
-            diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada.jsonl", log=log)
+            diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans{TAG}.jsonl", log=log)
+            if not V2:
+                diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada.jsonl", log=log)
             del r
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()

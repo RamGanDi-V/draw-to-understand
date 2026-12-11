@@ -11,6 +11,11 @@ a failure:
   text      no image (is the answer guessable from the question / priors?)
   ocr       whole sheet + every word of the sheet with its position, from the PDF text layer
             (perfect OCR: if the model still fails, reading is not the problem)
+  struct    whole sheet + the vector structure of the evidence box (or the sheet), read from the PDF:
+            line segments, circles and words with coordinates ("oracle structure injection": if the
+            model still fails, perceiving the primitives is not the problem, composing them is)
+  draw      draw-then-answer: the model first redraws the relevant part as a small SVG, then answers
+            (does making the structure explicit help, without any training?)
   cf        counterfactual: one number in the evidence is replaced in the PDF itself and the sheet
             is re-rendered; the answer must change with it (does the model look, or recall?)
 
@@ -30,7 +35,10 @@ from PIL import Image, ImageDraw
 CALTRANS_URL = ("https://dot.ca.gov/-/media/dot-media/programs/design/documents/"
                 "locked_entire-2023-revised-standard-plans_130-sheets-a11y.pdf")
 CONDITIONS = ("full", "hires", "crop", "text", "ocr", "cf")
-PIXELS = {"full": 1024 * 1024, "hires": 2200 * 1300, "crop": 1024 * 1024, "ocr": 1024 * 1024, "cf": 1024 * 1024}
+CONDITIONS_V2 = ("full", "crop", "text", "struct", "draw")
+PIXELS = {"full": 1024 * 1024, "hires": 2200 * 1300, "crop": 1024 * 1024, "ocr": 1024 * 1024, "cf": 1024 * 1024,
+          "struct": 1024 * 1024, "draw": 1024 * 1024}
+NEW_TOKENS = {"draw": 1536}   # draw-then-answer needs room for the sketch; everything else is short
 
 
 def fetch_pdf(dest_dir: str, url: str = CALTRANS_URL) -> str:
@@ -63,6 +71,141 @@ def pdf_to_norm(page, rect) -> list[float]:
     r = fitz.Rect(rect) * page.rotation_matrix if page.rotation else fitz.Rect(rect)
     return [round((r.x0 - d.x0) / d.width, 4), round((r.y0 - d.y0) / d.height, 4),
             round((r.x1 - d.x0) / d.width, 4), round((r.y1 - d.y0) / d.height, 4)]
+
+
+# ---------------------------------------------------------------- vector structure ("oracle" perception)
+def _npt(page, p):
+    """PDF point -> normalised displayed-page point."""
+    d = _disp_rect(page)
+    q = fitz.Point(p) * page.rotation_matrix if page.rotation else fitz.Point(p)
+    return (q.x - d.x0) / d.width, (q.y - d.y0) / d.height
+
+
+def _clip_seg(a, b, f):
+    """Liang-Barsky clip of segment a-b to frame f = (x0, y0, x1, y1); None if outside."""
+    (x0, y0), (x1, y1) = a, b
+    dx, dy = x1 - x0, y1 - y0
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x0 - f[0]), (dx, f[2] - x0), (-dy, y0 - f[1]), (dy, f[3] - y0)):
+        if p == 0:
+            if q < 0:
+                return None
+            continue
+        t = q / p
+        if p < 0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+        if t0 > t1:
+            return None
+    return (x0 + t0 * dx, y0 + t0 * dy), (x0 + t1 * dx, y0 + t1 * dy)
+
+
+_PRIM_CACHE = {}
+
+
+def _page_prims(page):
+    """All segments / circles / small fills of a page in normalised displayed coordinates (cached:
+    a dense sheet has ~35k paths, so this is done once per page)."""
+    import numpy as np
+    key = (id(page.parent), page.number)
+    if key in _PRIM_CACHE:
+        return _PRIM_CACHE[key]
+    d0 = _disp_rect(page)
+    M = page.rotation_matrix if page.rotation else fitz.Identity
+    pts, circ, fills = [], [], []
+
+    def n(p):
+        q = fitz.Point(p) * M
+        return (q.x - d0.x0) / d0.width, (q.y - d0.y0) / d0.height
+    for d in page.get_drawings():
+        r = fitz.Rect(d["rect"])
+        its = d["items"]
+        if len(its) == 4 and all(i[0] == "c" for i in its) and abs(r.width - r.height) < 0.15 * max(r.width, r.height, 1e-6):
+            a, b = n(r.tl), n(r.br)
+            circ.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, abs(b[0] - a[0]) / 2))
+            continue
+        if d.get("fill") is not None and max(r.width, r.height) < 12:
+            a, b = n(r.tl), n(r.br)
+            fills.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
+        for it in its:
+            if it[0] == "l":
+                pts.append(n(it[1]) + n(it[2]))
+            elif it[0] == "c":
+                pts.append(n(it[1]) + n(it[4]))
+            elif it[0] in ("re", "qu"):
+                q = it[1].quad if it[0] == "re" else it[1]
+                for u, v in ((q.ul, q.ur), (q.ur, q.lr), (q.lr, q.ll), (q.ll, q.ul)):
+                    pts.append(n(u) + n(v))
+    out = (np.array(pts or [[0, 0, 0, 0]], dtype=float), np.array(circ or [[0, 0, 0]], dtype=float),
+           np.array(fills or [[-1, -1]], dtype=float))
+    _PRIM_CACHE[key] = out
+    return out
+
+
+def primitives(page, box=None):
+    """Line segments, circles and small filled shapes of the vector drawing inside `box` (or the
+    whole sheet), as integers in 0-1000 of that frame (so a small box is described finely).
+    Circles are paths of four Bezier curves with a square bounding box (concentric copies, used
+    to draw thick dots, are merged); other curves are kept as their chords."""
+    segs, circ, fil = _page_prims(page)
+    f = tuple(box) if box else (0.0, 0.0, 1.0, 1.0)
+    sx, sy = 1000 / (f[2] - f[0]), 1000 / (f[3] - f[1])
+    to = lambda x, y: (int(round((x - f[0]) * sx)), int(round((y - f[1]) * sy)))
+    lo_x, hi_x = segs[:, [0, 2]].min(1), segs[:, [0, 2]].max(1)
+    lo_y, hi_y = segs[:, [1, 3]].min(1), segs[:, [1, 3]].max(1)
+    keep = (hi_x >= f[0]) & (lo_x <= f[2]) & (hi_y >= f[1]) & (lo_y <= f[3])
+    lines = set()
+    for x0, y0, x1, y1 in segs[keep]:
+        c = _clip_seg((x0, y0), (x1, y1), f)
+        if c:
+            a, b = to(*c[0]), to(*c[1])
+            if a != b:
+                lines.add(tuple(sorted((a, b))))
+    ins = lambda x, y: f[0] <= x <= f[2] and f[1] <= y <= f[3]
+    cs = [(*to(x, y), max(1, int(round(r * sx)))) for x, y, r in circ if r > 0 and ins(x, y)]
+    merged = []   # concentric copies (thick dots): biggest radius first
+    for x, y, r in sorted(cs, key=lambda c: -c[2]):
+        if not any((x - u) ** 2 + (y - v) ** 2 <= min(10, max(2, 0.3 * w)) ** 2 for u, v, w in merged):
+            merged.append((x, y, r))
+    fills = sorted({to(x, y) for x, y in fil if ins(x, y)})
+    return sorted(lines), sorted(merged), fills
+
+
+def struct_prompt(page, box=None, max_lines: int = 700, max_words: int = 600) -> str:
+    """The 'perfect perception' context: primitives + words of the evidence box (or whole sheet).
+    Long lists keep the longest segments (short ones are mostly hatching and arrowheads)."""
+    lines, circles, fills = primitives(page, box)
+    if len(lines) > max_lines:
+        lines = sorted(lines, key=lambda s: -((s[0][0] - s[1][0]) ** 2 + (s[0][1] - s[1][1]) ** 2))[:max_lines]
+        lines.sort()
+    f = tuple(box) if box else (0.0, 0.0, 1.0, 1.0)
+    ws = []
+    for w in words(page, box)[:max_words]:
+        cx, cy = (w["b"][0] + w["b"][2]) / 2, (w["b"][1] + w["b"][3]) / 2
+        ws.append(f"{w['t']}@({int(1000 * (cx - f[0]) / (f[2] - f[0]))},{int(1000 * (cy - f[1]) / (f[3] - f[1]))})")
+    frame = ("the region of the sheet that holds the evidence (the image still shows the whole sheet; "
+             "coordinates are relative to that region)") if box else "the whole sheet"
+    return (f"Vector structure of {frame}, read from the CAD file. Coordinates x,y in 0-1000 from the "
+            "top-left corner of that frame.\n"
+            f"LINES x1,y1,x2,y2 ({len(lines)}): " + " ".join(f"{a[0]},{a[1]},{b[0]},{b[1]}" for a, b in lines) + "\n"
+            f"CIRCLES cx,cy,r ({len(circles)}): " + " ".join(f"{x},{y},{r}" for x, y, r in circles) + "\n"
+            f"FILLED small shapes x,y ({len(fills)}): " + " ".join(f"{x},{y}" for x, y in fills) + "\n"
+            f"WORDS word@(x,y) ({len(ws)}): " + " ".join(ws) + "\n\n")
+
+
+DRAW_HEAD = ("Before answering, redraw the part of the drawing you need for this question as a compact SVG "
+             "(viewBox 0 0 1000 1000, only the relevant elements: lines, circles, simple shapes and their text "
+             "labels, at their positions on the sheet). Then check the question against your SVG. ")
+DRAW_TAIL = "After the SVG, write the final answer on the last line as 'Answer: <answer>'. "
+
+
+def final_answer(pred: str) -> str:
+    """Text after the last 'Answer:' (draw-then-answer output); the whole output if there is none."""
+    if not pred:
+        return pred
+    m = list(re.finditer(r"answer\s*[:：]", pred, re.I))
+    return pred[m[-1].end():].strip().strip("*` ") if m else pred.strip().split("\n")[-1]
 
 
 # ---------------------------------------------------------------- rendering
@@ -170,6 +313,7 @@ class Item:
     mark: list = field(default_factory=list)  # optional red box drawn on the image
     cf: dict = field(default_factory=dict)    # {"old","new","a","box"?,"nth"?}
     note: str = ""
+    type: str = ""            # v2 failure type: search | symbol_count | line_follow | cross_view | cross_sheet
 
 
 def load_items(path: str) -> list[Item]:
@@ -197,6 +341,11 @@ def prompt(item: Item, cond: str, page=None) -> str:
         head = ocr_prompt(page)
     elif cond == "crop":
         head = "(The image is a crop of the sheet that contains the part needed to answer.)\n"
+    elif cond == "struct":
+        head = struct_prompt(page, item.box or None)
+    if cond == "draw":
+        return (f"Sheet: Caltrans {item.plan}.\n{item.q}\n{DRAW_HEAD}{DRAW_TAIL}"
+                f"In the answer line: {SUFFIX[item.kind][0].lower()}{SUFFIX[item.kind][1:]}")
     return f"{head}Sheet: Caltrans {item.plan}.\n{item.q}\n{SUFFIX[item.kind]}"
 
 
@@ -331,9 +480,11 @@ def run(runner, doc, items, conds=CONDITIONS, out_path=None, log=print):
             if built is None:
                 continue
             img, text, gold = built
-            ans = runner(img, text, max_pixels=PIXELS.get(c, PIXELS["full"]))
-            r = {"model": runner.name, "id": it.id, "cond": c, "level": it.level, "pred": ans, "gold": gold,
-                 "ok": score(ans, gold, it.kind)}
+            kw = {"max_new_tokens": NEW_TOKENS[c]} if c in NEW_TOKENS else {}
+            ans = runner(img, text, max_pixels=PIXELS.get(c, PIXELS["full"]), **kw)
+            scored = final_answer(ans) if c == "draw" else ans
+            r = {"model": runner.name, "id": it.id, "cond": c, "level": it.level, "type": it.type,
+                 "pred": ans, "gold": gold, "ok": score(scored, gold, it.kind)}
             rows.append(r)
             if out_path:
                 with open(out_path, "a") as f:
