@@ -124,9 +124,12 @@ ZOOM_ASK = ("You may zoom in once before answering. Reply with ONLY the region o
             "coordinates of the image (x to the right, y down). Do not answer the question yet.\n")
 
 
+ZOOM_TAIL = 'Output only the box as JSON, e.g. {"bbox_2d": [x0, y0, x1, y1]}.'
+
+
 def parse_box(s: str):
     s = s or ""
-    br = re.findall(r"\[([^\]]*)\]", s)            # prefer the last [...] group
+    br = re.findall(r"\[([^\[\]]*)\]", s)            # prefer the last [...] group
     nums = [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", br[-1] if br else s)]
     if len(nums) < 4:
         return None
@@ -162,7 +165,9 @@ def ask(runner, doc, item, cond: str, log=print) -> dict:
                 f"order; each tile's region of the first image as [x0, y0, x1, y1] in 0-1000: {desc}.\n" + q)
     else:
         if cond.endswith("z"):
-            raw = runner([over], ZOOM_ASK + _head(k, r, c) + q, max_pixels=budget, max_new_tokens=64)
+            # the answer-format suffix is left out here: with it, small models answer instead of boxing
+            ask_q = f"Sheet: Caltrans {item.plan}.\nQuestion: {item.q}\n"
+            raw = runner([over], ZOOM_ASK + _head(k, r, c) + ask_q + ZOOM_TAIL, max_pixels=budget, max_new_tokens=64)
             box = parse_box(diag.final_answer(raw) if "answer" in raw.lower() else raw)
             if box is None:
                 log(f"  zoom box unreadable for {item.id}: {raw[:60]!r}; using the whole image")
