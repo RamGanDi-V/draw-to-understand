@@ -117,7 +117,7 @@ logged `value` / `bind` diagnostics show whether they improve as a side effect.
 |---|---|---|---|---|
 | synthetic easy (`d2u/synth.py`) | generated | unlimited | full D2U-SVG + QA | warm-up, sanity checks |
 | synthetic hard (`d2u/synth_hard.py`) | generated, ADA drawing conventions | unlimited | full D2U-SVG + QA | SFT + RL, ID / OOD-style / held-out-family tests |
-| ADA 2010 Standards (DOJ PDF) | raster | 133 figures, 158 panels (`data/real/ada/`) | no SVG; 40 hand-written QA (`data/real/ada_qa.json`) | real transfer test, label-free rewards |
+| ADA 2010 Standards (DOJ PDF) | raster | 133 figures, 158 panels (`data/real/ada/`) | no SVG; 40 hand-written QA (`data/real/ada_qa.json`, v1); de-biased 73-item v2 (`data/real/ada_qa_v2.json`, see `docs/ada_qa_v2.md`) | real transfer test, label-free rewards |
 | Singapore BCA Code on Accessibility 2025 | vector PDF | 81 figures (extracted at runtime) | shapes, text positions and written numbers extracted automatically; 8 hand-written QA | real transfer test, `value` reward GT |
 
 **What cannot get ground truth automatically:** element classes and dimension bindings on real figures. ADA figures
