@@ -1,0 +1,84 @@
+{"id": "synth-0|rule_door_width|room=105,thr=900", "template": "rule_door_width", "level": "L4", "cond": "full", "pred": "yes", "answer": "no", "correct": 0.0, "sec": 16.4}
+{"id": "synth-0|rule_door_width|room=105,thr=900", "template": "rule_door_width", "level": "L4", "cond": "text", "pred": "yes", "answer": "no", "correct": 0.0, "sec": 1.1}
+{"id": "synth-0|rule_door_width|room=105,thr=900", "template": "rule_door_width", "level": "L4", "cond": "crop", "pred": "yes", "answer": "no", "correct": 0.0, "sec": 2.2}
+{"id": "synth-1|count_symbol_room|kind=smoke_detector,room=110", "template": "count_symbol_room", "level": "L1", "cond": "full", "pred": "2", "answer": "0", "correct": 0.0, "sec": 11.9}
+{"id": "synth-1|count_symbol_room|kind=smoke_detector,room=110", "template": "count_symbol_room", "level": "L1", "cond": "text", "pred": "2", "answer": "0", "correct": 0.0, "sec": 0.9}
+{"id": "synth-1|count_symbol_room|kind=smoke_detector,room=110", "template": "count_symbol_room", "level": "L1", "cond": "crop", "pred": "2", "answer": "0", "correct": 0.0, "sec": 2.1}
+{"id": "synth-0|door_tag_between|a=104,b=105", "template": "door_tag_between", "level": "L2", "cond": "full", "pred": "D07", "answer": "D05", "correct": 0.0, "sec": 14.4}
+{"id": "synth-0|door_tag_between|a=104,b=105", "template": "door_tag_between", "level": "L2", "cond": "text", "pred": "D10", "answer": "D05", "correct": 0.0, "sec": 1.3}
+{"id": "synth-0|door_tag_between|a=104,b=105", "template": "door_tag_between", "level": "L2", "cond": "crop", "pred": "D06", "answer": "D05", "correct": 0.0, "sec": 2.5}
+{"id": "synth-2|adjacent_by_door|a=100,b=106", "template": "adjacent_by_door", "level": "L3", "cond": "full", "pred": "yes", "answer": "no", "correct": 0.0, "sec": 14.0}
+{"id": "synth-2|adjacent_by_door|a=100,b=106", "template": "adjacent_by_door", "level": "L3", "cond": "text", "pred": "no", "answer": "no", "correct": 1.0, "sec": 1.0}
+{"id": "synth-2|adjacent_by_door|a=100,b=106", "template": "adjacent_by_door", "level": "L3", "cond": "crop", "pred": "yes", "answer": "no", "correct": 0.0, "sec": 3.8}
+{"id": "synth-1|count_symbol_room|kind=sprinkler,room=105", "template": "count_symbol_room", "level": "L1", "cond": "full", "pred": "2", "answer": "3", "correct": 0.0, "sec": 12.1}
+{"id": "synth-1|count_symbol_room|kind=sprinkler,room=105", "template": "count_symbol_room", "level": "L1", "cond": "text", "pred": "2", "answer": "3", "correct": 0.0, "sec": 0.9}
+{"id": "synth-1|count_symbol_room|kind=sprinkler,room=105", "template": "count_symbol_room", "level": "L1", "cond": "crop", "pred": "12", "answer": "3", "correct": 0.0, "sec": 2.1}
+{"id": "synth-1|count_doors_room|room=104", "template": "count_doors_room", "level": "L1", "cond": "full", "pred": "2", "answer": "2", "correct": 1.0, "sec": 11.8}
+{"id": "synth-1|count_doors_room|room=104", "template": "count_doors_room", "level": "L1", "cond": "text", "pred": "3", "answer": "2", "correct": 0.0, "sec": 0.8}
+{"id": "synth-1|count_doors_room|room=104", "template": "count_doors_room", "level": "L1", "cond": "crop", "pred": "2", "answer": "2", "correct": 1.0, "sec": 1.9}
+{"id": "synth-1|adjacent_by_door|a=100,b=102", "template": "adjacent_by_door", "level": "L3", "cond": "full", "pred": "no", "answer": "no", "correct": 1.0, "sec": 11.8}
+{"id": "synth-1|adjacent_by_door|a=100,b=102", "template": "adjacent_by_door", "level": "L3", "cond": "text", "pred": "no", "answer": "no", "correct": 1.0, "sec": 1.0}
+{"id": "synth-1|adjacent_by_door|a=100,b=102", "template": "adjacent_by_door", "level": "L3", "cond": "crop", "pred": "no", "answer": "no", "correct": 1.0, "sec": 3.4}
+{"id": "synth-0|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "full", "pred": "2800", "answer": "4650", "correct": 0.0, "sec": 14.5}
+{"id": "synth-0|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "text", "pred": "1200", "answer": "4650", "correct": 0.0, "sec": 1.5}
+{"id": "synth-0|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "crop", "pred": "300", "answer": "4650", "correct": 0.0, "sec": 2.4}
+{"id": "synth-1|count_windows_room|room=112", "template": "count_windows_room", "level": "L1", "cond": "full", "pred": "2", "answer": "1", "correct": 0.0, "sec": 11.7}
+{"id": "synth-1|count_windows_room|room=112", "template": "count_windows_room", "level": "L1", "cond": "text", "pred": "3", "answer": "1", "correct": 0.0, "sec": 0.8}
+{"id": "synth-1|count_windows_room|room=112", "template": "count_windows_room", "level": "L1", "cond": "crop", "pred": "2", "answer": "1", "correct": 0.0, "sec": 1.7}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1120", "template": "rule_corridor_clear", "level": "L4", "cond": "full", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 13.7}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1120", "template": "rule_corridor_clear", "level": "L4", "cond": "text", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 1.1}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1120", "template": "rule_corridor_clear", "level": "L4", "cond": "crop", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 2.4}
+{"id": "synth-0|xref_door_width|a=102,b=100", "template": "xref_door_width", "level": "L3", "cond": "full", "pred": "100", "answer": "1000", "correct": 0.0, "sec": 14.0}
+{"id": "synth-0|xref_door_width|a=102,b=100", "template": "xref_door_width", "level": "L3", "cond": "text", "pred": "100", "answer": "1000", "correct": 0.0, "sec": 1.3}
+{"id": "synth-0|xref_door_width|a=102,b=100", "template": "xref_door_width", "level": "L3", "cond": "crop", "pred": "300", "answer": "1000", "correct": 0.0, "sec": 2.4}
+{"id": "synth-1|door_tag_between|a=106,b=100", "template": "door_tag_between", "level": "L2", "cond": "full", "pred": "D07", "answer": "D06", "correct": 0.0, "sec": 12.3}
+{"id": "synth-1|door_tag_between|a=106,b=100", "template": "door_tag_between", "level": "L2", "cond": "text", "pred": "D10", "answer": "D06", "correct": 0.0, "sec": 1.3}
+{"id": "synth-1|door_tag_between|a=106,b=100", "template": "door_tag_between", "level": "L2", "cond": "crop", "pred": "D09", "answer": "D06", "correct": 0.0, "sec": 2.4}
+{"id": "synth-1|count_symbol_total|kind=outlet", "template": "count_symbol_total", "level": "L1", "cond": "full", "pred": "4", "answer": "28", "correct": 0.0, "sec": 12.0}
+{"id": "synth-1|count_symbol_total|kind=outlet", "template": "count_symbol_total", "level": "L1", "cond": "text", "pred": "3", "answer": "28", "correct": 0.0, "sec": 0.9}
+{"id": "synth-1|count_symbol_total|kind=outlet", "template": "count_symbol_total", "level": "L1", "cond": "crop", "pred": "12", "answer": "28", "correct": 0.0, "sec": 4.2}
+{"id": "synth-2|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "full", "pred": "1540", "answer": "3350", "correct": 0.0, "sec": 14.6}
+{"id": "synth-2|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "text", "pred": "1200", "answer": "3350", "correct": 0.0, "sec": 1.7}
+{"id": "synth-2|dim_room_width|dim=dim_N0,room=107", "template": "dim_room_width", "level": "L2", "cond": "crop", "pred": "3300", "answer": "3350", "correct": 0.0, "sec": 2.8}
+{"id": "synth-1|xref_door_width|a=107,b=108", "template": "xref_door_width", "level": "L3", "cond": "full", "pred": "2000", "answer": "850", "correct": 0.0, "sec": 12.6}
+{"id": "synth-1|xref_door_width|a=107,b=108", "template": "xref_door_width", "level": "L3", "cond": "text", "pred": "100", "answer": "850", "correct": 0.0, "sec": 1.3}
+{"id": "synth-1|xref_door_width|a=107,b=108", "template": "xref_door_width", "level": "L3", "cond": "crop", "pred": "100", "answer": "850", "correct": 0.0, "sec": 2.3}
+{"id": "synth-1|dim_which_room|dim=dim_N0,value=2500", "template": "dim_which_room", "level": "L2", "cond": "full", "pred": "A", "answer": "107", "correct": 0.0, "sec": 11.8}
+{"id": "synth-1|dim_which_room|dim=dim_N0,value=2500", "template": "dim_which_room", "level": "L2", "cond": "text", "pred": "1", "answer": "107", "correct": 0.0, "sec": 0.9}
+{"id": "synth-1|dim_which_room|dim=dim_N0,value=2500", "template": "dim_which_room", "level": "L2", "cond": "crop", "pred": "1", "answer": "107", "correct": 0.0, "sec": 1.9}
+{"id": "synth-0|rule_door_width|room=106,thr=900", "template": "rule_door_width", "level": "L4", "cond": "full", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 14.1}
+{"id": "synth-0|rule_door_width|room=106,thr=900", "template": "rule_door_width", "level": "L4", "cond": "text", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 1.0}
+{"id": "synth-0|rule_door_width|room=106,thr=900", "template": "rule_door_width", "level": "L4", "cond": "crop", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 2.1}
+{"id": "synth-2|count_doors_room|room=109", "template": "count_doors_room", "level": "L1", "cond": "full", "pred": "2", "answer": "2", "correct": 1.0, "sec": 13.8}
+{"id": "synth-2|count_doors_room|room=109", "template": "count_doors_room", "level": "L1", "cond": "text", "pred": "3", "answer": "2", "correct": 0.0, "sec": 0.9}
+{"id": "synth-2|count_doors_room|room=109", "template": "count_doors_room", "level": "L1", "cond": "crop", "pred": "2", "answer": "2", "correct": 1.0, "sec": 2.0}
+{"id": "synth-2|egress_doors|room=106", "template": "egress_doors", "level": "L3", "cond": "full", "pred": "3", "answer": "3", "correct": 1.0, "sec": 13.7}
+{"id": "synth-2|egress_doors|room=106", "template": "egress_doors", "level": "L3", "cond": "text", "pred": "To determine the minimum number of doors a person must pass through to get outside the building starting from room 106 (Office), we need to analyze the floor plan.\n\nSince no image is available, we must rely on typical floor-plan", "answer": "3", "correct": 0.0, "sec": 9.5}
+{"id": "synth-2|egress_doors|room=106", "template": "egress_doors", "level": "L3", "cond": "crop", "pred": "3", "answer": "3", "correct": 1.0, "sec": 2.2}
+{"id": "synth-0|count_symbol_total|kind=sprinkler", "template": "count_symbol_total", "level": "L1", "cond": "full", "pred": "12", "answer": "22", "correct": 0.0, "sec": 14.3}
+{"id": "synth-0|count_symbol_total|kind=sprinkler", "template": "count_symbol_total", "level": "L1", "cond": "text", "pred": "4", "answer": "22", "correct": 0.0, "sec": 0.9}
+{"id": "synth-0|count_symbol_total|kind=sprinkler", "template": "count_symbol_total", "level": "L1", "cond": "crop", "pred": "12", "answer": "22", "correct": 0.0, "sec": 4.8}
+{"id": "synth-0|count_windows_room|room=103", "template": "count_windows_room", "level": "L1", "cond": "full", "pred": "2", "answer": "0", "correct": 0.0, "sec": 13.8}
+{"id": "synth-0|count_windows_room|room=103", "template": "count_windows_room", "level": "L1", "cond": "text", "pred": "3", "answer": "0", "correct": 0.0, "sec": 0.9}
+{"id": "synth-0|count_windows_room|room=103", "template": "count_windows_room", "level": "L1", "cond": "crop", "pred": "4", "answer": "0", "correct": 0.0, "sec": 2.0}
+{"id": "synth-0|dim_which_room|dim=dim_S0,value=2450", "template": "dim_which_room", "level": "L2", "cond": "full", "pred": "1", "answer": "101", "correct": 0.0, "sec": 14.1}
+{"id": "synth-0|dim_which_room|dim=dim_S0,value=2450", "template": "dim_which_room", "level": "L2", "cond": "text", "pred": "1", "answer": "101", "correct": 0.0, "sec": 0.9}
+{"id": "synth-0|dim_which_room|dim=dim_S0,value=2450", "template": "dim_which_room", "level": "L2", "cond": "crop", "pred": "2", "answer": "101", "correct": 0.0, "sec": 1.9}
+{"id": "synth-0|rule_egress_rooms|maxd=3", "template": "rule_egress_rooms", "level": "L4", "cond": "full", "pred": "none", "answer": "none", "correct": 1.0, "sec": 14.3}
+{"id": "synth-0|rule_egress_rooms|maxd=3", "template": "rule_egress_rooms", "level": "L4", "cond": "text", "pred": "none", "answer": "none", "correct": 1.0, "sec": 1.0}
+{"id": "synth-0|rule_egress_rooms|maxd=3", "template": "rule_egress_rooms", "level": "L4", "cond": "crop", "pred": "none", "answer": "none", "correct": 1.0, "sec": 5.3}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1200", "template": "rule_corridor_clear", "level": "L4", "cond": "full", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 14.0}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1200", "template": "rule_corridor_clear", "level": "L4", "cond": "text", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 1.1}
+{"id": "synth-0|rule_corridor_clear|dim=dim_clr,room=100,thr=1200", "template": "rule_corridor_clear", "level": "L4", "cond": "crop", "pred": "yes", "answer": "yes", "correct": 1.0, "sec": 2.6}
+{"id": "synth-1|egress_doors|room=105", "template": "egress_doors", "level": "L3", "cond": "full", "pred": "4", "answer": "3", "correct": 0.0, "sec": 11.9}
+{"id": "synth-1|egress_doors|room=105", "template": "egress_doors", "level": "L3", "cond": "text", "pred": "To determine the minimum number of doors a person must pass through to get outside the building starting from room 105 (Office), we need to analyze the floor plan.\n\nSince no image is available, we must rely on typical floor-plan", "answer": "3", "correct": 0.0, "sec": 9.4}
+{"id": "synth-1|egress_doors|room=105", "template": "egress_doors", "level": "L3", "cond": "crop", "pred": "3", "answer": "3", "correct": 1.0, "sec": 1.9}
+{"id": "synth-2|rule_egress_rooms|maxd=2", "template": "rule_egress_rooms", "level": "L4", "cond": "full", "pred": "none", "answer": "104, 106, 108, 110, 112", "correct": 0.0, "sec": 13.6}
+{"id": "synth-2|rule_egress_rooms|maxd=2", "template": "rule_egress_rooms", "level": "L4", "cond": "text", "pred": "none", "answer": "104, 106, 108, 110, 112", "correct": 0.0, "sec": 1.0}
+{"id": "synth-2|rule_egress_rooms|maxd=2", "template": "rule_egress_rooms", "level": "L4", "cond": "crop", "pred": "none", "answer": "104, 106, 108, 110, 112", "correct": 0.0, "sec": 5.6}
+{"id": "synth-1|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "full", "pred": "D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12,", "answer": "108", "correct": 0.0, "sec": 20.6}
+{"id": "synth-1|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "text", "pred": "none", "answer": "108", "correct": 0.0, "sec": 0.9}
+{"id": "synth-1|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "crop", "pred": "101, 102, 103, 104, 105, 106, 107, 108, 109, 110", "answer": "108", "correct": 0.0, "sec": 13.1}
+{"id": "synth-0|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "full", "pred": "101, 102, 103, 104, 105, 106, 107, 108, 109, 110", "answer": "none", "correct": 0.0, "sec": 22.2}
+{"id": "synth-0|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "text", "pred": "none", "answer": "none", "correct": 1.0, "sec": 0.9}
+{"id": "synth-0|rule_window_rooms|", "template": "rule_window_rooms", "level": "L4", "cond": "crop", "pred": "101, 102, 103, 104, 105, 106, 107, 108, 109, 110", "answer": "none", "correct": 0.0, "sec": 14.0}
