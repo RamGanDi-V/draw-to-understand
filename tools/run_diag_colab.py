@@ -63,6 +63,16 @@ if CC:
     from d2u import cc
     V2, TAG = True, "_cc"
     CC_ITEMS = cc.build(f"{os.path.dirname(OUT)}/cubicasa")
+ITEMS_FRONTIER = None
+# AUTOQA=True: auto-generated read / dots / label items (data/diag/autoqa_items.json) on the size
+# ladder; frontier models get only the core subset (AUTOQA_CORE_FRONTIER, default True)
+if g.get("AUTOQA", False):
+    import json as _json
+    V2, TAG = True, "_autoqa"
+    CONDS = g.get("CONDS_AUTOQA", diag.CONDITIONS_SIZE)
+    _raw = _json.load(open(f"{CODE}/data/diag/autoqa_items.json"))["items"]
+    ITEMS = [diag.Item(**{k: v for k, v in r.items() if k != "core"}) for r in _raw]
+    ITEMS_FRONTIER = [it for it, r in zip(ITEMS, _raw) if r["core"]] if g.get("AUTOQA_CORE_FRONTIER", True) else ITEMS
 # SIZE=True: size ladder on all items of v1 + v2 (sheet mosaics 1x1 .. 4x4 at a fixed pixel budget)
 if g.get("SIZE", False):
     V2, TAG = True, "_size"     # V2 only to skip ADA
@@ -89,7 +99,8 @@ def frontier_job():
                 if CC:
                     cc.run(r, CC_ITEMS, out_path=f"{OUT}/cc_frontier.jsonl", log=log)
                 else:
-                    diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
+                    diag.run(r, doc, g.get("ITEMS_FRONTIER") or ITEMS, conds=CONDS,
+                             out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
                 if not V2:
                     diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
                 log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")

@@ -1,0 +1,8455 @@
+{
+"_about": "Auto-generated from the Caltrans PDF by d2u.autoqa.make_items(seed=0): read / dots / label questions pointed at with a red box; answers computed from the PDF text layer and vector paths. core=True marks the 120-item subset run on frontier models.",
+"items": [
+{
+"id": "p1_read_0",
+"page": 1,
+"plan": "A77U1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "FACE",
+"kind": "text",
+"box": [
+0.2794,
+0.2183,
+0.4017,
+0.3312
+],
+"mark": [
+0.32939999999999997,
+0.2683,
+0.3517,
+0.2812
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p1_read_1",
+"page": 1,
+"plan": "A77U1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "121",
+"kind": "text",
+"box": [
+0,
+0.435,
+0.0888,
+0.5712
+],
+"mark": [
+0.0224,
+0.485,
+0.0388,
+0.5212
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p1_label_2",
+"page": 1,
+"plan": "A77U1",
+"level": "L1",
+"q": "How many times does the text \"PIPE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.3694047270937261,
+0.016892650936693107,
+0.6369952729062739,
+0.32720734906330684
+],
+"mark": [
+0.4194047270937261,
+0.06689265093669311,
+0.5869952729062738,
+0.27720734906330685
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p2_read_0",
+"page": 2,
+"plan": "A77U2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "see",
+"kind": "text",
+"box": [
+0.6807,
+0.2788,
+0.7978000000000001,
+0.3916
+],
+"mark": [
+0.7307,
+0.3288,
+0.7478,
+0.3416
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p2_read_1",
+"page": 2,
+"plan": "A77U2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "STATE",
+"kind": "text",
+"box": [
+0.7198,
+0.707,
+0.8466,
+0.8199000000000001
+],
+"mark": [
+0.7698,
+0.757,
+0.7966,
+0.7699
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p3_read_0",
+"page": 3,
+"plan": "A77U3A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "surface.",
+"kind": "text",
+"box": [
+0.7092999999999999,
+0.4043,
+0.8461000000000001,
+0.5172
+],
+"mark": [
+0.7593,
+0.4543,
+0.7961,
+0.4672
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p3_read_1",
+"page": 3,
+"plan": "A77U3A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LONG",
+"kind": "text",
+"box": [
+0.247,
+0.6641999999999999,
+0.3701,
+0.7771
+],
+"mark": [
+0.297,
+0.7142,
+0.3201,
+0.7271
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p4_read_0",
+"page": 4,
+"plan": "A77U3B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ABUTMENTS",
+"kind": "text",
+"box": [
+0.6617,
+0.7796,
+0.8599,
+0.8998
+],
+"mark": [
+0.7117,
+0.8296,
+0.8099,
+0.8498
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p4_read_1",
+"page": 4,
+"plan": "A77U3B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CANCELED",
+"kind": "text",
+"box": [
+0,
+0.308,
+0.5406,
+0.7461000000000001
+],
+"mark": [
+0.044399999999999995,
+0.358,
+0.4906,
+0.6961
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p4_dots_2",
+"page": 4,
+"plan": "A77U3B",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.5508513446600379,
+0.5754135473634331,
+0.7074188419472459,
+0.7243576306390179
+],
+"mark": [
+0.600851344660038,
+0.6254135473634331,
+0.6574188419472459,
+0.6743576306390179
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p4_dots_3",
+"page": 4,
+"plan": "A77U3B",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.49713529573381215,
+0.5144437240057985,
+0.7256298465335885,
+0.7815693040081414
+],
+"mark": [
+0.5471352957338121,
+0.5644437240057986,
+0.6756298465335885,
+0.7315693040081414
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p4_label_4",
+"page": 4,
+"plan": "A77U3B",
+"level": "L1",
+"q": "How many times does the text \"GROUND\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5230041285004887,
+0.5089582598526349,
+0.8369958714995112,
+0.709841740147365
+],
+"mark": [
+0.5730041285004888,
+0.5589582598526349,
+0.7869958714995111,
+0.659841740147365
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p5_read_0",
+"page": 5,
+"plan": "A77U4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SLOT",
+"kind": "text",
+"box": [
+0.4529,
+0.6600999999999999,
+0.5756,
+0.773
+],
+"mark": [
+0.5029,
+0.7101,
+0.5256,
+0.723
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p5_read_1",
+"page": 5,
+"plan": "A77U4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOLTED",
+"kind": "text",
+"box": [
+0.03209999999999999,
+0.0818,
+0.1637,
+0.19469999999999998
+],
+"mark": [
+0.08209999999999999,
+0.1318,
+0.11370000000000001,
+0.1447
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p5_label_2",
+"page": 5,
+"plan": "A77U4",
+"level": "L1",
+"q": "How many times does the text \"BEAM\" appear inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.0073375317091306375,
+0.6170166413609366,
+0.23366246829086934,
+0.8601833586390633
+],
+"mark": [
+0.05733753170913064,
+0.6670166413609366,
+0.18366246829086935,
+0.8101833586390632
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p6_read_0",
+"page": 6,
+"plan": "A77U5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SHOULDER",
+"kind": "text",
+"box": [
+0.4303,
+0.6043,
+0.5695,
+0.7172000000000001
+],
+"mark": [
+0.4803,
+0.6543,
+0.5195,
+0.6672
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p6_read_1",
+"page": 6,
+"plan": "A77U5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.6915,
+0.7504,
+0.8397,
+0.8633000000000001
+],
+"mark": [
+0.7415,
+0.8004,
+0.7897,
+0.8133
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p7_read_0",
+"page": 7,
+"plan": "A77V1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SURFACE",
+"kind": "text",
+"box": [
+0.3615,
+0.5243,
+0.4965,
+0.6371
+],
+"mark": [
+0.4115,
+0.5743,
+0.4465,
+0.5871
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p7_read_1",
+"page": 7,
+"plan": "A77V1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "dimension",
+"kind": "text",
+"box": [
+0.6636,
+0.46049999999999996,
+0.8096000000000001,
+0.5734
+],
+"mark": [
+0.7136,
+0.5105,
+0.7596,
+0.5234
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p7_label_2",
+"page": 7,
+"plan": "A77V1",
+"level": "L1",
+"q": "How many times does the text \"PIPE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0,
+0.13648688918411256,
+0.2540474987760582,
+0.43601311081588745
+],
+"mark": [
+0.011152501223941791,
+0.18648688918411255,
+0.2040474987760582,
+0.38601311081588746
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p8_read_0",
+"page": 8,
+"plan": "A77V2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "8.33",
+"kind": "text",
+"box": [
+0.7253999999999999,
+0.4473,
+0.8483,
+0.5601
+],
+"mark": [
+0.7754,
+0.49729999999999996,
+0.7983,
+0.5101
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p8_read_1",
+"page": 8,
+"plan": "A77V2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "each",
+"kind": "text",
+"box": [
+0.6918,
+0.4123,
+0.8154,
+0.5251
+],
+"mark": [
+0.7418,
+0.4623,
+0.7654,
+0.4751
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p9_read_0",
+"page": 9,
+"plan": "A78A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DETAIL",
+"kind": "text",
+"box": [
+0.4902,
+0.7067,
+0.6382000000000001,
+0.8244
+],
+"mark": [
+0.5402,
+0.7567,
+0.5882000000000001,
+0.7744
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p9_read_1",
+"page": 9,
+"plan": "A78A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Top",
+"kind": "text",
+"box": [
+0.7239,
+0.32130000000000003,
+0.8454,
+0.4341
+],
+"mark": [
+0.7739,
+0.3713,
+0.7954,
+0.3841
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p10_read_0",
+"page": 10,
+"plan": "A78B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Attach",
+"kind": "text",
+"box": [
+0.6029,
+0.5642999999999999,
+0.7346,
+0.6771
+],
+"mark": [
+0.6529,
+0.6143,
+0.6846,
+0.6271
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p10_read_1",
+"page": 10,
+"plan": "A78B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Install",
+"kind": "text",
+"box": [
+0.6029,
+0.6384,
+0.7346,
+0.7512000000000001
+],
+"mark": [
+0.6529,
+0.6884,
+0.6846,
+0.7012
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p10_label_2",
+"page": 10,
+"plan": "A78B",
+"level": "L1",
+"q": "How many times does the text \"TOP\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5684796944103263,
+0.1672173220926067,
+0.8670203055896739,
+0.36998267790739325
+],
+"mark": [
+0.6184796944103264,
+0.21721732209260672,
+0.8170203055896739,
+0.31998267790739326
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p11_read_0",
+"page": 11,
+"plan": "A78C1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RAIL",
+"kind": "text",
+"box": [
+0.1516,
+0.5459999999999999,
+0.2732,
+0.6589
+],
+"mark": [
+0.2016,
+0.596,
+0.2232,
+0.6089
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p11_read_1",
+"page": 11,
+"plan": "A78C1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SECTION",
+"kind": "text",
+"box": [
+0.10639999999999998,
+0.5540999999999999,
+0.24270000000000003,
+0.6669
+],
+"mark": [
+0.15639999999999998,
+0.6041,
+0.1927,
+0.6169
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p11_label_2",
+"page": 11,
+"plan": "A78C1",
+"level": "L1",
+"q": "How many times does the text \"THREAD\" appear inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.5328887405742977,
+0.518662680354871,
+0.8357112594257023,
+0.767737319645129
+],
+"mark": [
+0.5828887405742977,
+0.568662680354871,
+0.7857112594257023,
+0.717737319645129
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p12_read_0",
+"page": 12,
+"plan": "A78C2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "STATE",
+"kind": "text",
+"box": [
+0.7209,
+0.7395999999999999,
+0.8477,
+0.8525
+],
+"mark": [
+0.7709,
+0.7896,
+0.7977,
+0.8025
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p12_read_1",
+"page": 12,
+"plan": "A78C2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "All",
+"kind": "text",
+"box": [
+0.7194999999999999,
+0.2349,
+0.8376,
+0.3477
+],
+"mark": [
+0.7695,
+0.2849,
+0.7876,
+0.2977
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p12_label_2",
+"page": 12,
+"plan": "A78C2",
+"level": "L1",
+"q": "How many times does the text \"W6\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.04609180000338857,
+0.7511457562457449,
+0.3463081999966114,
+0.945954243754255
+],
+"mark": [
+0.09609180000338857,
+0.8011457562457449,
+0.2963081999966114,
+0.8959542437542549
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p13_read_0",
+"page": 13,
+"plan": "A78D1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "shield",
+"kind": "text",
+"box": [
+0.2092,
+0.7866,
+0.3388,
+0.8995000000000001
+],
+"mark": [
+0.2592,
+0.8366,
+0.2888,
+0.8495
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p13_read_1",
+"page": 13,
+"plan": "A78D1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "rail",
+"kind": "text",
+"box": [
+0.01469999999999999,
+0.7165999999999999,
+0.13369999999999999,
+0.8295
+],
+"mark": [
+0.0647,
+0.7666,
+0.0837,
+0.7795
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p13_label_2",
+"page": 13,
+"plan": "A78D1",
+"level": "L1",
+"q": "How many times does the text \"FLARE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.09778518780302319,
+0.27298322478799636,
+0.3258148121969768,
+0.5722167752120036
+],
+"mark": [
+0.1477851878030232,
+0.32298322478799635,
+0.2758148121969768,
+0.5222167752120036
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p14_read_0",
+"page": 14,
+"plan": "A78D2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DRILL",
+"kind": "text",
+"box": [
+0.1926,
+0.49010000000000004,
+0.3256,
+0.6060000000000001
+],
+"mark": [
+0.2426,
+0.5401,
+0.2756,
+0.556
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p14_read_1",
+"page": 14,
+"plan": "A78D2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "element",
+"kind": "text",
+"box": [
+0.6675,
+0.46349999999999997,
+0.8041,
+0.5763
+],
+"mark": [
+0.7175,
+0.5135,
+0.7541,
+0.5263
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p15_read_0",
+"page": 15,
+"plan": "A78E1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "POSTS",
+"kind": "text",
+"box": [
+0.6006999999999999,
+0.4896,
+0.7273000000000001,
+0.6024
+],
+"mark": [
+0.6507,
+0.5396,
+0.6773,
+0.5524
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p15_read_1",
+"page": 15,
+"plan": "A78E1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.6997,
+0.7149,
+0.8479000000000001,
+0.8278000000000001
+],
+"mark": [
+0.7497,
+0.7649,
+0.7979,
+0.7778
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p16_read_0",
+"page": 16,
+"plan": "A78E2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GROUND",
+"kind": "text",
+"box": [
+0.2439,
+0.31930000000000003,
+0.3766,
+0.4322
+],
+"mark": [
+0.2939,
+0.3693,
+0.3266,
+0.3822
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p16_read_1",
+"page": 16,
+"plan": "A78E2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RETURN",
+"kind": "text",
+"box": [
+0.5406,
+0.0846,
+0.6748000000000001,
+0.1975
+],
+"mark": [
+0.5906,
+0.1346,
+0.6248,
+0.1475
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p16_dots_2",
+"page": 16,
+"plan": "A78E2",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "8",
+"kind": "count",
+"box": [
+0.19035667427941155,
+0.21112689218227632,
+0.4274716177966222,
+0.4301802654464002
+],
+"mark": [
+0.24035667427941154,
+0.2611268921822763,
+0.3774716177966222,
+0.3801802654464002
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p16_dots_3",
+"page": 16,
+"plan": "A78E2",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "8",
+"kind": "count",
+"box": [
+0.23879964753303068,
+0.2121781770288792,
+0.4017559172702759,
+0.45249507345621065
+],
+"mark": [
+0.28879964753303067,
+0.2621781770288792,
+0.3517559172702759,
+0.40249507345621066
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p17_read_0",
+"page": 17,
+"plan": "A78E3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CALTRANS",
+"kind": "text",
+"box": [
+0.4612,
+0.3965,
+0.6015,
+0.5094
+],
+"mark": [
+0.5112,
+0.4465,
+0.5515,
+0.4594
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p17_read_1",
+"page": 17,
+"plan": "A78E3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "JANUARY",
+"kind": "text",
+"box": [
+0.0686,
+0.5165,
+0.5641,
+0.9229
+],
+"mark": [
+0.1186,
+0.5665,
+0.5141,
+0.8729
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p18_read_0",
+"page": 18,
+"plan": "A78F1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BLOCK",
+"kind": "text",
+"box": [
+0.19229999999999997,
+0.18730000000000002,
+0.3182,
+0.30019999999999997
+],
+"mark": [
+0.2423,
+0.2373,
+0.2682,
+0.2502
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p18_read_1",
+"page": 18,
+"plan": "A78F1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "A78K",
+"kind": "text",
+"box": [
+0.6496999999999999,
+0.36060000000000003,
+0.7784000000000001,
+0.4734
+],
+"mark": [
+0.6997,
+0.4106,
+0.7284,
+0.4234
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p19_read_0",
+"page": 19,
+"plan": "A78F2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "See",
+"kind": "text",
+"box": [
+0.5877,
+0.3776,
+0.7072,
+0.4905
+],
+"mark": [
+0.6377,
+0.4276,
+0.6572,
+0.4405
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p19_read_1",
+"page": 19,
+"plan": "A78F2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "spacer.",
+"kind": "text",
+"box": [
+0.6607,
+0.3864,
+0.7942,
+0.4992
+],
+"mark": [
+0.7107,
+0.4364,
+0.7442,
+0.4492
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p20_read_0",
+"page": 20,
+"plan": "A78GA",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Note",
+"kind": "text",
+"box": [
+0.3279,
+0.4532,
+0.45139999999999997,
+0.5666
+],
+"mark": [
+0.3779,
+0.5032,
+0.4014,
+0.5166
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p20_read_1",
+"page": 20,
+"plan": "A78GA",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "See",
+"kind": "text",
+"box": [
+0.31270000000000003,
+0.4532,
+0.4317,
+0.5666
+],
+"mark": [
+0.3627,
+0.5032,
+0.3817,
+0.5166
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p21_read_0",
+"page": 21,
+"plan": "A78GB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CANCELED",
+"kind": "text",
+"box": [
+0,
+0.308,
+0.5406,
+0.7461000000000001
+],
+"mark": [
+0.044399999999999995,
+0.358,
+0.4906,
+0.6961
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p21_read_1",
+"page": 21,
+"plan": "A78GB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "FLATTER",
+"kind": "text",
+"box": [
+0.6795,
+0.6172,
+0.8127000000000001,
+0.7478
+],
+"mark": [
+0.7295,
+0.6672,
+0.7627,
+0.6978
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p21_dots_2",
+"page": 21,
+"plan": "A78GB",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.5277443359291432,
+0.5432172341486496,
+0.7305258506781407,
+0.7527957938652903
+],
+"mark": [
+0.5777443359291432,
+0.5932172341486497,
+0.6805258506781406,
+0.7027957938652902
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p21_dots_3",
+"page": 21,
+"plan": "A78GB",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.5048366076469475,
+0.5624419781988648,
+0.7179285346204531,
+0.7373291998035862
+],
+"mark": [
+0.5548366076469475,
+0.6124419781988648,
+0.6679285346204531,
+0.6873291998035862
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p21_label_4",
+"page": 21,
+"plan": "A78GB",
+"level": "L1",
+"q": "How many times does the text \"GROUND\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5441487542103649,
+0.5004613144969723,
+0.815851245789635,
+0.7183386855030276
+],
+"mark": [
+0.594148754210365,
+0.5504613144969723,
+0.7658512457896349,
+0.6683386855030276
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p22_read_0",
+"page": 22,
+"plan": "A78H",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "23-1",
+"kind": "text",
+"box": [
+0.5257999999999999,
+0.23299999999999998,
+0.8421000000000001,
+0.5278
+],
+"mark": [
+0.5758,
+0.283,
+0.7921,
+0.4778
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p22_read_1",
+"page": 22,
+"plan": "A78H",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BEAM",
+"kind": "text",
+"box": [
+0.6673,
+0.4613,
+0.7913,
+0.5741
+],
+"mark": [
+0.7173,
+0.5113,
+0.7413,
+0.5241
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p22_label_2",
+"page": 22,
+"plan": "A78H",
+"level": "L1",
+"q": "How many times does the text \"OFFSET\" appear inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.20026698299002016,
+0.37588829268180024,
+0.49503301700997987,
+0.6633117073182
+],
+"mark": [
+0.25026698299002015,
+0.42588829268180023,
+0.4450330170099799,
+0.6133117073182
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p23_read_0",
+"page": 23,
+"plan": "A78J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "OVER",
+"kind": "text",
+"box": [
+0.6306999999999999,
+0.11639999999999999,
+0.7549,
+0.2293
+],
+"mark": [
+0.6807,
+0.1664,
+0.7049,
+0.17930000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p23_read_1",
+"page": 23,
+"plan": "A78J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "25'-0\"",
+"kind": "text",
+"box": [
+0.27440000000000003,
+0.0682,
+0.40249999999999997,
+0.181
+],
+"mark": [
+0.3244,
+0.1182,
+0.3525,
+0.131
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p24_read_0",
+"page": 24,
+"plan": "A78K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DOUBLE",
+"kind": "text",
+"box": [
+0.6771999999999999,
+0.7475999999999999,
+0.8450000000000001,
+0.8678
+],
+"mark": [
+0.7272,
+0.7976,
+0.795,
+0.8178
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p24_read_1",
+"page": 24,
+"plan": "A78K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOLTED",
+"kind": "text",
+"box": [
+0.5246,
+0.08269999999999998,
+0.6562,
+0.1955
+],
+"mark": [
+0.5746,
+0.13269999999999998,
+0.6062,
+0.1455
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p25_read_0",
+"page": 25,
+"plan": "RSP A20B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DATED",
+"kind": "text",
+"box": [
+0.694,
+0.7968999999999999,
+0.8205,
+0.9098
+],
+"mark": [
+0.744,
+0.8469,
+0.7705,
+0.8598
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p25_read_1",
+"page": 25,
+"plan": "RSP A20B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "STREET",
+"kind": "text",
+"box": [
+0.6838,
+0.27740000000000004,
+0.7951,
+0.41409999999999997
+],
+"mark": [
+0.7338,
+0.3274,
+0.7451,
+0.3641
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p25_label_2",
+"page": 25,
+"plan": "RSP A20B",
+"level": "L1",
+"q": "How many times does the text \"DETAIL\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.4446392207710945,
+0.1079731612900952,
+0.6277607792289055,
+0.41982683870990484
+],
+"mark": [
+0.4946392207710945,
+0.1579731612900952,
+0.5777607792289055,
+0.36982683870990485
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p26_read_0",
+"page": 26,
+"plan": "RSP A24J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NOTE",
+"kind": "text",
+"box": [
+0.20080000000000003,
+0.369,
+0.3267,
+0.4819
+],
+"mark": [
+0.2508,
+0.419,
+0.2767,
+0.4319
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p26_read_1",
+"page": 26,
+"plan": "RSP A24J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "AIRCRAFT",
+"kind": "text",
+"box": [
+0.0782,
+0.49290000000000006,
+0.2197,
+0.6119
+],
+"mark": [
+0.1282,
+0.5429,
+0.1697,
+0.5619
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p27_read_0",
+"page": 27,
+"plan": "RSP A24K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "AND",
+"kind": "text",
+"box": [
+0.5046999999999999,
+0.6251,
+0.6266,
+0.7380000000000001
+],
+"mark": [
+0.5547,
+0.6751,
+0.5766,
+0.6880000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p27_read_1",
+"page": 27,
+"plan": "RSP A24K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "THAT",
+"kind": "text",
+"box": [
+0.2767,
+0.5074,
+0.3996,
+0.6202000000000001
+],
+"mark": [
+0.3267,
+0.5574,
+0.3496,
+0.5702
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p27_label_2",
+"page": 27,
+"plan": "RSP A24K",
+"level": "L1",
+"q": "How many times does the text \"NOTE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.3132468253096426,
+0.27110626984695196,
+0.6348531746903574,
+0.5105937301530481
+],
+"mark": [
+0.3632468253096426,
+0.32110626984695195,
+0.5848531746903574,
+0.4605937301530481
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p28_read_0",
+"page": 28,
+"plan": "RSP A76A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "60MA",
+"kind": "text",
+"box": [
+0.42210000000000003,
+0.3476,
+0.5575,
+0.4654
+],
+"mark": [
+0.4721,
+0.3976,
+0.5075,
+0.4154
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p28_read_1",
+"page": 28,
+"plan": "RSP A76A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NOT",
+"kind": "text",
+"box": [
+0.4481,
+0.7343,
+0.5681,
+0.8471000000000001
+],
+"mark": [
+0.4981,
+0.7843,
+0.5181,
+0.7971
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p28_dots_2",
+"page": 28,
+"plan": "RSP A76A",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.0922949570581351,
+0.39584013146652675,
+0.2794222840171687,
+0.5787023242690228
+],
+"mark": [
+0.1422949570581351,
+0.44584013146652673,
+0.2294222840171687,
+0.5287023242690227
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p28_dots_3",
+"page": 28,
+"plan": "RSP A76A",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.4124876656460463,
+0.5795993357797479,
+0.5640275166949418,
+0.7703026489399213
+],
+"mark": [
+0.46248766564604626,
+0.6295993357797479,
+0.5140275166949417,
+0.7203026489399212
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p28_label_4",
+"page": 28,
+"plan": "RSP A76A",
+"level": "L1",
+"q": "How many times does the text \"#4\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.12035976807076902,
+0.5655893217167005,
+0.39384023192923096,
+0.7862106782832994
+],
+"mark": [
+0.17035976807076902,
+0.6155893217167006,
+0.34384023192923097,
+0.7362106782832993
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p29_read_0",
+"page": 29,
+"plan": "RSP A76AB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7017,
+0.7566999999999999,
+0.8498,
+0.8695
+],
+"mark": [
+0.7517,
+0.8067,
+0.7998,
+0.8195
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p29_read_1",
+"page": 29,
+"plan": "RSP A76AB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "10.",
+"kind": "text",
+"box": [
+0.7253,
+0.5042,
+0.8431000000000001,
+0.6171000000000001
+],
+"mark": [
+0.7753,
+0.5542,
+0.7931,
+0.5671
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p29_label_2",
+"page": 29,
+"plan": "RSP A76AB",
+"level": "L1",
+"q": "How many times does the text \"NOTE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.2552368208751359,
+0.3536256595081934,
+0.4607631791248641,
+0.6699743404918067
+],
+"mark": [
+0.3052368208751359,
+0.4036256595081934,
+0.4107631791248641,
+0.6199743404918067
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p30_read_0",
+"page": 30,
+"plan": "RSP A76BM",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Updates",
+"kind": "text",
+"box": [
+0.7036,
+0.3074,
+0.8393,
+0.4203
+],
+"mark": [
+0.7536,
+0.3574,
+0.7893,
+0.3703
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p30_read_1",
+"page": 30,
+"plan": "RSP A76BM",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "21D",
+"kind": "text",
+"box": [
+0.4519,
+0.4177,
+0.5707000000000001,
+0.5305
+],
+"mark": [
+0.5019,
+0.4677,
+0.5207,
+0.4805
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p31_read_0",
+"page": 31,
+"plan": "RSP A76BN",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "STRESSES",
+"kind": "text",
+"box": [
+0.6956,
+0.38830000000000003,
+0.8339000000000001,
+0.5012
+],
+"mark": [
+0.7456,
+0.4383,
+0.7839,
+0.4512
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p31_read_1",
+"page": 31,
+"plan": "RSP A76BN",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ES-9C",
+"kind": "text",
+"box": [
+0.42010000000000003,
+0.25780000000000003,
+0.5458000000000001,
+0.3706
+],
+"mark": [
+0.4701,
+0.3078,
+0.4958,
+0.3206
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p31_label_2",
+"page": 31,
+"plan": "RSP A76BN",
+"level": "L1",
+"q": "How many times does the text \"TYPE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.3410947267713241,
+0.3125799412381079,
+0.551005273228676,
+0.6455200587618921
+],
+"mark": [
+0.39109472677132406,
+0.3625799412381079,
+0.5010052732286759,
+0.5955200587618921
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p32_read_0",
+"page": 32,
+"plan": "RSP A76BO",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DRAIN",
+"kind": "text",
+"box": [
+0.4703,
+0.5676,
+0.5951000000000001,
+0.6805
+],
+"mark": [
+0.5203,
+0.6176,
+0.5451,
+0.6305
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p32_read_1",
+"page": 32,
+"plan": "RSP A76BO",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BASE",
+"kind": "text",
+"box": [
+0.24680000000000002,
+0.6498999999999999,
+0.3702,
+0.7627
+],
+"mark": [
+0.2968,
+0.6999,
+0.3202,
+0.7127
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p33_read_0",
+"page": 33,
+"plan": "RSP A76BP",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "21D",
+"kind": "text",
+"box": [
+0.4549,
+0.4153,
+0.5737000000000001,
+0.5282
+],
+"mark": [
+0.5049,
+0.4653,
+0.5237,
+0.4782
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p33_read_1",
+"page": 33,
+"plan": "RSP A76BP",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "POLE",
+"kind": "text",
+"box": [
+0.3356,
+0.16659999999999997,
+0.46049999999999996,
+0.2794
+],
+"mark": [
+0.3856,
+0.2166,
+0.4105,
+0.2294
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p34_read_0",
+"page": 34,
+"plan": "RSP A76BQ",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TRENCH",
+"kind": "text",
+"box": [
+0.4399,
+0.6710999999999999,
+0.5715,
+0.784
+],
+"mark": [
+0.4899,
+0.7211,
+0.5215,
+0.734
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p34_read_1",
+"page": 34,
+"plan": "RSP A76BQ",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CCTV",
+"kind": "text",
+"box": [
+0.49000000000000005,
+0.4242,
+0.6152000000000001,
+0.5371
+],
+"mark": [
+0.54,
+0.4742,
+0.5652,
+0.4871
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p35_read_0",
+"page": 35,
+"plan": "RSP A76BR",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "first",
+"kind": "text",
+"box": [
+0.6744,
+0.6034999999999999,
+0.7963,
+0.7164
+],
+"mark": [
+0.7244,
+0.6535,
+0.7463,
+0.6664
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p35_read_1",
+"page": 35,
+"plan": "RSP A76BR",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOX",
+"kind": "text",
+"box": [
+0.5055,
+0.7105999999999999,
+0.6359,
+0.8283
+],
+"mark": [
+0.5555,
+0.7605999999999999,
+0.5859,
+0.7783
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p36_read_0",
+"page": 36,
+"plan": "RSP A76C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LENGTH",
+"kind": "text",
+"box": [
+0.7004999999999999,
+0.6876,
+0.8118000000000001,
+0.8243
+],
+"mark": [
+0.7505,
+0.7376,
+0.7618,
+0.7743
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p36_read_1",
+"page": 36,
+"plan": "RSP A76C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOTH",
+"kind": "text",
+"box": [
+0.1291,
+0.5510999999999999,
+0.2516,
+0.664
+],
+"mark": [
+0.1791,
+0.6011,
+0.2016,
+0.614
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p36_label_2",
+"page": 36,
+"plan": "RSP A76C",
+"level": "L1",
+"q": "How many times does the text \"SIGN\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.4987834779862503,
+0.3916889237897385,
+0.7114165220137497,
+0.6704110762102615
+],
+"mark": [
+0.5487834779862503,
+0.4416889237897385,
+0.6614165220137497,
+0.6204110762102615
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p37_read_0",
+"page": 37,
+"plan": "RSP A76D",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "end",
+"kind": "text",
+"box": [
+0.6658,
+0.23349999999999999,
+0.7855000000000001,
+0.3464
+],
+"mark": [
+0.7158,
+0.2835,
+0.7355,
+0.2964
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p37_read_1",
+"page": 37,
+"plan": "RSP A76D",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Tot",
+"kind": "text",
+"box": [
+0.49369999999999997,
+0.2921,
+0.6125,
+0.40499999999999997
+],
+"mark": [
+0.5437,
+0.3421,
+0.5625,
+0.355
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p38_read_0",
+"page": 38,
+"plan": "RSP A76E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "with",
+"kind": "text",
+"box": [
+0.7087,
+0.22310000000000002,
+0.8309000000000001,
+0.33599999999999997
+],
+"mark": [
+0.7587,
+0.2731,
+0.7809,
+0.286
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p38_read_1",
+"page": 38,
+"plan": "RSP A76E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7145999999999999,
+0.7595999999999999,
+0.8628,
+0.8725
+],
+"mark": [
+0.7646,
+0.8096,
+0.8128,
+0.8225
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p38_dots_2",
+"page": 38,
+"plan": "RSP A76E",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "9",
+"kind": "count",
+"box": [
+0.3894623409814244,
+0.13598305046561138,
+0.6000830765730264,
+0.34280783112139845
+],
+"mark": [
+0.4394623409814244,
+0.18598305046561137,
+0.5500830765730264,
+0.29280783112139847
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p38_dots_3",
+"page": 38,
+"plan": "RSP A76E",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.43244005928804974,
+0.15661215844432047,
+0.5822822060903436,
+0.32217872314268936
+],
+"mark": [
+0.4824400592880497,
+0.20661215844432046,
+0.5322822060903436,
+0.27217872314268937
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p39_read_0",
+"page": 39,
+"plan": "RSP A76F",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "height",
+"kind": "text",
+"box": [
+0.6770999999999999,
+0.6758,
+0.8074,
+0.7887000000000001
+],
+"mark": [
+0.7271,
+0.7258,
+0.7574,
+0.7387
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p39_read_1",
+"page": 39,
+"plan": "RSP A76F",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "granular",
+"kind": "text",
+"box": [
+0.7016,
+0.5971,
+0.8398000000000001,
+0.7100000000000001
+],
+"mark": [
+0.7516,
+0.6471,
+0.7898000000000001,
+0.66
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p40_read_0",
+"page": 40,
+"plan": "RSP A76HA",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "may",
+"kind": "text",
+"box": [
+0.6976,
+0.3456,
+0.8195,
+0.4585
+],
+"mark": [
+0.7476,
+0.3956,
+0.7695,
+0.40850000000000003
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p40_read_1",
+"page": 40,
+"plan": "RSP A76HA",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "0.04\"",
+"kind": "text",
+"box": [
+0.569,
+0.6175999999999999,
+0.6907000000000001,
+0.7305
+],
+"mark": [
+0.619,
+0.6676,
+0.6407,
+0.6805
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p41_read_0",
+"page": 41,
+"plan": "RSP A76HB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "may",
+"kind": "text",
+"box": [
+0.6746,
+0.43570000000000003,
+0.7965000000000001,
+0.5485
+],
+"mark": [
+0.7246,
+0.4857,
+0.7465,
+0.4985
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p41_read_1",
+"page": 41,
+"plan": "RSP A76HB",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Lower",
+"kind": "text",
+"box": [
+0.6746,
+0.4532,
+0.8045,
+0.5660000000000001
+],
+"mark": [
+0.7246,
+0.5032,
+0.7545,
+0.516
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p42_read_0",
+"page": 42,
+"plan": "RSP A76I",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RSP",
+"kind": "text",
+"box": [
+0.6671999999999999,
+0.7972999999999999,
+0.7841,
+0.9102
+],
+"mark": [
+0.7172,
+0.8472999999999999,
+0.7341,
+0.8602
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p42_read_1",
+"page": 42,
+"plan": "RSP A76I",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PULL",
+"kind": "text",
+"box": [
+0.47490000000000004,
+0.47500000000000003,
+0.5979000000000001,
+0.5878000000000001
+],
+"mark": [
+0.5249,
+0.525,
+0.5479,
+0.5378000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p43_read_0",
+"page": 43,
+"plan": "RSP A76K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Wildlife",
+"kind": "text",
+"box": [
+0.6301,
+0.3612,
+0.7671,
+0.47409999999999997
+],
+"mark": [
+0.6801,
+0.4112,
+0.7171,
+0.4241
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p43_read_1",
+"page": 43,
+"plan": "RSP A76K",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DETAILS",
+"kind": "text",
+"box": [
+0.5322,
+0.4012,
+0.666,
+0.514
+],
+"mark": [
+0.5822,
+0.4512,
+0.616,
+0.464
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p43_label_2",
+"page": 43,
+"plan": "RSP A76K",
+"level": "L1",
+"q": "How many times does the text \"SQUARE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.16348835126625333,
+0.08443601261356752,
+0.49601164873374665,
+0.26546398738643245
+],
+"mark": [
+0.21348835126625335,
+0.13443601261356752,
+0.44601164873374666,
+0.21546398738643247
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p44_read_0",
+"page": 44,
+"plan": "RSP A76L",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "42\"",
+"kind": "text",
+"box": [
+0.7066,
+0.464,
+0.8179000000000001,
+0.5854
+],
+"mark": [
+0.7566,
+0.514,
+0.7679,
+0.5354
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p44_read_1",
+"page": 44,
+"plan": "RSP A76L",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PASSAGEWAY",
+"kind": "text",
+"box": [
+0.21140000000000003,
+0.16770000000000002,
+0.3625,
+0.2806
+],
+"mark": [
+0.2614,
+0.2177,
+0.3125,
+0.2306
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p45_read_0",
+"page": 45,
+"plan": "RSP A77L1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "points",
+"kind": "text",
+"box": [
+0.20040000000000002,
+0.7379,
+0.32989999999999997,
+0.8507
+],
+"mark": [
+0.2504,
+0.7879,
+0.2799,
+0.8007
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p45_read_1",
+"page": 45,
+"plan": "RSP A77L1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SYSTEM",
+"kind": "text",
+"box": [
+0.2219,
+0.421,
+0.371,
+0.5388000000000001
+],
+"mark": [
+0.2719,
+0.471,
+0.321,
+0.4888
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p46_read_0",
+"page": 46,
+"plan": "RSP A77L2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "direction",
+"kind": "text",
+"box": [
+0.03259999999999999,
+0.7829999999999999,
+0.17559999999999998,
+0.8958
+],
+"mark": [
+0.08259999999999999,
+0.833,
+0.1256,
+0.8458
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p46_read_1",
+"page": 46,
+"plan": "RSP A77L2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "14.",
+"kind": "text",
+"box": [
+0.6411,
+0.5582999999999999,
+0.759,
+0.6712
+],
+"mark": [
+0.6911,
+0.6083,
+0.709,
+0.6212
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p46_label_2",
+"page": 46,
+"plan": "RSP A77L2",
+"level": "L1",
+"q": "How many times does the text \"POST\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.21762422942013115,
+0.4492206051837784,
+0.4836757705798689,
+0.7059793948162216
+],
+"mark": [
+0.26762422942013114,
+0.49922060518377837,
+0.4336757705798689,
+0.6559793948162216
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p47_read_0",
+"page": 47,
+"plan": "RSP A77L4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Revised",
+"kind": "text",
+"box": [
+0.7183999999999999,
+0.2358,
+0.8522000000000001,
+0.3487
+],
+"mark": [
+0.7684,
+0.2858,
+0.8022,
+0.2987
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p47_read_1",
+"page": 47,
+"plan": "RSP A77L4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "component",
+"kind": "text",
+"box": [
+0.7013999999999999,
+0.24459999999999998,
+0.8487,
+0.3574
+],
+"mark": [
+0.7514,
+0.2946,
+0.7987,
+0.3074
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p48_read_0",
+"page": 48,
+"plan": "RSP A77M1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TAPER",
+"kind": "text",
+"box": [
+0.5935999999999999,
+0.4064,
+0.7232000000000001,
+0.5193
+],
+"mark": [
+0.6436,
+0.4564,
+0.6732,
+0.4693
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p48_read_1",
+"page": 48,
+"plan": "RSP A77M1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TYPICAL",
+"kind": "text",
+"box": [
+0.27290000000000003,
+0.296,
+0.4264,
+0.4137
+],
+"mark": [
+0.3229,
+0.346,
+0.3764,
+0.3637
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p49_read_0",
+"page": 49,
+"plan": "RSP A77N1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "STATE",
+"kind": "text",
+"box": [
+0.7246999999999999,
+0.7012999999999999,
+0.8515,
+0.8142
+],
+"mark": [
+0.7746999999999999,
+0.7513,
+0.8015,
+0.7642
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p49_read_1",
+"page": 49,
+"plan": "RSP A77N1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "All",
+"kind": "text",
+"box": [
+0.6890999999999999,
+0.2511,
+0.8071,
+0.364
+],
+"mark": [
+0.7391,
+0.3011,
+0.7571,
+0.314
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p50_read_0",
+"page": 50,
+"plan": "RSP A77N2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "holes",
+"kind": "text",
+"box": [
+0.6696,
+0.24520000000000003,
+0.7954,
+0.358
+],
+"mark": [
+0.7196,
+0.2952,
+0.7454,
+0.308
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p50_read_1",
+"page": 50,
+"plan": "RSP A77N2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "All",
+"kind": "text",
+"box": [
+0.6552,
+0.24520000000000003,
+0.7733000000000001,
+0.358
+],
+"mark": [
+0.7052,
+0.2952,
+0.7233,
+0.308
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p51_read_0",
+"page": 51,
+"plan": "RSP A77N4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "through",
+"kind": "text",
+"box": [
+0.1845,
+0.6851999999999999,
+0.3204,
+0.7981
+],
+"mark": [
+0.2345,
+0.7352,
+0.27040000000000003,
+0.7481
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p51_read_1",
+"page": 51,
+"plan": "RSP A77N4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Max",
+"kind": "text",
+"box": [
+0.41910000000000003,
+0.4594,
+0.5304,
+0.5807
+],
+"mark": [
+0.4691,
+0.5094,
+0.4804,
+0.5307
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p52_read_0",
+"page": 52,
+"plan": "RSP A77Q1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Length",
+"kind": "text",
+"box": [
+0.20180000000000003,
+0.7209,
+0.3327,
+0.8337
+],
+"mark": [
+0.2518,
+0.7709,
+0.2827,
+0.7837
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p52_read_1",
+"page": 52,
+"plan": "RSP A77Q1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "hardware",
+"kind": "text",
+"box": [
+0.0964,
+0.6246999999999999,
+0.2368,
+0.7375
+],
+"mark": [
+0.1464,
+0.6747,
+0.1868,
+0.6875
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p53_read_0",
+"page": 53,
+"plan": "RSP A77Q2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "details.",
+"kind": "text",
+"box": [
+0.23920000000000002,
+0.7708999999999999,
+0.3714,
+0.8838
+],
+"mark": [
+0.2892,
+0.8209,
+0.3214,
+0.8338
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p53_read_1",
+"page": 53,
+"plan": "RSP A77Q2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "equal",
+"kind": "text",
+"box": [
+0.0508,
+0.7183999999999999,
+0.178,
+0.8313
+],
+"mark": [
+0.1008,
+0.7684,
+0.128,
+0.7813
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p54_read_0",
+"page": 54,
+"plan": "RSP A77Q3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "A78R",
+"kind": "text",
+"box": [
+0.5995999999999999,
+0.6960999999999999,
+0.7259000000000001,
+0.8089000000000001
+],
+"mark": [
+0.6496,
+0.7461,
+0.6759000000000001,
+0.7589
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p54_read_1",
+"page": 54,
+"plan": "RSP A77Q3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "typically",
+"kind": "text",
+"box": [
+0.6618999999999999,
+0.5857,
+0.802,
+0.6986
+],
+"mark": [
+0.7119,
+0.6357,
+0.752,
+0.6486
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p55_read_0",
+"page": 55,
+"plan": "RSP A77Q4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "needed",
+"kind": "text",
+"box": [
+0.49279999999999996,
+0.7557999999999999,
+0.6237,
+0.8687
+],
+"mark": [
+0.5428,
+0.8058,
+0.5737,
+0.8187
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p55_read_1",
+"page": 55,
+"plan": "RSP A77Q4",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "center",
+"kind": "text",
+"box": [
+0.1356,
+0.6683,
+0.265,
+0.7812
+],
+"mark": [
+0.1856,
+0.7183,
+0.215,
+0.7312
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p56_read_0",
+"page": 56,
+"plan": "RSP A77Q5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "A77P1.",
+"kind": "text",
+"box": [
+0.5258999999999999,
+0.7221,
+0.6595000000000001,
+0.8350000000000001
+],
+"mark": [
+0.5759,
+0.7721,
+0.6095,
+0.785
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p56_read_1",
+"page": 56,
+"plan": "RSP A77Q5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TRANSITION",
+"kind": "text",
+"box": [
+0.4338,
+0.2257,
+0.5816,
+0.3386
+],
+"mark": [
+0.4838,
+0.2757,
+0.5316,
+0.2886
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p57_read_0",
+"page": 57,
+"plan": "RSP A77R3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "typically",
+"kind": "text",
+"box": [
+0.458,
+0.7665,
+0.5950000000000001,
+0.8793000000000001
+],
+"mark": [
+0.508,
+0.8165,
+0.545,
+0.8293
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p57_read_1",
+"page": 57,
+"plan": "RSP A77R3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "long",
+"kind": "text",
+"box": [
+0.14750000000000002,
+0.6840999999999999,
+0.2702,
+0.797
+],
+"mark": [
+0.1975,
+0.7341,
+0.2202,
+0.747
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p58_read_0",
+"page": 58,
+"plan": "RSP A77S1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Anchor",
+"kind": "text",
+"box": [
+0.7194999999999999,
+0.3967,
+0.8535,
+0.5096
+],
+"mark": [
+0.7695,
+0.4467,
+0.8035,
+0.4596
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p58_read_1",
+"page": 58,
+"plan": "RSP A77S1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "prior",
+"kind": "text",
+"box": [
+0.6919,
+0.3792,
+0.8164,
+0.4921
+],
+"mark": [
+0.7419,
+0.42919999999999997,
+0.7664,
+0.4421
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p59_read_0",
+"page": 59,
+"plan": "RSP A77T2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NUT",
+"kind": "text",
+"box": [
+0.5609999999999999,
+0.5465,
+0.6804,
+0.6594000000000001
+],
+"mark": [
+0.611,
+0.5965,
+0.6304,
+0.6094
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p59_read_1",
+"page": 59,
+"plan": "RSP A77T2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "toe",
+"kind": "text",
+"box": [
+0.6774,
+0.2715,
+0.7955000000000001,
+0.38439999999999996
+],
+"mark": [
+0.7274,
+0.3215,
+0.7455,
+0.3344
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p60_read_0",
+"page": 60,
+"plan": "RSP A77T3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LINE",
+"kind": "text",
+"box": [
+0.01079999999999999,
+0.4146,
+0.1336,
+0.5275
+],
+"mark": [
+0.06079999999999999,
+0.4646,
+0.08360000000000001,
+0.4775
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p60_read_1",
+"page": 60,
+"plan": "RSP A77T3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "splices",
+"kind": "text",
+"box": [
+0.7112999999999999,
+0.5141,
+0.8434,
+0.627
+],
+"mark": [
+0.7613,
+0.5641,
+0.7934,
+0.577
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p61_read_0",
+"page": 61,
+"plan": "RSP A78M1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "WOOD",
+"kind": "text",
+"box": [
+0.5757,
+0.09749999999999999,
+0.7009000000000001,
+0.2103
+],
+"mark": [
+0.6257,
+0.1475,
+0.6509,
+0.1603
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p61_read_1",
+"page": 61,
+"plan": "RSP A78M1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "rod",
+"kind": "text",
+"box": [
+0.7076,
+0.3822,
+0.8269000000000001,
+0.4951
+],
+"mark": [
+0.7576,
+0.4322,
+0.7769,
+0.4451
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p62_read_0",
+"page": 62,
+"plan": "RSP A78M2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "VIEW",
+"kind": "text",
+"box": [
+0.11359999999999999,
+0.7657999999999999,
+0.24820000000000003,
+0.8836
+],
+"mark": [
+0.1636,
+0.8158,
+0.19820000000000002,
+0.8336
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p62_read_1",
+"page": 62,
+"plan": "RSP A78M2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "THRIE",
+"kind": "text",
+"box": [
+0.6486999999999999,
+0.7644,
+0.802,
+0.8846
+],
+"mark": [
+0.6987,
+0.8144,
+0.752,
+0.8346
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p62_label_2",
+"page": 62,
+"plan": "RSP A78M2",
+"level": "L1",
+"q": "How many times does the text \"THREAD\" appear inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.5253979449882374,
+0.5620258550336144,
+0.8577020550117626,
+0.8711741449663855
+],
+"mark": [
+0.5753979449882375,
+0.6120258550336144,
+0.8077020550117625,
+0.8211741449663854
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p63_read_0",
+"page": 63,
+"plan": "RSP A78M3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PLASTIC",
+"kind": "text",
+"box": [
+0.1598,
+0.3716,
+0.31029999999999996,
+0.4893
+],
+"mark": [
+0.2098,
+0.4216,
+0.2603,
+0.4393
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p63_read_1",
+"page": 63,
+"plan": "RSP A78M3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7027,
+0.7377999999999999,
+0.8509000000000001,
+0.8507
+],
+"mark": [
+0.7527,
+0.7878,
+0.8009000000000001,
+0.8007
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p64_read_0",
+"page": 64,
+"plan": "RSP A78P1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SYSTEM",
+"kind": "text",
+"box": [
+0.47400000000000003,
+0.7434999999999999,
+0.6232000000000001,
+0.8613000000000001
+],
+"mark": [
+0.524,
+0.7935,
+0.5732,
+0.8113
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p64_read_1",
+"page": 64,
+"plan": "RSP A78P1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Typ",
+"kind": "text",
+"box": [
+0.011699999999999988,
+0.5863999999999999,
+0.12300000000000001,
+0.7077
+],
+"mark": [
+0.06169999999999999,
+0.6364,
+0.07300000000000001,
+0.6577
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p65_read_0",
+"page": 65,
+"plan": "RSP A78P2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "MID",
+"kind": "text",
+"box": [
+0.7271,
+0.6125999999999999,
+0.8456,
+0.7255
+],
+"mark": [
+0.7771,
+0.6626,
+0.7956,
+0.6755
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p65_read_1",
+"page": 65,
+"plan": "RSP A78P2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SHOULDER",
+"kind": "text",
+"box": [
+0.49820000000000003,
+0.625,
+0.6374000000000001,
+0.7378
+],
+"mark": [
+0.5482,
+0.675,
+0.5874,
+0.6878
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p65_label_2",
+"page": 65,
+"plan": "RSP A78P2",
+"level": "L1",
+"q": "How many times does the text \"BEAM\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.3395574303745205,
+0.4638456696172824,
+0.6437425696254796,
+0.6780543303827178
+],
+"mark": [
+0.3895574303745205,
+0.5138456696172824,
+0.5937425696254796,
+0.6280543303827177
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p66_read_0",
+"page": 66,
+"plan": "RSP A78Q1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "A77T1.",
+"kind": "text",
+"box": [
+0.6779999999999999,
+0.2567,
+0.8096000000000001,
+0.3696
+],
+"mark": [
+0.728,
+0.3067,
+0.7596,
+0.3196
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p66_read_1",
+"page": 66,
+"plan": "RSP A78Q1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "soil",
+"kind": "text",
+"box": [
+0.6996,
+0.30920000000000003,
+0.8195,
+0.4221
+],
+"mark": [
+0.7496,
+0.3592,
+0.7695,
+0.3721
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p67_read_0",
+"page": 67,
+"plan": "RSP A78Q2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "than",
+"kind": "text",
+"box": [
+0.7064999999999999,
+0.2669,
+0.8286,
+0.3797
+],
+"mark": [
+0.7565,
+0.3169,
+0.7786,
+0.3297
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p67_read_1",
+"page": 67,
+"plan": "RSP A78Q2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "wide",
+"kind": "text",
+"box": [
+0.7039,
+0.2931,
+0.8278000000000001,
+0.40599999999999997
+],
+"mark": [
+0.7539,
+0.3431,
+0.7778,
+0.356
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p67_label_2",
+"page": 67,
+"plan": "RSP A78Q2",
+"level": "L1",
+"q": "How many times does the text \"OFFSET\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.6133767196231846,
+0.45153721165674127,
+0.8798232803768152,
+0.6560627883432589
+],
+"mark": [
+0.6633767196231847,
+0.5015372116567413,
+0.8298232803768152,
+0.6060627883432589
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p68_read_0",
+"page": 68,
+"plan": "RSP A78Q3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "THREADED",
+"kind": "text",
+"box": [
+0.08219999999999998,
+0.5801999999999999,
+0.22649999999999998,
+0.6931
+],
+"mark": [
+0.13219999999999998,
+0.6302,
+0.1765,
+0.6431
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p68_read_1",
+"page": 68,
+"plan": "RSP A78Q3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PREVENT",
+"kind": "text",
+"box": [
+0.5257,
+0.5099999999999999,
+0.6623,
+0.6229
+],
+"mark": [
+0.5757,
+0.5599999999999999,
+0.6123,
+0.5729
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p69_read_0",
+"page": 69,
+"plan": "RSP A78R",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Typ",
+"kind": "text",
+"box": [
+0.2309,
+0.4801,
+0.3482,
+0.5929000000000001
+],
+"mark": [
+0.2809,
+0.5301,
+0.2982,
+0.5429
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p69_read_1",
+"page": 69,
+"plan": "RSP A78R",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RAILING",
+"kind": "text",
+"box": [
+0.05979999999999999,
+0.3876,
+0.19469999999999998,
+0.5005000000000001
+],
+"mark": [
+0.1098,
+0.4376,
+0.1447,
+0.4505
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p69_label_2",
+"page": 69,
+"plan": "RSP A78R",
+"level": "L1",
+"q": "How many times does the text \"RSP\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.6165733367312725,
+0.1428942620358038,
+0.8646266632687276,
+0.4232057379641962
+],
+"mark": [
+0.6665733367312725,
+0.19289426203580382,
+0.8146266632687276,
+0.3732057379641962
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p70_read_0",
+"page": 70,
+"plan": "RSP A79A1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "WALL",
+"kind": "text",
+"box": [
+0.6951999999999999,
+0.6131,
+0.8198000000000001,
+0.7260000000000001
+],
+"mark": [
+0.7452,
+0.6631,
+0.7698,
+0.676
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p70_read_1",
+"page": 70,
+"plan": "RSP A79A1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DOUBLE",
+"kind": "text",
+"box": [
+0.4051,
+0.4473,
+0.5578000000000001,
+0.5651
+],
+"mark": [
+0.4551,
+0.49729999999999996,
+0.5078,
+0.5151
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p71_read_0",
+"page": 71,
+"plan": "RSP A79A2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "caps",
+"kind": "text",
+"box": [
+0.7263,
+0.47569999999999996,
+0.8496,
+0.5885
+],
+"mark": [
+0.7763,
+0.5257,
+0.7996,
+0.5385
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p71_read_1",
+"page": 71,
+"plan": "RSP A79A2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Thrie",
+"kind": "text",
+"box": [
+0.7051999999999999,
+0.2395,
+0.8314,
+0.3524
+],
+"mark": [
+0.7552,
+0.2895,
+0.7814,
+0.3024
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p72_read_0",
+"page": 72,
+"plan": "RSP A79A3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "for",
+"kind": "text",
+"box": [
+0.2594,
+0.6293,
+0.37779999999999997,
+0.7422000000000001
+],
+"mark": [
+0.3094,
+0.6793,
+0.3278,
+0.6922
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p72_read_1",
+"page": 72,
+"plan": "RSP A79A3",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NESTED",
+"kind": "text",
+"box": [
+0.3905,
+0.1881,
+0.5344,
+0.3039
+],
+"mark": [
+0.4405,
+0.2381,
+0.4844,
+0.2539
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p73_read_0",
+"page": 73,
+"plan": "RSP A79B1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "11.",
+"kind": "text",
+"box": [
+0.3185,
+0.2146,
+0.4364,
+0.3275
+],
+"mark": [
+0.3685,
+0.2646,
+0.3864,
+0.2775
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p73_read_1",
+"page": 73,
+"plan": "RSP A79B1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DRILLED",
+"kind": "text",
+"box": [
+0.3694,
+0.3912,
+0.5052,
+0.5042
+],
+"mark": [
+0.4194,
+0.4412,
+0.4552,
+0.4542
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p74_read_0",
+"page": 74,
+"plan": "RSP A79B2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "down",
+"kind": "text",
+"box": [
+0.1694,
+0.19329999999999997,
+0.2964,
+0.3061
+],
+"mark": [
+0.21939999999999998,
+0.2433,
+0.2464,
+0.2561
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p74_read_1",
+"page": 74,
+"plan": "RSP A79B2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "length",
+"kind": "text",
+"box": [
+0.0121,
+0.2103,
+0.14190000000000003,
+0.3231
+],
+"mark": [
+0.0621,
+0.2603,
+0.09190000000000001,
+0.2731
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p75_read_0",
+"page": 75,
+"plan": "RSP A79C1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "FACE",
+"kind": "text",
+"box": [
+0.07559999999999999,
+0.09149999999999998,
+0.19840000000000002,
+0.20440000000000003
+],
+"mark": [
+0.1256,
+0.1415,
+0.1484,
+0.1544
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p75_read_1",
+"page": 75,
+"plan": "RSP A79C1",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GRADE",
+"kind": "text",
+"box": [
+0.22660000000000002,
+0.7059,
+0.3532,
+0.8188000000000001
+],
+"mark": [
+0.2766,
+0.7559,
+0.3032,
+0.7688
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p75_label_2",
+"page": 75,
+"plan": "RSP A79C1",
+"level": "L1",
+"q": "How many times does the text \"VARIES\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.0686901061404732,
+0.4803734051509854,
+0.3806098938595268,
+0.7994265948490145
+],
+"mark": [
+0.1186901061404732,
+0.5303734051509854,
+0.3306098938595268,
+0.7494265948490144
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p76_read_0",
+"page": 76,
+"plan": "RSP A79C2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SINGLE",
+"kind": "text",
+"box": [
+0.19469999999999998,
+0.40800000000000003,
+0.3403,
+0.5257000000000001
+],
+"mark": [
+0.2447,
+0.458,
+0.2903,
+0.4757
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p76_read_1",
+"page": 76,
+"plan": "RSP A79C2",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Typical",
+"kind": "text",
+"box": [
+0.6613,
+0.366,
+0.795,
+0.4789
+],
+"mark": [
+0.7113,
+0.416,
+0.745,
+0.4289
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p77_read_0",
+"page": 77,
+"plan": "RSP A81A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Tot",
+"kind": "text",
+"box": [
+0.4437,
+0.4873,
+0.5626000000000001,
+0.6001000000000001
+],
+"mark": [
+0.49369999999999997,
+0.5373,
+0.5126000000000001,
+0.5501
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p77_read_1",
+"page": 77,
+"plan": "RSP A81A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "will",
+"kind": "text",
+"box": [
+0.6436,
+0.3938,
+0.7639,
+0.5066
+],
+"mark": [
+0.6936,
+0.4438,
+0.7139,
+0.4566
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p78_read_0",
+"page": 78,
+"plan": "RSP B11-58",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "EXCEPT",
+"kind": "text",
+"box": [
+0.18069999999999997,
+0.0904,
+0.314,
+0.20329999999999998
+],
+"mark": [
+0.2307,
+0.1404,
+0.264,
+0.1533
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p78_read_1",
+"page": 78,
+"plan": "RSP B11-58",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DUAL",
+"kind": "text",
+"box": [
+0.7111,
+0.6256999999999999,
+0.8347,
+0.7386
+],
+"mark": [
+0.7611,
+0.6757,
+0.7847,
+0.6886
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p79_read_0",
+"page": 79,
+"plan": "RSP B11-59",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "B11-59",
+"kind": "text",
+"box": [
+0.6715,
+0.7968999999999999,
+0.7962,
+0.9098
+],
+"mark": [
+0.7215,
+0.8469,
+0.7462,
+0.8598
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p79_read_1",
+"page": 79,
+"plan": "RSP B11-59",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Reinf",
+"kind": "text",
+"box": [
+0.005599999999999994,
+0.1925,
+0.127,
+0.3054
+],
+"mark": [
+0.0556,
+0.2425,
+0.077,
+0.2554
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p79_dots_2",
+"page": 79,
+"plan": "RSP B11-59",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "29",
+"kind": "count",
+"box": [
+0.5318343845228966,
+0.4270774092653819,
+0.7615116737157399,
+0.6912886077957395
+],
+"mark": [
+0.5818343845228966,
+0.4770774092653819,
+0.7115116737157399,
+0.6412886077957395
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p79_dots_3",
+"page": 79,
+"plan": "RSP B11-59",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "29",
+"kind": "count",
+"box": [
+0.5352859721175253,
+0.42579214989972924,
+0.7502317108153188,
+0.6931947901725237
+],
+"mark": [
+0.5852859721175253,
+0.47579214989972923,
+0.7002317108153188,
+0.6431947901725237
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p80_read_0",
+"page": 80,
+"plan": "RSP B11-59A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "not",
+"kind": "text",
+"box": [
+0.5460999999999999,
+0.7758999999999999,
+0.6633,
+0.8887
+],
+"mark": [
+0.5961,
+0.8259,
+0.6133,
+0.8387
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p80_read_1",
+"page": 80,
+"plan": "RSP B11-59A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "VIEW",
+"kind": "text",
+"box": [
+0.7191,
+0.6836,
+0.8497,
+0.7994
+],
+"mark": [
+0.7691,
+0.7336,
+0.7997,
+0.7494
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p81_read_0",
+"page": 81,
+"plan": "RSP B11-79",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "B11-80",
+"kind": "text",
+"box": [
+0.5995999999999999,
+0.49369999999999997,
+0.7265,
+0.6065
+],
+"mark": [
+0.6496,
+0.5437,
+0.6765,
+0.5565
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p81_read_1",
+"page": 81,
+"plan": "RSP B11-79",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "View",
+"kind": "text",
+"box": [
+0.2254,
+0.7508999999999999,
+0.3504,
+0.8638
+],
+"mark": [
+0.2754,
+0.8009,
+0.3004,
+0.8138
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p82_read_0",
+"page": 82,
+"plan": "RSP B11-80",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "WINGWALL",
+"kind": "text",
+"box": [
+0.6620999999999999,
+0.1165,
+0.8026000000000001,
+0.2293
+],
+"mark": [
+0.7121,
+0.1665,
+0.7526,
+0.17930000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p82_read_1",
+"page": 82,
+"plan": "RSP B11-80",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7129,
+0.7333999999999999,
+0.8610000000000001,
+0.8463
+],
+"mark": [
+0.7629,
+0.7834,
+0.811,
+0.7963
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p82_dots_2",
+"page": 82,
+"plan": "RSP B11-80",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.21567139388369522,
+0.039613547842629465,
+0.4327755850610255,
+0.2636870977736899
+],
+"mark": [
+0.2656713938836952,
+0.08961354784262947,
+0.3827755850610255,
+0.21368709777368994
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p82_dots_3",
+"page": 82,
+"plan": "RSP B11-80",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "10",
+"kind": "count",
+"box": [
+0.3602344939740782,
+0.19300864795242006,
+0.5977074283004247,
+0.4181024631586911
+],
+"mark": [
+0.4102344939740782,
+0.24300864795242005,
+0.5477074283004246,
+0.3681024631586911
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p83_read_0",
+"page": 83,
+"plan": "RSP B11-80A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "HSS",
+"kind": "text",
+"box": [
+0.4912,
+0.12249999999999998,
+0.6025,
+0.244
+],
+"mark": [
+0.5412,
+0.1725,
+0.5525,
+0.194
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p83_read_1",
+"page": 83,
+"plan": "RSP B11-80A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Max",
+"kind": "text",
+"box": [
+0.028799999999999992,
+0.6931999999999999,
+0.1488,
+0.8061
+],
+"mark": [
+0.0788,
+0.7432,
+0.0988,
+0.7561
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p84_read_0",
+"page": 84,
+"plan": "RSP B11-81",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ARE",
+"kind": "text",
+"box": [
+0.12399999999999999,
+0.3804,
+0.243,
+0.4933
+],
+"mark": [
+0.174,
+0.4304,
+0.193,
+0.4433
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p84_read_1",
+"page": 84,
+"plan": "RSP B11-81",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "INTO",
+"kind": "text",
+"box": [
+0.20750000000000002,
+0.13929999999999998,
+0.3323,
+0.2522
+],
+"mark": [
+0.2575,
+0.1893,
+0.2823,
+0.2022
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p84_label_2",
+"page": 84,
+"plan": "RSP B11-81",
+"level": "L1",
+"q": "How many times does the text \"SIDE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.0963794889687297,
+0.13277600918571408,
+0.3540205110312703,
+0.3895239908142859
+],
+"mark": [
+0.1463794889687297,
+0.18277600918571407,
+0.3040205110312703,
+0.3395239908142859
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p85_read_0",
+"page": 85,
+"plan": "RSP B11-82",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "1'-11\"",
+"kind": "text",
+"box": [
+0.39640000000000003,
+0.2738,
+0.5245,
+0.3866
+],
+"mark": [
+0.4464,
+0.3238,
+0.4745,
+0.3366
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p85_read_1",
+"page": 85,
+"plan": "RSP B11-82",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "wall",
+"kind": "text",
+"box": [
+0.09219999999999999,
+0.2601,
+0.2141,
+0.373
+],
+"mark": [
+0.1422,
+0.3101,
+0.1641,
+0.323
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p85_dots_2",
+"page": 85,
+"plan": "RSP B11-82",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "20",
+"kind": "count",
+"box": [
+0.04544984627940364,
+0.30547594078462686,
+0.22389359731178166,
+0.5521058024432633
+],
+"mark": [
+0.09544984627940364,
+0.35547594078462685,
+0.17389359731178164,
+0.5021058024432633
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p85_dots_3",
+"page": 85,
+"plan": "RSP B11-82",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "16",
+"kind": "count",
+"box": [
+0.2153266452279014,
+0.05758993363271819,
+0.41123907607201177,
+0.3306943880712238
+],
+"mark": [
+0.2653266452279014,
+0.1075899336327182,
+0.3612390760720118,
+0.2806943880712238
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p85_label_4",
+"page": 85,
+"plan": "RSP B11-82",
+"level": "L1",
+"q": "How many times does the text \"#4\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.09162128722648684,
+0.11153417084822893,
+0.42797871277351324,
+0.429165829151771
+],
+"mark": [
+0.14162128722648684,
+0.16153417084822894,
+0.37797871277351325,
+0.379165829151771
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p86_read_0",
+"page": 86,
+"plan": "RSP B11-82A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SHOWN",
+"kind": "text",
+"box": [
+0.009599999999999997,
+0.7501,
+0.1388,
+0.8629
+],
+"mark": [
+0.0596,
+0.8001,
+0.0888,
+0.8129
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p86_read_1",
+"page": 86,
+"plan": "RSP B11-82A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "HOLE",
+"kind": "text",
+"box": [
+0.4884,
+0.2716,
+0.6235,
+0.38939999999999997
+],
+"mark": [
+0.5384,
+0.3216,
+0.5735,
+0.3394
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p86_label_2",
+"page": 86,
+"plan": "RSP B11-82A",
+"level": "L1",
+"q": "How many times does the text \"BOLTS\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.2025078621155783,
+0.07740258290541109,
+0.46019213788442176,
+0.4148974170945889
+],
+"mark": [
+0.2525078621155783,
+0.1274025829054111,
+0.41019213788442177,
+0.3648974170945889
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p87_read_0",
+"page": 87,
+"plan": "RSP B11-83",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "12\"",
+"kind": "text",
+"box": [
+0.3079,
+0.6992999999999999,
+0.4192,
+0.8206
+],
+"mark": [
+0.3579,
+0.7493,
+0.36920000000000003,
+0.7706
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p87_read_1",
+"page": 87,
+"plan": "RSP B11-83",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "depth.",
+"kind": "text",
+"box": [
+0.10729999999999999,
+0.6872999999999999,
+0.2369,
+0.8002
+],
+"mark": [
+0.1573,
+0.7373,
+0.1869,
+0.7502
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p87_dots_2",
+"page": 87,
+"plan": "RSP B11-83",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.3730723981971366,
+0.37191637778501224,
+0.5849452785705402,
+0.5985411106302758
+],
+"mark": [
+0.4230723981971366,
+0.42191637778501223,
+0.5349452785705402,
+0.5485411106302758
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p87_dots_3",
+"page": 87,
+"plan": "RSP B11-83",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.39907471163493824,
+0.3594268553423811,
+0.5915439844814996,
+0.6362593952320674
+],
+"mark": [
+0.44907471163493823,
+0.4094268553423811,
+0.5415439844814995,
+0.5862593952320674
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p88_read_0",
+"page": 88,
+"plan": "RSP B11-83A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BEGIN",
+"kind": "text",
+"box": [
+0.0411,
+0.7689999999999999,
+0.16820000000000002,
+0.8819
+],
+"mark": [
+0.0911,
+0.819,
+0.1182,
+0.8319
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p88_read_1",
+"page": 88,
+"plan": "RSP B11-83A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CONCRETE",
+"kind": "text",
+"box": [
+0.6560999999999999,
+0.7607999999999999,
+0.8459000000000001,
+0.881
+],
+"mark": [
+0.7061,
+0.8108,
+0.7959,
+0.831
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p88_dots_2",
+"page": 88,
+"plan": "RSP B11-83A",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "7",
+"kind": "count",
+"box": [
+0.3952031840396333,
+0.24963536978328266,
+0.615314514306129,
+0.4733385223289008
+],
+"mark": [
+0.44520318403963327,
+0.29963536978328265,
+0.565314514306129,
+0.4233385223289008
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p88_dots_3",
+"page": 88,
+"plan": "RSP B11-83A",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "10",
+"kind": "count",
+"box": [
+0.36987373631038595,
+0.22529859355250553,
+0.59746212844064,
+0.44760991514719833
+],
+"mark": [
+0.41987373631038594,
+0.2752985935525055,
+0.5474621284406399,
+0.39760991514719835
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p88_label_4",
+"page": 88,
+"plan": "RSP B11-83A",
+"level": "L1",
+"q": "How many times does the text \"#4\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.45752707518120733,
+0.4954343048293374,
+0.7823729248187927,
+0.8305656951706627
+],
+"mark": [
+0.5075270751812073,
+0.5454343048293374,
+0.7323729248187927,
+0.7805656951706627
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p89_read_0",
+"page": 89,
+"plan": "RSP B11-84",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "WITHIN",
+"kind": "text",
+"box": [
+0.5411999999999999,
+0.12149999999999998,
+0.6713,
+0.2344
+],
+"mark": [
+0.5912,
+0.17149999999999999,
+0.6213,
+0.1844
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p89_read_1",
+"page": 89,
+"plan": "RSP B11-84",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TRAFFIC",
+"kind": "text",
+"box": [
+0.381,
+0.49920000000000003,
+0.5147,
+0.6121000000000001
+],
+"mark": [
+0.431,
+0.5492,
+0.4647,
+0.5621
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p90_read_0",
+"page": 90,
+"plan": "RSP B11-85",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Plan",
+"kind": "text",
+"box": [
+0.7249,
+0.3661,
+0.8459000000000001,
+0.4789
+],
+"mark": [
+0.7749,
+0.41609999999999997,
+0.7959,
+0.4289
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p90_read_1",
+"page": 90,
+"plan": "RSP B11-85",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "view",
+"kind": "text",
+"box": [
+0.7249,
+0.22710000000000002,
+0.8498,
+0.33999999999999997
+],
+"mark": [
+0.7749,
+0.2771,
+0.7998,
+0.29
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p91_read_0",
+"page": 91,
+"plan": "RSP B11-86",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7151,
+0.7472,
+0.8633000000000001,
+0.8600000000000001
+],
+"mark": [
+0.7651,
+0.7972,
+0.8133,
+0.81
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p91_read_1",
+"page": 91,
+"plan": "RSP B11-86",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TRAFFIC",
+"kind": "text",
+"box": [
+0.1634,
+0.36970000000000003,
+0.29710000000000003,
+0.4825
+],
+"mark": [
+0.2134,
+0.4197,
+0.24710000000000001,
+0.4325
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p92_read_0",
+"page": 92,
+"plan": "RSP B11-87",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "clear",
+"kind": "text",
+"box": [
+0.6730999999999999,
+0.0931,
+0.7976000000000001,
+0.20600000000000002
+],
+"mark": [
+0.7231,
+0.1431,
+0.7476,
+0.156
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p92_read_1",
+"page": 92,
+"plan": "RSP B11-87",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BEND",
+"kind": "text",
+"box": [
+0,
+0.5984999999999999,
+0.1208,
+0.7114
+],
+"mark": [
+0.047099999999999996,
+0.6485,
+0.0708,
+0.6614
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p92_dots_2",
+"page": 92,
+"plan": "RSP B11-87",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.3790751004511164,
+0.5380173560115453,
+0.6056471525969424,
+0.7299565001976049
+],
+"mark": [
+0.4290751004511164,
+0.5880173560115454,
+0.5556471525969423,
+0.6799565001976049
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p92_label_3",
+"page": 92,
+"plan": "RSP B11-87",
+"level": "L1",
+"q": "How many times does the text \"ROW\" appear inside the red box?",
+"a": "4",
+"kind": "count",
+"box": [
+0.6343185056445522,
+0.20792761113048402,
+0.9049814943554477,
+0.5416723888695161
+],
+"mark": [
+0.6843185056445522,
+0.257927611130484,
+0.8549814943554477,
+0.49167238886951603
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p93_read_0",
+"page": 93,
+"plan": "RSP B11-200",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BICYCLE",
+"kind": "text",
+"box": [
+0.05919999999999999,
+0.137,
+0.1935,
+0.2499
+],
+"mark": [
+0.10919999999999999,
+0.187,
+0.14350000000000002,
+0.1999
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p93_read_1",
+"page": 93,
+"plan": "RSP B11-200",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "access",
+"kind": "text",
+"box": [
+0.6969,
+0.3333,
+0.8264,
+0.4461
+],
+"mark": [
+0.7469,
+0.3833,
+0.7764,
+0.3961
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p93_label_2",
+"page": 93,
+"plan": "RSP B11-200",
+"level": "L1",
+"q": "How many times does the text \"#5\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0,
+0.5277800808199362,
+0.23998521759189795,
+0.8483199191800639
+],
+"mark": [
+0,
+0.5777800808199363,
+0.18998521759189796,
+0.7983199191800638
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p94_read_0",
+"page": 94,
+"plan": "RSP B11-201",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Section",
+"kind": "text",
+"box": [
+0.12779999999999997,
+0.4855,
+0.262,
+0.5983
+],
+"mark": [
+0.17779999999999999,
+0.5355,
+0.212,
+0.5483
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p94_read_1",
+"page": 94,
+"plan": "RSP B11-201",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "guard",
+"kind": "text",
+"box": [
+0.5853999999999999,
+0.5028999999999999,
+0.7153,
+0.6161000000000001
+],
+"mark": [
+0.6354,
+0.5529,
+0.6653,
+0.5661
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p95_read_0",
+"page": 95,
+"plan": "RSP B11-202",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "clarity.",
+"kind": "text",
+"box": [
+0.242,
+0.5612999999999999,
+0.37479999999999997,
+0.6742
+],
+"mark": [
+0.292,
+0.6113,
+0.3248,
+0.6242
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p95_read_1",
+"page": 95,
+"plan": "RSP B11-202",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "VARIES",
+"kind": "text",
+"box": [
+0.039099999999999996,
+0.7023999999999999,
+0.161,
+0.8132
+],
+"mark": [
+0.0891,
+0.7524,
+0.111,
+0.7632
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p95_label_2",
+"page": 95,
+"plan": "RSP B11-202",
+"level": "L1",
+"q": "How many times does the text \"BOLTS\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5863871140381859,
+0.09856333492418272,
+0.8223128859618142,
+0.35553666507581727
+],
+"mark": [
+0.6363871140381859,
+0.14856333492418272,
+0.7723128859618141,
+0.3055366650758173
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p96_read_0",
+"page": 96,
+"plan": "RSP B11-205",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Duct",
+"kind": "text",
+"box": [
+0.6727,
+0.4126,
+0.797,
+0.5255
+],
+"mark": [
+0.7227,
+0.4626,
+0.747,
+0.4755
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p96_read_1",
+"page": 96,
+"plan": "RSP B11-205",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LEVEL",
+"kind": "text",
+"box": [
+0.0767,
+0.32080000000000003,
+0.2046,
+0.4337
+],
+"mark": [
+0.1267,
+0.3708,
+0.15460000000000002,
+0.3837
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p96_label_2",
+"page": 96,
+"plan": "RSP B11-205",
+"level": "L1",
+"q": "How many times does the text \"THREAD\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0,
+0.12936424502145732,
+0.24395316440125492,
+0.44533575497854266
+],
+"mark": [
+0,
+0.17936424502145734,
+0.1939531644012549,
+0.3953357549785427
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p97_read_0",
+"page": 97,
+"plan": "RSP B11-206",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "then",
+"kind": "text",
+"box": [
+0.6917,
+0.2685,
+0.8146000000000001,
+0.3813
+],
+"mark": [
+0.7417,
+0.3185,
+0.7646000000000001,
+0.3313
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p97_read_1",
+"page": 97,
+"plan": "RSP B11-206",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Standard",
+"kind": "text",
+"box": [
+0.6917,
+0.3688,
+0.8285,
+0.4817
+],
+"mark": [
+0.7417,
+0.4188,
+0.7785,
+0.43170000000000003
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p98_read_0",
+"page": 98,
+"plan": "RSP B11-207",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTURE",
+"kind": "text",
+"box": [
+0.4872,
+0.5115999999999999,
+0.6571,
+0.6294000000000001
+],
+"mark": [
+0.5372,
+0.5616,
+0.6071,
+0.5794
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p98_read_1",
+"page": 98,
+"plan": "RSP B11-207",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "WINGWALL",
+"kind": "text",
+"box": [
+0.3241,
+0.7779999999999999,
+0.4648,
+0.8909
+],
+"mark": [
+0.3741,
+0.828,
+0.4148,
+0.8409
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p99_read_0",
+"page": 99,
+"plan": "RSP B11-210",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "are",
+"kind": "text",
+"box": [
+0.6974999999999999,
+0.23110000000000003,
+0.8146000000000001,
+0.344
+],
+"mark": [
+0.7474999999999999,
+0.2811,
+0.7646000000000001,
+0.294
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p99_read_1",
+"page": 99,
+"plan": "RSP B11-210",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GRADE",
+"kind": "text",
+"box": [
+0.3733,
+0.2765,
+0.5024000000000001,
+0.3893
+],
+"mark": [
+0.4233,
+0.3265,
+0.4524,
+0.3393
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p99_label_2",
+"page": 99,
+"plan": "RSP B11-210",
+"level": "L1",
+"q": "How many times does the text \"DECK\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.3373996225664632,
+0.18553450779669,
+0.5682003774335368,
+0.46276549220331
+],
+"mark": [
+0.3873996225664632,
+0.23553450779669,
+0.5182003774335368,
+0.41276549220331
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p100_read_0",
+"page": 100,
+"plan": "RSP B11-211",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "10'-0\"",
+"kind": "text",
+"box": [
+0.4892,
+0.5506,
+0.6149,
+0.6635000000000001
+],
+"mark": [
+0.5392,
+0.6006,
+0.5649,
+0.6135
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p100_read_1",
+"page": 100,
+"plan": "RSP B11-211",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "post",
+"kind": "text",
+"box": [
+0.7058,
+0.3502,
+0.8280000000000001,
+0.4631
+],
+"mark": [
+0.7558,
+0.4002,
+0.778,
+0.4131
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p100_label_2",
+"page": 100,
+"plan": "RSP B11-211",
+"level": "L1",
+"q": "How many times does the text \"CURB\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.304872423045843,
+0.1271385125978921,
+0.538227576954157,
+0.3241614874021079
+],
+"mark": [
+0.354872423045843,
+0.17713851259789212,
+0.48822757695415697,
+0.2741614874021079
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p101_read_0",
+"page": 101,
+"plan": "RSP B11-212",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "OPTIONAL",
+"kind": "text",
+"box": [
+0.5945999999999999,
+0.6079,
+0.7312000000000001,
+0.7208
+],
+"mark": [
+0.6446,
+0.6579,
+0.6812,
+0.6708
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p101_read_1",
+"page": 101,
+"plan": "RSP B11-212",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Longit",
+"kind": "text",
+"box": [
+0.0681,
+0.0994,
+0.195,
+0.2123
+],
+"mark": [
+0.1181,
+0.1494,
+0.145,
+0.1623
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p102_read_0",
+"page": 102,
+"plan": "RSP B11-215",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "JOINTS",
+"kind": "text",
+"box": [
+0.3791,
+0.5637,
+0.5075000000000001,
+0.6766000000000001
+],
+"mark": [
+0.4291,
+0.6137,
+0.4575,
+0.6266
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p102_read_1",
+"page": 102,
+"plan": "RSP B11-215",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "HOOK",
+"kind": "text",
+"box": [
+0.11969999999999999,
+0.4552,
+0.24320000000000003,
+0.5681
+],
+"mark": [
+0.1697,
+0.5052,
+0.1932,
+0.5181
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p102_label_2",
+"page": 102,
+"plan": "RSP B11-215",
+"level": "L1",
+"q": "How many times does the text \"THREAD\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0,
+0.06320417665356613,
+0.19058730457815948,
+0.3698958233464339
+],
+"mark": [
+0.04411269542184052,
+0.11320417665356614,
+0.1405873045781595,
+0.3198958233464339
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p103_read_0",
+"page": 103,
+"plan": "RSP B11-216",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "see",
+"kind": "text",
+"box": [
+0.3681,
+0.48900000000000005,
+0.486,
+0.6019000000000001
+],
+"mark": [
+0.41809999999999997,
+0.539,
+0.436,
+0.5519000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p103_read_1",
+"page": 103,
+"plan": "RSP B11-216",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "post",
+"kind": "text",
+"box": [
+0.7056,
+0.37520000000000003,
+0.8279000000000001,
+0.488
+],
+"mark": [
+0.7556,
+0.4252,
+0.7779,
+0.438
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p103_label_2",
+"page": 103,
+"plan": "RSP B11-216",
+"level": "L1",
+"q": "How many times does the text \"BAR\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.05471026128227176,
+0.4083461989279607,
+0.2998897387177283,
+0.6550538010720395
+],
+"mark": [
+0.10471026128227176,
+0.4583461989279607,
+0.24988973871772827,
+0.6050538010720394
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p104_read_0",
+"page": 104,
+"plan": "RSP B11-217",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ELEVATION",
+"kind": "text",
+"box": [
+0.14939999999999998,
+0.5537,
+0.30469999999999997,
+0.6695000000000001
+],
+"mark": [
+0.1994,
+0.6037,
+0.2547,
+0.6195
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p104_read_1",
+"page": 104,
+"plan": "RSP B11-217",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PLAN",
+"kind": "text",
+"box": [
+0.16749999999999998,
+0.25220000000000004,
+0.29610000000000003,
+0.368
+],
+"mark": [
+0.2175,
+0.3022,
+0.2461,
+0.318
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p104_label_2",
+"page": 104,
+"plan": "RSP B11-217",
+"level": "L1",
+"q": "How many times does the text \"BOLTS\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5783560542040668,
+0.10482566558515284,
+0.8263439457959333,
+0.39787433441484715
+],
+"mark": [
+0.6283560542040668,
+0.15482566558515284,
+0.7763439457959332,
+0.34787433441484716
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p105_read_0",
+"page": 105,
+"plan": "RSP B11-220",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "bearing",
+"kind": "text",
+"box": [
+0.44939999999999997,
+0.6345,
+0.5841000000000001,
+0.7474000000000001
+],
+"mark": [
+0.49939999999999996,
+0.6845,
+0.5341,
+0.6974
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p105_read_1",
+"page": 105,
+"plan": "RSP B11-220",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DRILL",
+"kind": "text",
+"box": [
+0.7123999999999999,
+0.4309,
+0.8409000000000001,
+0.5437000000000001
+],
+"mark": [
+0.7624,
+0.4809,
+0.7909,
+0.4937
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p105_label_2",
+"page": 105,
+"plan": "RSP B11-220",
+"level": "L1",
+"q": "How many times does the text \"BAR\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0,
+0.12160535380105054,
+0.19403742846435112,
+0.41429464619894946
+],
+"mark": [
+0.0287625715356489,
+0.17160535380105055,
+0.1440374284643511,
+0.36429464619894947
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p106_read_0",
+"page": 106,
+"plan": "RSP B11-221",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "OPEN",
+"kind": "text",
+"box": [
+0.6687,
+0.6772999999999999,
+0.7927000000000001,
+0.7902
+],
+"mark": [
+0.7187,
+0.7273,
+0.7427,
+0.7402
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p106_read_1",
+"page": 106,
+"plan": "RSP B11-221",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "CJP",
+"kind": "text",
+"box": [
+0.5712999999999999,
+0.0909,
+0.6892,
+0.20379999999999998
+],
+"mark": [
+0.6213,
+0.1409,
+0.6392,
+0.1538
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p106_label_2",
+"page": 106,
+"plan": "RSP B11-221",
+"level": "L1",
+"q": "How many times does the text \"TOP\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.31627294454944604,
+0.5364732594236856,
+0.593027055450554,
+0.8658267405763143
+],
+"mark": [
+0.36627294454944603,
+0.5864732594236857,
+0.543027055450554,
+0.8158267405763142
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p107_read_0",
+"page": 107,
+"plan": "RSP B11-222",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "shown",
+"kind": "text",
+"box": [
+0.5998,
+0.3526,
+0.7311000000000001,
+0.4654
+],
+"mark": [
+0.6498,
+0.4026,
+0.6811,
+0.4154
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p107_read_1",
+"page": 107,
+"plan": "RSP B11-222",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "approach",
+"kind": "text",
+"box": [
+0.2398,
+0.3327,
+0.3807,
+0.4455
+],
+"mark": [
+0.2898,
+0.3827,
+0.3307,
+0.3955
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p107_label_2",
+"page": 107,
+"plan": "RSP B11-222",
+"level": "L1",
+"q": "How many times does the text \"TOP\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0,
+0.1491049411649883,
+0.2408660132665955,
+0.4133950588350117
+],
+"mark": [
+0,
+0.19910494116498828,
+0.19086601326659552,
+0.3633950588350117
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p108_read_0",
+"page": 108,
+"plan": "RSP B15-7",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GROUT",
+"kind": "text",
+"box": [
+0.17559999999999998,
+0.6516,
+0.3045,
+0.7644000000000001
+],
+"mark": [
+0.2256,
+0.7016,
+0.2545,
+0.7144
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p108_read_1",
+"page": 108,
+"plan": "RSP B15-7",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "only",
+"kind": "text",
+"box": [
+0.6104999999999999,
+0.7422,
+0.7335,
+0.8551000000000001
+],
+"mark": [
+0.6605,
+0.7922,
+0.6835,
+0.8051
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p108_dots_2",
+"page": 108,
+"plan": "RSP B15-7",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.2620379074005352,
+0.6852353797248271,
+0.4891868801477997,
+0.8318560597155323
+],
+"mark": [
+0.31203790740053516,
+0.7352353797248271,
+0.4391868801477997,
+0.7818560597155323
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p108_dots_3",
+"page": 108,
+"plan": "RSP B15-7",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.2572186376701156,
+0.6861769475039544,
+0.4940061498782193,
+0.8480713546815032
+],
+"mark": [
+0.3072186376701156,
+0.7361769475039545,
+0.4440061498782193,
+0.7980713546815031
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p108_label_4",
+"page": 108,
+"plan": "RSP B15-7",
+"level": "L1",
+"q": "How many times does the text \"BUT\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.302832948799266,
+0.3604139142314854,
+0.629867051200734,
+0.6284860857685147
+],
+"mark": [
+0.35283294879926597,
+0.4104139142314854,
+0.579867051200734,
+0.5784860857685147
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p109_read_0",
+"page": 109,
+"plan": "RSP D85",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "load",
+"kind": "text",
+"box": [
+0.08159999999999999,
+0.7296999999999999,
+0.20379999999999998,
+0.8426
+],
+"mark": [
+0.1316,
+0.7797,
+0.1538,
+0.7926
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p109_read_1",
+"page": 109,
+"plan": "RSP D85",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "EXTRA",
+"kind": "text",
+"box": [
+0.4168,
+0.5326,
+0.5472,
+0.6455000000000001
+],
+"mark": [
+0.4668,
+0.5826,
+0.4972,
+0.5955
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p109_dots_2",
+"page": 109,
+"plan": "RSP D85",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.335190818117904,
+0.16529267931511993,
+0.5026627388137169,
+0.42134133952679187
+],
+"mark": [
+0.385190818117904,
+0.21529267931511992,
+0.4526627388137169,
+0.3713413395267919
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p109_dots_3",
+"page": 109,
+"plan": "RSP D85",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "6",
+"kind": "count",
+"box": [
+0.013611512962233216,
+0.5280943001167683,
+0.1747218635272712,
+0.782134434117811
+],
+"mark": [
+0.06361151296223322,
+0.5780943001167683,
+0.12472186352727119,
+0.732134434117811
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p109_label_4",
+"page": 109,
+"plan": "RSP D85",
+"level": "L1",
+"q": "How many times does the text \"SAME\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.37299077944609826,
+0.21104748447573735,
+0.6328092205539018,
+0.46655251552426263
+],
+"mark": [
+0.42299077944609825,
+0.26104748447573733,
+0.5828092205539017,
+0.41655251552426265
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p110_read_0",
+"page": 110,
+"plan": "RSP D86B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "AASHTO",
+"kind": "text",
+"box": [
+0.6003,
+0.6655,
+0.7367,
+0.7784000000000001
+],
+"mark": [
+0.6503,
+0.7155,
+0.6867,
+0.7284
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p110_read_1",
+"page": 110,
+"plan": "RSP D86B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOTH",
+"kind": "text",
+"box": [
+0.2553,
+0.4072,
+0.3797,
+0.5201
+],
+"mark": [
+0.3053,
+0.4572,
+0.3297,
+0.4701
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p110_dots_2",
+"page": 110,
+"plan": "RSP D86B",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "10",
+"kind": "count",
+"box": [
+0.6559529736089736,
+0.31602891736026695,
+0.8581378245089241,
+0.5785789257769881
+],
+"mark": [
+0.7059529736089737,
+0.36602891736026694,
+0.808137824508924,
+0.5285789257769881
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p110_dots_3",
+"page": 110,
+"plan": "RSP D86B",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "11",
+"kind": "count",
+"box": [
+0.4838428835353183,
+0.4307156930070705,
+0.6775712917872433,
+0.5951993157373127
+],
+"mark": [
+0.5338428835353183,
+0.4807156930070705,
+0.6275712917872432,
+0.5451993157373126
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p111_read_0",
+"page": 111,
+"plan": "RSP D86C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BEND",
+"kind": "text",
+"box": [
+0.7048,
+0.3009,
+0.8294,
+0.4137
+],
+"mark": [
+0.7548,
+0.3509,
+0.7794,
+0.3637
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p111_read_1",
+"page": 111,
+"plan": "RSP D86C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "BOTH",
+"kind": "text",
+"box": [
+0.6941999999999999,
+0.1846,
+0.8179000000000001,
+0.2975
+],
+"mark": [
+0.7442,
+0.2346,
+0.7679,
+0.2475
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p111_dots_2",
+"page": 111,
+"plan": "RSP D86C",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "11",
+"kind": "count",
+"box": [
+0.47867443337858623,
+0.3912707699521925,
+0.6844947338799365,
+0.6344154566869007
+],
+"mark": [
+0.5286744333785862,
+0.4412707699521925,
+0.6344947338799365,
+0.5844154566869006
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p111_dots_3",
+"page": 111,
+"plan": "RSP D86C",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "10",
+"kind": "count",
+"box": [
+0.68798391076927,
+0.47725094029458753,
+0.8617130404321978,
+0.6491869761805964
+],
+"mark": [
+0.7379839107692701,
+0.5272509402945875,
+0.8117130404321977,
+0.5991869761805964
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p111_label_4",
+"page": 111,
+"plan": "RSP D86C",
+"level": "L1",
+"q": "How many times does the text \"#6\" appear inside the red box?",
+"a": "3",
+"kind": "count",
+"box": [
+0.12989595064387371,
+0.687829675863839,
+0.4573040493561262,
+0.936970324136161
+],
+"mark": [
+0.17989595064387373,
+0.7378296758638391,
+0.4073040493561262,
+0.886970324136161
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p112_read_0",
+"page": 112,
+"plan": "RSP D90",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "place",
+"kind": "text",
+"box": [
+0.3861,
+0.8026,
+0.5122,
+0.9155000000000001
+],
+"mark": [
+0.4361,
+0.8526,
+0.4622,
+0.8655
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p112_read_1",
+"page": 112,
+"plan": "RSP D90",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ENDWALLS",
+"kind": "text",
+"box": [
+0.6713,
+0.7507999999999999,
+0.8592000000000001,
+0.871
+],
+"mark": [
+0.7213,
+0.8008,
+0.8092,
+0.821
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p112_dots_2",
+"page": 112,
+"plan": "RSP D90",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "14",
+"kind": "count",
+"box": [
+0.30987946351069345,
+0.11022033380121725,
+0.512974010191169,
+0.35827635035421573
+],
+"mark": [
+0.35987946351069344,
+0.16022033380121725,
+0.4629740101911689,
+0.30827635035421574
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": true
+},
+{
+"id": "p112_dots_3",
+"page": 112,
+"plan": "RSP D90",
+"level": "L1",
+"q": "How many solid black dots (bar symbols) are inside the red box?",
+"a": "14",
+"kind": "count",
+"box": [
+0.3191064237081073,
+0.058922030937881564,
+0.5035198635788245,
+0.32382305114443055
+],
+"mark": [
+0.3691064237081073,
+0.10892203093788157,
+0.45351986357882446,
+0.27382305114443056
+],
+"cf": {},
+"note": "",
+"type": "dots",
+"core": false
+},
+{
+"id": "p113_read_0",
+"page": 113,
+"plan": "RSP ES-1C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RSP",
+"kind": "text",
+"box": [
+0.6623,
+0.7972999999999999,
+0.7793,
+0.9102
+],
+"mark": [
+0.7123,
+0.8472999999999999,
+0.7293,
+0.8602
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p113_read_1",
+"page": 113,
+"plan": "RSP ES-1C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "etc.",
+"kind": "text",
+"box": [
+0.433,
+0.7437999999999999,
+0.5511,
+0.8567
+],
+"mark": [
+0.483,
+0.7938,
+0.5011,
+0.8067
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p114_read_0",
+"page": 114,
+"plan": "RSP ES-4E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "HUBS",
+"kind": "text",
+"box": [
+0.5516,
+0.6510999999999999,
+0.6761,
+0.764
+],
+"mark": [
+0.6016,
+0.7011,
+0.6261,
+0.714
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p114_read_1",
+"page": 114,
+"plan": "RSP ES-4E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SV-1-T",
+"kind": "text",
+"box": [
+0.01029999999999999,
+0.7975,
+0.1537,
+0.9153
+],
+"mark": [
+0.06029999999999999,
+0.8475,
+0.1037,
+0.8653
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p114_label_2",
+"page": 114,
+"plan": "RSP ES-4E",
+"level": "L1",
+"q": "How many times does the text \"ARM\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5978623028315613,
+0.2188649010794741,
+0.9133376971684388,
+0.45313509892052584
+],
+"mark": [
+0.6478623028315613,
+0.2688649010794741,
+0.8633376971684388,
+0.40313509892052585
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p115_read_0",
+"page": 115,
+"plan": "RSP ES-5E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "SLURRY",
+"kind": "text",
+"box": [
+0.5175,
+0.4853,
+0.6489,
+0.5981000000000001
+],
+"mark": [
+0.5675,
+0.5353,
+0.5989,
+0.5481
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p115_read_1",
+"page": 115,
+"plan": "RSP ES-5E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TAPE",
+"kind": "text",
+"box": [
+0.5601999999999999,
+0.4601,
+0.6812,
+0.5729000000000001
+],
+"mark": [
+0.6102,
+0.5101,
+0.6312,
+0.5229
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p116_read_0",
+"page": 116,
+"plan": "RSP ES-7B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NUMBER",
+"kind": "text",
+"box": [
+0.3267,
+0.09649999999999999,
+0.4598,
+0.20940000000000003
+],
+"mark": [
+0.3767,
+0.1465,
+0.4098,
+0.15940000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p116_read_1",
+"page": 116,
+"plan": "RSP ES-7B",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "0.143\"",
+"kind": "text",
+"box": [
+0.0707,
+0.20900000000000002,
+0.19690000000000002,
+0.32189999999999996
+],
+"mark": [
+0.1207,
+0.259,
+0.1469,
+0.2719
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p117_read_0",
+"page": 117,
+"plan": "RSP ES-7C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "18'-6\"",
+"kind": "text",
+"box": [
+0.0893,
+0.7633,
+0.21739999999999998,
+0.8761000000000001
+],
+"mark": [
+0.1393,
+0.8133,
+0.1674,
+0.8261000000000001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p117_read_1",
+"page": 117,
+"plan": "RSP ES-7C",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "shall",
+"kind": "text",
+"box": [
+0.6035999999999999,
+0.0926,
+0.7266,
+0.20540000000000003
+],
+"mark": [
+0.6536,
+0.1426,
+0.6766,
+0.1554
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p118_read_0",
+"page": 118,
+"plan": "RSP ES-7D",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "JANUARY",
+"kind": "text",
+"box": [
+0.715,
+0.7982999999999999,
+0.8496,
+0.9112
+],
+"mark": [
+0.765,
+0.8482999999999999,
+0.7996,
+0.8612
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p118_read_1",
+"page": 118,
+"plan": "RSP ES-7D",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LOAD",
+"kind": "text",
+"box": [
+0.0377,
+0.7121999999999999,
+0.1595,
+0.8250000000000001
+],
+"mark": [
+0.0877,
+0.7622,
+0.1095,
+0.775
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p119_read_0",
+"page": 119,
+"plan": "RSP ES-7E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "PROVIDE",
+"kind": "text",
+"box": [
+0.259,
+0.12480000000000001,
+0.3916,
+0.23759999999999998
+],
+"mark": [
+0.309,
+0.1748,
+0.3416,
+0.1876
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p119_read_1",
+"page": 119,
+"plan": "RSP ES-7E",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "Hex",
+"kind": "text",
+"box": [
+0.3508,
+0.14629999999999999,
+0.4703,
+0.2591
+],
+"mark": [
+0.4008,
+0.1963,
+0.4203,
+0.2091
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p120_read_0",
+"page": 120,
+"plan": "RSP ES-7F",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "26A-4-100",
+"kind": "text",
+"box": [
+0.001999999999999995,
+0.7953,
+0.14350000000000002,
+0.9081
+],
+"mark": [
+0.052,
+0.8453,
+0.0935,
+0.8581
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p120_read_1",
+"page": 120,
+"plan": "RSP ES-7F",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DEPARTMENT",
+"kind": "text",
+"box": [
+0.7002999999999999,
+0.7037,
+0.8484,
+0.8166
+],
+"mark": [
+0.7503,
+0.7537,
+0.7984,
+0.7666
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p120_label_2",
+"page": 120,
+"plan": "RSP ES-7F",
+"level": "L1",
+"q": "How many times does the text \"ES-7O\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.06770464169338082,
+0.2253463345379536,
+0.3623953583066191,
+0.5095536654620464
+],
+"mark": [
+0.11770464169338082,
+0.2753463345379536,
+0.31239535830661913,
+0.4595536654620464
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p121_read_0",
+"page": 121,
+"plan": "RSP ES-7G",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "TIGHT",
+"kind": "text",
+"box": [
+0.4242,
+0.1597,
+0.55,
+0.2725
+],
+"mark": [
+0.4742,
+0.2097,
+0.5,
+0.2225
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p121_read_1",
+"page": 121,
+"plan": "RSP ES-7G",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "NOTE",
+"kind": "text",
+"box": [
+0.32780000000000004,
+0.2945,
+0.4517,
+0.4073
+],
+"mark": [
+0.3778,
+0.3445,
+0.4017,
+0.3573
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p121_label_2",
+"page": 121,
+"plan": "RSP ES-7G",
+"level": "L1",
+"q": "How many times does the text \"ES-7M\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.23091832533647516,
+0.24219815823763186,
+0.5334816746635248,
+0.5284018417623682
+],
+"mark": [
+0.28091832533647515,
+0.29219815823763184,
+0.4834816746635248,
+0.4784018417623681
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p122_read_0",
+"page": 122,
+"plan": "RSP ES-7J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "DRAIN",
+"kind": "text",
+"box": [
+0.6344,
+0.2329,
+0.761,
+0.3458
+],
+"mark": [
+0.6844,
+0.2829,
+0.711,
+0.2958
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p122_read_1",
+"page": 122,
+"plan": "RSP ES-7J",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "EDGE",
+"kind": "text",
+"box": [
+0.0581,
+0.08669999999999999,
+0.18170000000000003,
+0.1996
+],
+"mark": [
+0.1081,
+0.1367,
+0.1317,
+0.1496
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p122_label_2",
+"page": 122,
+"plan": "RSP ES-7J",
+"level": "L1",
+"q": "How many times does the text \"DETAIL\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0.5102641050591413,
+0.48667319127018477,
+0.7606358949408588,
+0.7108268087298153
+],
+"mark": [
+0.5602641050591414,
+0.5366731912701848,
+0.7106358949408588,
+0.6608268087298153
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": true
+},
+{
+"id": "p123_read_0",
+"page": 123,
+"plan": "RSP ES-7M",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GALVANIZE",
+"kind": "text",
+"box": [
+0.2146,
+0.13690000000000002,
+0.3618,
+0.24980000000000002
+],
+"mark": [
+0.2646,
+0.1869,
+0.3118,
+0.1998
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p123_read_1",
+"page": 123,
+"plan": "RSP ES-7M",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RESISTANT",
+"kind": "text",
+"box": [
+0.06079999999999999,
+0.6406999999999999,
+0.2218,
+0.7585000000000001
+],
+"mark": [
+0.1108,
+0.6907,
+0.1718,
+0.7085
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p124_read_0",
+"page": 124,
+"plan": "RSP ES-7R",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "The",
+"kind": "text",
+"box": [
+0.6497999999999999,
+0.5550999999999999,
+0.77,
+0.668
+],
+"mark": [
+0.6998,
+0.6051,
+0.72,
+0.618
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p124_read_1",
+"page": 124,
+"plan": "RSP ES-7R",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "run",
+"kind": "text",
+"box": [
+0.7088,
+0.5163,
+0.8274,
+0.6291
+],
+"mark": [
+0.7588,
+0.5663,
+0.7774,
+0.5791
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p125_read_0",
+"page": 125,
+"plan": "RSP H5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "LANDSCAPE",
+"kind": "text",
+"box": [
+0.6807,
+0.7452,
+0.8751000000000001,
+0.8654000000000001
+],
+"mark": [
+0.7307,
+0.7952,
+0.8251000000000001,
+0.8154
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p125_read_1",
+"page": 125,
+"plan": "RSP H5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RSP",
+"kind": "text",
+"box": [
+0.6725,
+0.7968999999999999,
+0.7893,
+0.9098
+],
+"mark": [
+0.7225,
+0.8469,
+0.7393,
+0.8598
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p126_read_0",
+"page": 126,
+"plan": "RSP P74",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "RSP",
+"kind": "text",
+"box": [
+0.6693,
+0.7971999999999999,
+0.7862,
+0.9101
+],
+"mark": [
+0.7193,
+0.8472,
+0.7362,
+0.8601
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p126_read_1",
+"page": 126,
+"plan": "RSP P74",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "ONLY",
+"kind": "text",
+"box": [
+0.1452,
+0.4343,
+0.2766,
+0.5501
+],
+"mark": [
+0.19519999999999998,
+0.4843,
+0.2266,
+0.5001
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p127_read_0",
+"page": 127,
+"plan": "RSP RS5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "HOLES",
+"kind": "text",
+"box": [
+0.42310000000000003,
+0.3423,
+0.555,
+0.4552
+],
+"mark": [
+0.4731,
+0.3923,
+0.505,
+0.4052
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p127_read_1",
+"page": 127,
+"plan": "RSP RS5",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "traffic.",
+"kind": "text",
+"box": [
+0.7224999999999999,
+0.2752,
+0.8567,
+0.3881
+],
+"mark": [
+0.7725,
+0.3252,
+0.8067,
+0.3381
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p128_read_0",
+"page": 128,
+"plan": "RSP S19",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "15'-0\"",
+"kind": "text",
+"box": [
+0.7172999999999999,
+0.3657,
+0.8454,
+0.47859999999999997
+],
+"mark": [
+0.7673,
+0.4157,
+0.7954,
+0.4286
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p128_read_1",
+"page": 128,
+"plan": "RSP S19",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "same.",
+"kind": "text",
+"box": [
+0.6951999999999999,
+0.6704,
+0.8240000000000001,
+0.7833
+],
+"mark": [
+0.7452,
+0.7204,
+0.774,
+0.7333
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": true
+},
+{
+"id": "p128_label_2",
+"page": 128,
+"plan": "RSP S19",
+"level": "L1",
+"q": "How many times does the text \"NOTE\" appear inside the red box?",
+"a": "2",
+"kind": "count",
+"box": [
+0,
+0.46285492351115204,
+0.26706013368788306,
+0.769145076488848
+],
+"mark": [
+0.038839866312116944,
+0.512854923511152,
+0.21706013368788307,
+0.719145076488848
+],
+"cf": {},
+"note": "",
+"type": "label",
+"core": false
+},
+{
+"id": "p129_read_0",
+"page": 129,
+"plan": "RSP S111",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "S111",
+"kind": "text",
+"box": [
+0.6785,
+0.7982999999999999,
+0.7972,
+0.9112
+],
+"mark": [
+0.7285,
+0.8482999999999999,
+0.7472,
+0.8612
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p129_read_1",
+"page": 129,
+"plan": "RSP S111",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "GUSSET",
+"kind": "text",
+"box": [
+0.4351,
+0.3677,
+0.5648000000000001,
+0.4805
+],
+"mark": [
+0.4851,
+0.4177,
+0.5148,
+0.4305
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p130_read_0",
+"page": 130,
+"plan": "RSP T1A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "MARKER",
+"kind": "text",
+"box": [
+0.14550000000000002,
+0.2489,
+0.2752,
+0.36219999999999997
+],
+"mark": [
+0.1955,
+0.2989,
+0.2252,
+0.3122
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+},
+{
+"id": "p130_read_1",
+"page": 130,
+"plan": "RSP T1A",
+"level": "L0",
+"q": "What text is written inside the red box?",
+"a": "FIXED",
+"kind": "text",
+"box": [
+0.45949999999999996,
+0.2711,
+0.5854,
+0.384
+],
+"mark": [
+0.5095,
+0.3211,
+0.5354,
+0.334
+],
+"cf": {},
+"note": "",
+"type": "read",
+"core": false
+}
+]
+}
