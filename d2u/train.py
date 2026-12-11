@@ -130,6 +130,7 @@ class GRPOConfig:
     critic_mix: dict | None = None
     critic_options: int | None = None   # name n candidate ids in the prompt (None = any element)
     critic_strict: bool = False         # reward only a bare id (no prose)
+    critic_reason: bool = False         # short comparison first, then "Answer: <id>" (needs max_new_tokens ~160)
 
 
 def _qa_reward(rec_qa, completion):
@@ -154,7 +155,7 @@ def _val_render(model, proc, recs, max_new_tokens, weights):
     return {f"val/{k}": float(np.mean(v)) for k, v in out.items()}
 
 
-def _critic_pick(rec, mix, rng, n_options=None):
+def _critic_pick(rec, mix, rng, n_options=None, reason=False):
     """Draw one find-the-error item for a training record (kinds that do not apply are redrawn)."""
     from . import critic
     kinds = list(mix)
@@ -165,15 +166,15 @@ def _critic_pick(rec, mix, rng, n_options=None):
         if isinstance(mix[k], (tuple, list)) and mix[k][1]:
             lv = rng.choice(list(mix[k][1]))
         it = critic.make_item({"svg": rec["svg"], "id": rec.get("id", "?"), "image": None}, k, lv, seed=rng.randrange(1 << 30),
-                              allow_none="none" in mix, n_options=n_options)
+                              allow_none="none" in mix, n_options=n_options, reason=reason)
         if it is not None:
             return it
     raise RuntimeError("no critic item could be made")
 
 
-def _val_critic(model, proc, items):
+def _val_critic(model, proc, items, max_new_tokens=16):
     from . import critic
-    texts, _, _ = vlm.generate(model, proc, [it["_img"] for it in items], [it["prompt"] for it in items], max_new_tokens=16)
+    texts, _, _ = vlm.generate(model, proc, [it["_img"] for it in items], [it["prompt"] for it in items], max_new_tokens=max_new_tokens)
     ok = [critic.answer_of(t) == it["answer"] for t, it in zip(texts, items)]
     out = {"val/critic_acc": float(np.mean(ok)),
            "val/critic_none_rate": float(np.mean([critic.answer_of(t) == "none" for t in texts]))}
@@ -201,6 +202,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
     # diagnostics are computed (weight 0) and logged, but only `weights` shape the reward
     weights = {**{k: 0.0 for k in ("dimcons", "value", "bind")}, **weights}
     val_fixed = None
+    max_len = cfg.max_new_tokens if task == "svg" else ((cfg.max_new_tokens if cfg.critic_reason else 16) if task == "critic" else 24)
     if task == "svg" and val_recs and cfg.eval_every > 0:
         val_fixed = random.Random(1234).sample(list(val_recs), min(cfg.eval_n, len(val_recs)))
 
@@ -219,19 +221,18 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             val_fixed = []
             pool = [r for r in val_recs if r.get("svg")]
             for i in range(max(cfg.eval_n, 48)):
-                it = _critic_pick(pool[i % len(pool)], mix, vr, cfg.critic_options)
+                it = _critic_pick(pool[i % len(pool)], mix, vr, cfg.critic_options, cfg.critic_reason)
                 it["_img"] = _img(pool[i % len(pool)])
                 val_fixed.append(it)
 
             def run_val(step):
-                row = _val_critic(model, proc, val_fixed)
+                row = _val_critic(model, proc, val_fixed, max_len)
                 logger.log(step, **row)
                 print(f"[grpo] step {step:4d}  VAL(greedy, {len(val_fixed)} critic items)  acc {row['val/critic_acc']:.3f}  "
                       f"none-rate {row['val/critic_none_rate']:.2f}  "
                       + "  ".join(f"{k[11:]} {v:.2f}" for k, v in row.items() if k.startswith("val/critic_") and k not in ("val/critic_acc", "val/critic_none_rate")))
     if val_fixed:
         run_val(0)
-    max_len = cfg.max_new_tokens if task == "svg" else (16 if task == "critic" else 24)
     for step in range(cfg.steps):
         stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[], gstd=[], trunc=[])
         parts_acc = {}
@@ -245,7 +246,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             if task == "svg":
                 prompt, qa = vlm.SVG_PROMPT, None
             elif task == "critic":
-                qa = _critic_pick(rec, mix, rng, cfg.critic_options)
+                qa = _critic_pick(rec, mix, rng, cfg.critic_options, cfg.critic_reason)
                 prompt = qa["prompt"]
             else:
                 qa = rng.choice(rec["qa"])

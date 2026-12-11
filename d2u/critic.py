@@ -245,7 +245,8 @@ def corrupt(d: Drawing, kind: str, level, rng: random.Random):
     raise ValueError(kind)
 
 
-def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bool = True, n_options: int | None = None):
+def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bool = True, n_options: int | None = None,
+              reason: bool = False):
     """sample: a record from synth/synth_hard (needs 'svg', 'image').
     Returns dict(image, svg, answer, kind, level) or None if not applicable.
     The image is the original drawing; only the SVG is corrupted.
@@ -278,12 +279,21 @@ def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bo
         options = sorted(rng.sample(others, min(n_options - 1, len(others))) + [ans], key=lambda x: (x[0], int(x[1:])))
         prompt = prompt.replace("Reply with only the id of the wrong element.",
                                 "The wrong element is one of: " + ", ".join(options) + ". Reply with only its id.")
+    if reason:
+        prompt = re.sub(r"Reply with only (the|its) id[^.]*\.", REASON_SUFFIX, prompt)
     return dict(id=f"{sample['id']}-{kind}-{level}-{seed}", image=sample["image"], svg=svg,
                 prompt=prompt + svg, answer=ans, kind=kind, level=level, family=sample.get("family"), options=options)
 
 
+REASON_SUFFIX = ("First compare the drawing with the SVG in at most three short sentences, "
+                 "then give the final line exactly as `Answer: <id>`.")
+
+
 def answer_of(text: str):
-    """Parse a model reply -> 'none' | 'e12' | 'k3' | None (format error)."""
+    """Parse a model reply -> 'none' | 'e12' | 'k3' | None (format error).
+    If the reply has an `Answer:` line (reasoning mode), only what follows the last one counts."""
+    if "answer:" in text.lower():
+        text = text[text.lower().rindex("answer:") + 7:]
     t = text.strip().strip("`'\".").lower()
     m = re.fullmatch(r"(none|[ek]\d+)", t)
     if m:
@@ -295,7 +305,10 @@ def answer_of(text: str):
 def critic_reward(text: str, item: dict, svg_ids: set | None = None, strict: bool = False):
     """1 exact, 0.05 valid-but-wrong, 0 format error / unknown id.
     strict: the reply must be the bare id (prose that merely mentions an id gets 0)."""
-    if strict and not re.fullmatch(r"\s*[`'\"]?(none|[ek]\d+)[`'\".]?\s*", text.lower()):
+    if strict and "answer:" in text.lower():
+        if not re.search(r"answer:\s*[`'\"]?(none|[ek]\d+)[`'\".]*\s*$", text.lower()):
+            return 0.0
+    elif strict and not re.fullmatch(r"\s*[`'\"]?(none|[ek]\d+)[`'\".]?\s*", text.lower()):
         return 0.0
     a = answer_of(text)
     if a is None:
