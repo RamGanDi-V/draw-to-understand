@@ -18,7 +18,7 @@ from PIL import Image
 
 from . import vlm
 from .logger import RunLogger, md_table
-from .rewards import DEFAULT_WEIGHTS, score
+from .rewards import DEFAULT_WEIGHTS, RewardResult, score
 
 
 def make_optimizer(model, lr):
@@ -73,7 +73,7 @@ class SFTConfig:
 
 
 def sft(model, proc, train_recs, cfg: SFTConfig, logger: RunLogger, target_fn=lambda r: r["svg"],
-        prompt_fn=lambda r: vlm.SVG_PROMPT):
+        prompt_fn=None):
     """Teacher-forced next-token loss on the target only (prompt/image tokens masked)."""
     rng = random.Random(cfg.seed)
     dev = next(model.parameters()).device
@@ -87,7 +87,7 @@ def sft(model, proc, train_recs, cfg: SFTConfig, logger: RunLogger, target_fn=la
         tot = 0.0
         for _ in range(cfg.grad_accum):
             batch = [rng.choice(train_recs) for _ in range(cfg.batch_size)]
-            enc = vlm.encode(proc, [r["image_abspath"] for r in batch], [prompt_fn(r) for r in batch], dev)
+            enc = vlm.encode(proc, [r["image_abspath"] for r in batch], [(prompt_fn or svg_prompt)(r) for r in batch], dev)
             tgt = tok([target_fn(r) + eos for r in batch], add_special_tokens=False, padding=True,
                       padding_side="right", truncation=True, max_length=cfg.max_target_tokens, return_tensors="pt").to(dev)
             lp = vlm.token_logps(model, enc, tgt["input_ids"], tgt["attention_mask"])
@@ -128,6 +128,27 @@ class GRPOConfig:
     seed: int = 0
 
 
+def svg_prompt(rec):
+    """plan-SVG records (d2u.qagen) use their own schema prompt."""
+    if rec.get("svg_schema") == "plansvg":
+        from .qagen import plansvg
+        return plansvg.PROMPT
+    return vlm.SVG_PROMPT
+
+
+def qa_prompt(q):
+    """Generated QA carries its own answer-format instruction (fmt=True)."""
+    return q["q"] if q.get("fmt") else q["q"] + vlm.QA_SUFFIX
+
+
+def svg_score(completion, img, rec, weights):
+    if rec.get("svg_schema") == "plansvg":
+        from .qagen import plansvg
+        f, info = plansvg.render_reward(completion, img)
+        return RewardResult(float(f), dict(format=info.get("format", 0.0), render=float(f)), info, info.get("error"))
+    return score(completion, img, rec.get("svg"), rec.get("mm_per_unit"), weights)
+
+
 def _qa_reward(rec_qa, completion):
     pred = vlm.parse_answer(completion, rec_qa["kind"])
     return float(vlm.qa_correct(pred, rec_qa["a"], rec_qa["kind"], rec_qa.get("unit", "mm")))
@@ -141,9 +162,9 @@ def _val_render(model, proc, recs, max_new_tokens, weights):
     for i in range(0, len(recs), bs):
         b = recs[i:i + bs]
         imgs = [_img(r) for r in b]
-        texts, _, _ = vlm.generate(model, proc, imgs, [vlm.SVG_PROMPT] * len(b), max_new_tokens=max_new_tokens)
+        texts, _, _ = vlm.generate(model, proc, imgs, [svg_prompt(r) for r in b], max_new_tokens=max_new_tokens)
         for r, im, t in zip(b, imgs, texts):
-            res = score(t, im, r.get("svg"), r.get("mm_per_unit"), weights)
+            res = svg_score(t, im, r, weights)
             for k, v in res.parts.items():
                 out.setdefault(k, []).append(v)
             out.setdefault("total", []).append(res.total)
@@ -190,10 +211,10 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             rec = rng.choice(train_recs)
             img = _img(rec)
             if task == "svg":
-                prompt, qa = vlm.SVG_PROMPT, None
+                prompt, qa = svg_prompt(rec), None
             else:
                 qa = rng.choice(rec["qa"])
-                prompt = qa["q"] + vlm.QA_SUFFIX
+                prompt = qa_prompt(qa)
             picks.append((rec, img, prompt, qa))
         all_texts, all_enc, all_comp = vlm.generate(
             model, proc, [p[1] for p in picks for _ in range(G)], [p[2] for p in picks for _ in range(G)],
@@ -208,7 +229,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             mask = vlm.completion_mask(comp, E, pad)
             # ---- rewards
             if task == "svg":
-                res = [score(t, img, rec["svg"], rec["mm_per_unit"], weights) for t in texts]
+                res = [svg_score(t, img, rec, weights) for t in texts]
                 R = torch.tensor([r.total for r in res], dtype=torch.float32)
                 for r in res:
                     stats["valid"].append(r.parts.get("format", 0.0))
@@ -292,9 +313,9 @@ def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="moni
     for i in range(0, len(recs), batch_size):
         b = recs[i:i + batch_size]
         imgs = [_img(r) for r in b]
-        texts, _, _ = vlm.generate(model, proc, imgs, [vlm.SVG_PROMPT] * len(b), max_new_tokens=max_new_tokens)
+        texts, _, _ = vlm.generate(model, proc, imgs, [svg_prompt(r) for r in b], max_new_tokens=max_new_tokens)
         for r, im, t in zip(b, imgs, texts):
-            s = score(t, im, r.get("svg"), r.get("mm_per_unit"), weights)
+            s = svg_score(t, im, r, weights)
             out.append(dict(id=r["id"], family=r["family"], completion=t, total=s.total, error=s.error, **s.parts))
         print(f"[eval_svg] {min(i + batch_size, len(recs))}/{len(recs)}")
     return out
@@ -308,7 +329,7 @@ def eval_qa(model, proc, recs, batch_size=16, max_new_tokens=24):
     out = []
     for i in range(0, len(items), batch_size):
         b = items[i:i + batch_size]
-        texts, _, _ = vlm.generate(model, proc, [_img(r) for r, _ in b], [q["q"] + vlm.QA_SUFFIX for _, q in b],
+        texts, _, _ = vlm.generate(model, proc, [_img(r) for r, _ in b], [qa_prompt(q) for _, q in b],
                                    max_new_tokens=max_new_tokens)
         for (r, q), t in zip(b, texts):
             p = vlm.parse_answer(t, q["kind"])

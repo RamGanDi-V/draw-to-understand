@@ -169,3 +169,31 @@ class Plan:
 
 def seg_dir(angle):
     return math.cos(angle), math.sin(angle)
+
+
+def renumber(plan: Plan, room_offset: int = 0, tag_offset: int = 0) -> Plan:
+    """Shift room numbers (101 -> 101 + room_offset) and door tags (D01 -> D(1 + tag_offset)) so that
+    ids carry no prior (otherwise "101" / "D01" are frequent answers). Returns a new plan."""
+    import re as _re
+    p = plan.copy()
+
+    def rmap(rid):
+        return str(int(rid) + room_offset) if rid != EXT and rid.isdigit() else rid
+    p.rooms = {rmap(k): r for k, r in p.rooms.items()}
+    for k, r in p.rooms.items():
+        r.id = k
+    for d in p.doors.values():
+        d.rooms = tuple(rmap(x) for x in d.rooms)
+        n = int(_re.sub(r"\D", "", d.tag)) + tag_offset
+        d.tag = f"D{n:02d}"
+    for w in p.windows.values():
+        w.room = rmap(w.room)
+    for s in p.symbols:
+        s.room = rmap(s.room)
+    for dm in p.dims:
+        if dm.binds[0] == "room":
+            dm.binds = (dm.binds[0], rmap(dm.binds[1]), dm.binds[2])
+    p.links = [(rmap(a), rmap(b)) for a, b in p.links]
+    p.name = f"{plan.name}~r{room_offset}t{tag_offset}"
+    p.meta["renumber"] = (room_offset, tag_offset)
+    return p

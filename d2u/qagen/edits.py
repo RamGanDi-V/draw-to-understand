@@ -65,6 +65,10 @@ def set_corridor_clear(plan, clear_mm):
     kw = dict(plan.meta["gen"])
     kw["corridor_w"] = clear_mm
     p = generate(**kw)
+    p.meta["family"] = plan.meta.get("family", "corridor")
+    if "renumber" in plan.meta:
+        from .model import renumber
+        p = renumber(p, *plan.meta["renumber"])
     return p, f"corridor clear width {plan.meta['corridor_clear']} -> {clear_mm}"
 
 

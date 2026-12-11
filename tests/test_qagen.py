@@ -45,3 +45,23 @@ def test_parse():
     assert qa.score(it, "The door is D7.") == 1.0
     it = dict(answer_type="rooms", answer="101, 105")
     assert qa.score(it, "105 and 101") == 1.0
+
+
+def test_plansvg_roundtrip_and_reward():
+    from d2u.qagen import emit, plansvg
+    p = synth_plan.generate_cluster(seed=2, n_rooms=6, density=2)
+    svg, ids, _ = emit.emit(p, emit.TileStyle(canvas=512, text_px=7, density=2))
+    img, boxes, marks = plansvg.render(plansvg.parse(svg))
+    assert len(boxes) == len(ids)
+    assert plansvg.render_reward(svg, img)[0] == 1.0
+    assert plansvg.render_reward("<svg viewBox='0 0 512 512'></svg>", img)[0] < 0.2
+    assert plansvg.render_reward("no svg here", img)[0] == 0.0
+
+
+def test_dataset_small(tmp_path):
+    from d2u.qagen import dataset
+    recs = dataset.build_split(str(tmp_path), "train", 12, 0, workers=1)
+    base = [r for r in recs if "pair_id" not in r]
+    assert len(base) == 12 and all(r["qa"] for r in base)
+    within = sum(len(r["svg"]) <= dataset.SVG_BUDGET_CHARS["train"] for r in base)
+    assert within >= 0.75 * len(base)   # the budget shrinks the floor down to 3 rooms, a few stay above

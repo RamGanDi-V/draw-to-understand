@@ -250,3 +250,180 @@ def _poisson(rng, lam):
         if p <= L:
             return k
         k += 1
+
+
+# =============================================================================
+# Family 2: apartment cluster (BSP rooms, doors along a spanning tree, no corridor)
+# =============================================================================
+CLUSTER_KINDS = [("living", "Living"), ("bedroom", "Bedroom"), ("bedroom", "Bedroom"), ("kitchen", "Kitchen"),
+                 ("wc", "Bath"), ("storage", "Storage"), ("corridor", "Hall"), ("bedroom", "Bedroom"), ("office", "Study")]
+
+
+def generate_cluster(seed=0, n_rooms=6, density=1.0, length=None, depth=None, p_extra=0.25, p_no_window=0.2):
+    rng = random.Random(f"cluster-{seed}")
+    L = length or round(rng.uniform(7000, 14000) / 100) * 100
+    D = depth or round(rng.uniform(6000, 11000) / 100) * 100
+    # ---- BSP on centre-line rectangles
+    rects = [(0.0, 0.0, L, D)]
+    splits = []
+    for _ in range(200):
+        if len(rects) >= n_rooms:
+            break
+        rects.sort(key=lambda r: -(r[2] - r[0]) * (r[3] - r[1]))
+        x0, y0, x1, y1 = rects[0]
+        w, h = x1 - x0, y1 - y0
+        vert = w > h if abs(w - h) > 1000 else rng.random() < 0.5
+        span = w if vert else h
+        if span < 2 * 2400:
+            vert = not vert
+            span = w if vert else h
+            if span < 2 * 2400:
+                break
+        c = round(rng.uniform(0.35, 0.65) * span / 50) * 50
+        rects.pop(0)
+        if vert:
+            rects += [(x0, y0, x0 + c, y1), (x0 + c, y0, x1, y1)]
+            splits.append(((x0 + c, y0), (x0 + c, y1), INT_T))
+        else:
+            rects += [(x0, y0, x1, y0 + c), (x0, y0 + c, x1, y1)]
+            splits.append(((x0, y0 + c), (x1, y0 + c), INT_T))
+    rng.shuffle(rects)
+    rects.sort(key=lambda r: (-r[3], r[0]))       # number rooms top-left to bottom-right
+    plan = Plan(name=f"cluster-{seed}", source="synthetic",
+                meta=dict(family="cluster", gen=dict(seed=seed, n_rooms=n_rooms, density=density, length=length,
+                                                     depth=depth, p_extra=p_extra, p_no_window=p_no_window), L=L, H=D))
+    kinds = CLUSTER_KINDS[:]
+    rng.shuffle(kinds)
+    kinds.sort(key=lambda k: k[0] != "living")   # always one living room
+    big_first = sorted(range(len(rects)), key=lambda i: -(rects[i][2] - rects[i][0]) * (rects[i][3] - rects[i][1]))
+    kind_of = {}
+    for j, i in enumerate(big_first):
+        kind_of[i] = kinds[j % len(kinds)]
+    nb = {}
+    for i, (x0, y0, x1, y1) in enumerate(rects):
+        k, nm = kind_of[i]
+        nb[nm] = nb.get(nm, 0) + 1
+        name = nm if nm not in ("Bedroom",) else f"Bedroom {nb[nm]}"
+        rid = str(101 + i)
+        ax0 = x0 + (EXT_T if x0 == 0 else INT_T) / 2
+        ax1 = x1 - (EXT_T if x1 == L else INT_T) / 2
+        ay0 = y0 + (EXT_T if y0 == 0 else INT_T) / 2
+        ay1 = y1 - (EXT_T if y1 == D else INT_T) / 2
+        r = Room(rid, name, k, [(ax0, ay0), (ax1, ay0), (ax1, ay1), (ax0, ay1)])
+        r.cl = (x0, y0, x1, y1)
+        c = r.shape.centroid
+        r.label_pos = (c.x, c.y)
+        plan.rooms[rid] = r
+    rooms = list(plan.rooms.values())
+    # ---- adjacency on centre lines
+    adj = []
+    for i, a in enumerate(rooms):
+        for b in rooms[i + 1:]:
+            A, B = a.cl, b.cl
+            if abs(A[2] - B[0]) < 1 or abs(B[2] - A[0]) < 1:
+                lo, hi = max(A[1], B[1]), min(A[3], B[3])
+                if hi - lo >= 1500:
+                    x = A[2] if abs(A[2] - B[0]) < 1 else A[0]
+                    adj.append((a.id, b.id, "v", x, lo, hi))
+            if abs(A[3] - B[1]) < 1 or abs(B[3] - A[1]) < 1:
+                lo, hi = max(A[0], B[0]), min(A[2], B[2])
+                if hi - lo >= 1500:
+                    y = A[3] if abs(A[3] - B[1]) < 1 else A[1]
+                    adj.append((a.id, b.id, "h", y, lo, hi))
+    root = next(r.id for r in rooms if r.kind == "living")
+    # spanning tree (random BFS) + extra doors
+    seen, frontier, tree = {root}, [root], []
+    while frontier:
+        u = frontier.pop(rng.randrange(len(frontier)))
+        cand = [e for e in adj if u in e[:2] and (e[0] not in seen or e[1] not in seen)]
+        rng.shuffle(cand)
+        for e in cand:
+            v = e[1] if e[0] == u else e[0]
+            if v not in seen:
+                seen.add(v); frontier.append(v); tree.append(e)
+    extra = [e for e in adj if e not in tree and rng.random() < p_extra]
+    openings, dn = [], 1
+
+    def add_door(center, angle, rr, t, width=None):
+        nonlocal dn
+        d = Door(f"d{dn}", f"D{dn:02d}", center, angle, width or rng.choice(DOOR_WIDTHS), rr, thickness=t,
+                 fire_rating=rng.choice(["-", "-", "30 min", "60 min"]), swing=rng.choice([1, -1]),
+                 hinge=rng.choice([1, -1]))
+        plan.doors[d.id] = d
+        openings.append((center, d.width)); dn += 1
+
+    for a, b, o, c, lo, hi in tree + extra:
+        m = round(rng.uniform(lo + 700, hi - 700) / 50) * 50
+        add_door((c, m) if o == "v" else (m, c), math.pi / 2 if o == "v" else 0.0, (a, b), INT_T)
+    # entrance(s): exterior wall of the living room or hall
+    ext_rooms = [r for r in rooms if r.kind in ("living", "corridor")]
+    for k, r in enumerate(ext_rooms[: rng.choice([1, 1, 2])]):
+        x0, y0, x1, y1 = r.cl
+        sides = [s for s, ok in (("S", y0 == 0), ("N", y1 == D), ("W", x0 == 0), ("E", x1 == L)) if ok]
+        if not sides:
+            continue
+        s = rng.choice(sides)
+        if s in "SN":
+            m = round(rng.uniform(x0 + 900, x1 - 900) / 50) * 50
+            add_door((m, 0.0 if s == "S" else D), 0.0, (r.id, EXT), EXT_T, width=rng.choice([900, 1000]))
+        else:
+            m = round(rng.uniform(y0 + 900, y1 - 900) / 50) * 50
+            add_door((0.0 if s == "W" else L, m), math.pi / 2, (r.id, EXT), EXT_T, width=rng.choice([900, 1000]))
+    # ---- windows on exterior edges
+    wn = 1
+    for r in rooms:
+        if r.kind in ("corridor", "storage") or rng.random() < p_no_window:
+            continue
+        x0, y0, x1, y1 = r.cl
+        edges = [("S", (x0, x1), 0.0), ("N", (x0, x1), D)] if True else []
+        edges = [e for e in edges if (e[0] == "S" and y0 == 0) or (e[0] == "N" and y1 == D)]
+        edges += [e for e in [("W", (y0, y1), 0.0), ("E", (y0, y1), L)] if (e[0] == "W" and x0 == 0) or (e[0] == "E" and x1 == L)]
+        if not edges:
+            continue
+        s, (a, b), c = rng.choice(edges)
+        w = rng.choice([900, 1200, 1500])
+        if b - a < w + 1200:
+            continue
+        m = round(rng.uniform(a + w / 2 + 500, b - w / 2 - 500) / 10) * 10
+        if any(math.dist((m, c) if s in "SN" else (c, m), o[0]) < (w + o[1]) / 2 + 200 for o in openings):
+            continue
+        cen = (m, c) if s in "SN" else (c, m)
+        plan.windows[f"w{wn}"] = Window(f"w{wn}", cen, 0.0 if s in "SN" else math.pi / 2, w, r.id, EXT_T)
+        openings.append((cen, w)); wn += 1
+    # ---- walls
+    lines = [((0, 0), (L, 0), EXT_T), ((0, D), (L, D), EXT_T), ((0, 0), (0, D), EXT_T), ((L, 0), (L, D), EXT_T)] + splits
+    plan.walls = _wall_segments(lines, openings)
+    plan.meta["wall_lines"] = lines
+    # ---- symbols / furniture
+    door_pts = [d.center for d in plan.doors.values()]
+    sn = 1
+    for r in rooms:
+        srng = random.Random(f"cluster-{seed}-sym-{r.id}")
+        x0, y0, x1, y1 = r.bbox
+        taken = [r.label_pos]
+        for kind in SYMBOL_KINDS:
+            for _ in range(_poisson(srng, density * (0.5 if kind == "extinguisher" else 0.9))):
+                for _t in range(40):
+                    p = (srng.uniform(x0 + 350, x1 - 350), srng.uniform(y0 + 300, y1 - 650))
+                    if all(math.dist(p, q) > 650 for q in taken[1:]) and math.dist(p, taken[0]) > 1300 \
+                            and all(math.dist(p, q) > 1300 for q in door_pts):
+                        taken.append(p)
+                        plan.symbols.append(Symbol(f"s{sn}", kind, p, r.id)); sn += 1
+                        break
+        if density >= 1.5 and r.kind in ("bedroom", "office", "living") and (x1 - x0) > 2600 and (y1 - y0) > 2600:
+            cx, cy = srng.uniform(x0 + 1100, x1 - 1100), srng.uniform(y0 + 900, y1 - 1100)
+            plan.symbols.append(Symbol(f"s{sn}", "furniture:desk", (cx, cy), r.id, 1400,
+                                       poly=[(cx - 900, cy - 500), (cx + 900, cy - 500), (cx + 900, cy + 500), (cx - 900, cy + 500)]))
+            sn += 1
+    # ---- dims: per-room interior width (inside, near the top) + overall
+    for r in rooms:
+        x0, y0, x1, y1 = r.bbox
+        plan.dims.append(Dim(f"dim_{r.id}", (x0, y1 - 380), (x1, y1 - 380), 0, int(round(x1 - x0)), ("room", r.id, "x")))
+    plan.dims.append(Dim("dim_L", (0, 0), (L, 0), -1500, int(L), ("building", "-", "x")))
+    plan.dims.append(Dim("dim_H", (0, 0), (0, D), 1500, int(D), ("building", "-", "y")))
+    xs = []
+    for x in sorted({0.0, L} | {s[0][0] for s in splits if s[0][0] == s[1][0]}):
+        if not xs or x - xs[-1] >= 900:      # grid lines closer than 0.9 m would make bubbles collide
+            xs.append(x)
+    plan.grid = {"x": [(chr(65 + i), x) for i, x in enumerate(xs[:12])], "y": [("1", 0.0), ("2", D)]}
+    return plan

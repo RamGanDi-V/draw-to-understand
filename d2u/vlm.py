@@ -284,6 +284,9 @@ def eos_ids(proc, model):
 # QA answer parsing
 # ---------------------------------------------------------------------------
 def parse_answer(text: str, kind: str):
+    if kind in ("tag", "room", "rooms"):          # generated plan QA (d2u.qagen)
+        from .qagen.qa import parse
+        return parse(text, kind)
     t = text.strip().lower()
     if kind == "yesno":
         m = re.search(r"\b(yes|no)\b", t)

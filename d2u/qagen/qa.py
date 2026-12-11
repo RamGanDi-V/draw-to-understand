@@ -349,6 +349,9 @@ def _canon(v, atype):
 
 
 # ----------------------------------------------------------------------------- scoring
+ROOM_RE = r"\b(\d?[A-Z]{0,2}\d{2,3}[A-Z]?(?:-[A-Z0-9]+)?)\b"   # 104, A101, 1C19, 1E15-A
+
+
 def parse(text, atype):
     t = (text or "").strip()
     if atype == "int":
@@ -361,12 +364,12 @@ def parse(text, atype):
         m = re.search(r"\bD\s*0*(\d+)\b", t.upper())
         return f"D{int(m.group(1)):02d}" if m else None
     if atype == "room":
-        m = re.search(r"\b([A-Z]?\d{3})\b", t.upper())
+        m = re.search(ROOM_RE, t.upper())
         return m.group(1) if m else None
     if atype == "rooms":
         if re.search(r"\bnone\b", t.lower()):
             return "none"
-        rs = sorted(set(re.findall(r"\b([A-Z]?\d{3})\b", t.upper())))
+        rs = sorted(set(re.findall(ROOM_RE, t.upper())))
         return ", ".join(rs) if rs else None
     return t
 

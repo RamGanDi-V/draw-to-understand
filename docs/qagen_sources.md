@@ -6,19 +6,31 @@ from pixels. The same semantics also give an SVG ground truth for the render rew
 
 Code: `d2u/qagen/` · notebook: `notebooks/07_qagen_demo.ipynb` · tests: `tests/test_qagen.py`
 
-## Candidate sources
+## Candidate sources and licences (checked 2026-12-11)
 
-| source | what is machine-readable | deterministic questions it supports | caveats |
-|---|---|---|---|
-| **Parametric generator** (`synth_plan.py`, in the spirit of ezdxf generators, TriView2CAD, CLEVR) | everything | all templates, unlimited counterfactuals, difficulty ladder | domain gap to real sheets; needs real-sheet transfer test |
-| **Public IFC models** (`ifc_plan.py`; tested: buildingSMART *Duplex*; others: Schependomlaan (real Dutch project, IFC), IfcOpenHouse, TU Delft GeoBIM IFCs, TU Wien "Custom Escape Route Models in IFC") | spaces (number, name, footprint), doors/windows (OverallWidth/Height, placement), walls, stairs, furniture, often IfcRelSpaceBoundary | counts, door->room, egress graph, door width / corridor width rules, schedule cross-ref | sheets must be rendered by us (IFC has no drawing sheet); exporter quirks (missing spaces, closets) -> drop unresolved elements and log them |
-| **CubiCasa5K** (5k real floor-plan rasters + SVG annotations of walls, rooms, doors, windows, icons) | room polygons + types, openings, icons | counts per room, door->room adjacency, room type | raster scans (fixed scale); check licence before redistribution |
-| **FloorPlanCAD / ArchCAD-400K** (CAD drawings with per-primitive symbol labels, panoptic symbol spotting) | symbol instances (doors, windows, furniture, ...) on real dense CAD sheets | symbol counting on real sheets, symbol->room via wall/room reconstruction | room semantics and dimensions are not labelled; FloorPlanCAD is CC BY-NC |
-| **PID2Graph** (P&ID diagrams + graph) | symbols + connections | connectivity / path questions | different domain (process plants) |
-| **Vector PDFs** (Caltrans Standard Plans, MUTCD) | text + vector primitives | text-anchored binding questions (with manual seeds) | no semantics; copyright on Caltrans sheets |
+"Train" = may we train on it; "redistribute" = may we publish our renders + QA derived from it.
+Licences were read from the source's own README/LICENSE; rows marked *unverified* still need a check.
 
-Recommendation for the paper: **generator (train) + public IFC (realistic geometry, same rules) + CubiCasa/FloorPlanCAD
-(real drawing style, counting only) + the existing Caltrans/ADA real sets (transfer test).**
+| source | content | licence | train | redistribute derived renders/QA | role here |
+|---|---|---|---|---|---|
+| **Our parametric generator** (`synth_plan.py`: corridor + cluster families) | everything | ours | yes | yes | **train / val / test_iid / OOD** |
+| buildingSMART **Sample-Test-Files** (official certification set) | IFC test models | CC BY 4.0 (repo LICENSE) | yes | yes, with attribution | candidate |
+| buildingSMART **Community-Sample-Test-Files**: **Duplex Apartment**, **Medical-Dental Clinic** | real-project IFC (Revit), spaces/doors/windows | CC BY 4.0 (folder READMEs; originally NIBS common BIM files) | yes | yes, with attribution | **test_ifc** (real geometry) |
+| Community-Sample-Test-Files: **Schependomlaan** | real Dutch housing project, IFC + schedules | "permission ... for scientific and academic purposes" (README), no open licence | research only | no (do not publish renders) | test only, not built yet |
+| IfcOpenShell/files, Open IFC Model Repository (Auckland) | assorted IFC | not stated | unclear | no | skip |
+| OpeningDesign projects | architectural projects (IFC/BIM) on GitHub | CC BY-SA 4.0 | yes | yes, share-alike | candidate |
+| **Swiss Dwellings** (Archilyse, Zenodo 7070952) | 42k apartments, walls/doors/windows/rooms/fixtures as WKT | CC BY 4.0 | yes | yes, with attribution | **best real-geometry training source**; zenodo.org is not on this environment's allowlist |
+| **ResPlan** (17k residential plans, vector + graph) | walls/doors/windows/rooms, 17 room types | data CC BY 4.0, code MIT | yes | yes, with attribution | candidate; ships as a Python pickle (loading needs an OK, see below) |
+| CubiCasa5K | 5k raster plans + SVG annotations | CC BY-NC 4.0 | research only | non-commercial only | real-drawing test only |
+| FloorPlanCAD | CAD drawings + symbol labels | CC BY-NC 4.0 | research only | non-commercial only | real-drawing test only |
+| ArchCAD-400K | 400k CAD sheet crops, panoptic symbols | *unverified* | ? | ? | check before use |
+| PID2Graph | P&IDs + graphs | *unverified* | ? | ? | other domain |
+| ezdxf | DXF library (no data) | MIT | n/a | n/a | could write DXF exports |
+| Caltrans Standard Plans | vector PDF sheets | (c) Caltrans, all rights reserved | no | no | real-drawing test only |
+
+Decision used for the dataset: **train only on our generator** (fully redistributable); real building geometry
+(IFC Duplex + Clinic) and real drawings stay test-only. Swiss Dwellings / ResPlan are the natural next step to add
+real layouts to *training* (CC BY 4.0), rendered by our renderer.
 
 ## How to write rules so answers are exact
 
