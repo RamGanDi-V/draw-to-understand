@@ -391,10 +391,14 @@ def score(pred: str, gold: str, kind: str) -> bool:
     short explanation before the final answer even when told to answer only."""
     if pred is None:
         return False
+    pred = pred.replace("**", "")      # markdown bold around the answer
     lines = [ln for ln in pred.strip().split("\n") if ln.strip()]
     if kind == "list" or len(lines) <= 1:
         return _score1(pred, gold, kind)
     last = re.sub(r"^\W*(final\s+)?answer\W*", "", lines[-1].strip(), flags=re.I).strip("*` ")
+    if kind in ("num", "count"):   # "Total: 1 + 4 = **5**": the result is the last number
+        nums = re.findall(r"-?\d+(?:\.\d+)?", last.replace(",", ""))
+        last = nums[-1] if nums else last
     return _score1(lines[0], gold, kind) or _score1(last, gold, kind)
 
 
