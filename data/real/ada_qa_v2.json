@@ -1,0 +1,1159 @@
+{
+ "_about": "v2 of the hand-written QA on real ADA 2010 (DOJ edition) figures, de-biased: choice golds balanced over A/B/C, yes/no balanced with paired counterfactuals, stable ids. Same item fields as ada_qa.json (file, figure, type, kind, unit, tags, q, a), so d2u.train.eval_qa reads it unchanged. `image_required` / `blind` come from tools/ada_blind_probe.py (sampled text-only runs). Built by tools/build_ada_qa_v2.py; see docs/ada_qa_v2.md.",
+ "items": [
+  {
+   "id": "ada-604.2-1",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "In panel (a), the 16-18 dimension is measured from the side wall to which point of the water closet? Answer A (the front of the seat), B (the outer edge of the bowl) or C (the centerline).",
+   "options": [
+    "the front of the seat",
+    "the outer edge of the bowl",
+    "the centerline"
+   ],
+   "a": "C",
+   "v1_index": 0,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-604.2-2",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "For wheelchair accessible water closets (panel a), what is the maximum distance from the side wall to the centerline, in inches?",
+   "a": 18,
+   "v1_index": 1,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.2-3",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "For ambulatory accessible water closets (panel b), what is the minimum distance from the side wall to the centerline, in inches?",
+   "a": 17,
+   "v1_index": 2,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.2-4",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "A wheelchair accessible water closet has its centerline 19 inches from the side wall. Does it meet panel (a)?",
+   "a": "no",
+   "v1_index": 3,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.5.1-1",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum length of the side-wall grab bar, in inches?",
+   "a": 42,
+   "v1_index": 4,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.5.1-2",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "The 12 max dimension is measured from the rear wall to what? Answer A (the water closet centerline), B (the front of the water closet) or C (the end of the grab bar nearest the rear wall).",
+   "options": [
+    "the water closet centerline",
+    "the front of the water closet",
+    "the end of the grab bar nearest the rear wall"
+   ],
+   "a": "C",
+   "v1_index": 5,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-604.5.1-3",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "datum"
+   ],
+   "q": "What is the minimum distance from the rear wall to the far end of the side grab bar, in inches?",
+   "a": 54,
+   "v1_index": 6,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.5.1-4",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "two-step"
+   ],
+   "q": "A 42 inch side grab bar starts 10 inches from the rear wall, so it ends 52 inches from the rear wall. Does it satisfy every dimension in this figure?",
+   "a": "no",
+   "v1_index": 7,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.5.1-5",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "two-step"
+   ],
+   "q": "A 42 inch side grab bar starts 12 inches from the rear wall. Does it satisfy every dimension in this figure?",
+   "a": "yes",
+   "v1_index": 8,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.3.1-1",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum clearance measured perpendicular from the side wall, in inches?",
+   "a": 60,
+   "v1_index": 9,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.3.1-2",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum clearance measured perpendicular from the rear wall, in inches?",
+   "a": 56,
+   "v1_index": 10,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.3.1-3",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "The 60 min dimension is measured from which reference? Answer A (the side wall), B (the water closet centerline) or C (the front of the water closet).",
+   "options": [
+    "the side wall",
+    "the water closet centerline",
+    "the front of the water closet"
+   ],
+   "a": "A",
+   "v1_index": 11,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-307.4-1",
+   "file": "ada_307_4_0.png",
+   "figure": "307.4",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "variable"
+   ],
+   "q": "Where the vertical clearance X is less than 80 inches, what is the maximum height of the leading edge of the guardrail or barrier, in inches?",
+   "a": 27,
+   "v1_index": 12,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-307.4-2",
+   "file": "ada_307_4_0.png",
+   "figure": "307.4",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "variable"
+   ],
+   "q": "What does X measure in this figure? Answer A (the vertical clearance from the floor to the underside of the stair), B (the height of the barrier) or C (the height of one stair riser).",
+   "options": [
+    "the vertical clearance from the floor to the underside of the stair",
+    "the height of the barrier",
+    "the height of one stair riser"
+   ],
+   "a": "A",
+   "v1_index": 13,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-307.4-3",
+   "file": "ada_307_4_0.png",
+   "figure": "307.4",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "variable"
+   ],
+   "q": "Under a stair with 70 inches of headroom, a barrier has its leading edge 30 inches above the floor. Does this meet the figure?",
+   "a": "no",
+   "v1_index": 14,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-308.2.2-1",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "conditional",
+    "multi-panel"
+   ],
+   "q": "For a forward reach over an obstruction 22 inches deep, what is the maximum high reach, in inches?",
+   "a": 44,
+   "v1_index": 15,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-308.2.2-2",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "conditional",
+    "multi-panel"
+   ],
+   "q": "For a forward reach over an obstruction 18 inches deep, what is the maximum high reach, in inches?",
+   "a": 48,
+   "v1_index": 16,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-308.2.2-3",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "In panel (a), what does the 20 max dimension measure? Answer A (the knee clearance), B (the depth of the obstruction) or C (the height of the counter).",
+   "options": [
+    "the knee clearance",
+    "the depth of the obstruction",
+    "the height of the counter"
+   ],
+   "a": "B",
+   "v1_index": 17,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-404.2.3-1",
+   "file": "ada_404_2_3_0.png",
+   "figure": "404.2.3",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "For the hinged door in panel (a), the 32 min clear width is measured from the face of the door, opened 90 degrees, to what? Answer A (the hinge), B (the stop on the opposite jamb) or C (the outer face of the wall).",
+   "options": [
+    "the hinge",
+    "the stop on the opposite jamb",
+    "the outer face of the wall"
+   ],
+   "a": "B",
+   "v1_index": 18,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-404.2.3-2",
+   "file": "ada_404_2_3_0.png",
+   "figure": "404.2.3",
+   "type": "count",
+   "kind": "num",
+   "unit": "count",
+   "tags": [
+    "counting"
+   ],
+   "q": "How many door types are shown in this figure?",
+   "a": 3,
+   "v1_index": 19,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.3-3",
+   "file": "ada_404_2_3_0.png",
+   "figure": "404.2.3",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum clear width for the folding door, in inches?",
+   "a": 32,
+   "v1_index": 20,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-305.7.1-1",
+   "file": "ada_305_7_1_0.png",
+   "figure": "305.7.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "variable",
+    "conditional"
+   ],
+   "q": "When the alcove depth X is more than 24 inches, what minimum alcove width does the figure require, in inches?",
+   "a": 36,
+   "v1_index": 21,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-305.7.1-2",
+   "file": "ada_305_7_1_0.png",
+   "figure": "305.7.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "variable",
+    "conditional"
+   ],
+   "q": "A forward approach alcove is 30 inches deep and 34 inches wide. Does it meet the figure?",
+   "a": "no",
+   "v1_index": 22,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-502.2-1",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "What is the minimum width of a van parking space (panel b), in inches?",
+   "a": 132,
+   "v1_index": 23,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-502.2-2",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "What is the minimum width of a car parking space (panel a), in inches?",
+   "a": 96,
+   "v1_index": 24,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-502.2-3",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "symbol",
+   "kind": "choice",
+   "tags": [
+    "symbol"
+   ],
+   "q": "What is the stippled strip next to the car space? Answer A (a planting strip), B (an access aisle) or C (a curb ramp).",
+   "options": [
+    "a planting strip",
+    "an access aisle",
+    "a curb ramp"
+   ],
+   "a": "B",
+   "v1_index": 25,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-505.10.1-1",
+   "file": "ada_505_10_1_0.png",
+   "figure": "505.10.1",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum handrail extension beyond the top and bottom of the ramp run, in inches?",
+   "a": 12,
+   "v1_index": 26,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-505.10.1-2",
+   "file": "ada_505_10_1_0.png",
+   "figure": "505.10.1",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "How is the 12 min handrail extension measured? Answer A (along the slope of the ramp), B (vertically) or C (horizontally).",
+   "options": [
+    "along the slope of the ramp",
+    "vertically",
+    "horizontally"
+   ],
+   "a": "C",
+   "v1_index": 27,
+   "origin": "v1-reworded"
+  },
+  {
+   "id": "ada-404.2.4.1(a)-1",
+   "file": "ada_404_2_4_1_0.png",
+   "figure": "404.2.4.1(a)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "Front approach, pull side: what is the minimum depth of the maneuvering clearance perpendicular to the doorway, in inches?",
+   "a": 60,
+   "v1_index": 28,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.4.1(a)-2",
+   "file": "ada_404_2_4_1_0.png",
+   "figure": "404.2.4.1(a)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "datum"
+   ],
+   "q": "Front approach, pull side: what is the minimum clearance beyond the latch side of the door, in inches?",
+   "a": 18,
+   "v1_index": 29,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.4.1(b)-1",
+   "file": "ada_404_2_4_1_1.png",
+   "figure": "404.2.4.1(b)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "Front approach, push side: what is the minimum depth of the maneuvering clearance, in inches?",
+   "a": 48,
+   "v1_index": 30,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.4.1(c)-1",
+   "file": "ada_404_2_4_1_2.png",
+   "figure": "404.2.4.1(c)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "datum"
+   ],
+   "q": "Front approach, push side, door with closer and latch: what is the minimum clearance beyond the latch side, in inches?",
+   "a": 12,
+   "v1_index": 31,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.4.1(d)-1",
+   "file": "ada_404_2_4_1_3.png",
+   "figure": "404.2.4.1(d)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "datum"
+   ],
+   "q": "In this hinge approach, pull side panel, what is the minimum clearance measured from the latch-side jamb along the wall, in inches?",
+   "a": 36,
+   "v1_index": 32,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-404.2.4.1(e)-1",
+   "file": "ada_404_2_4_1_5.png",
+   "figure": "404.2.4.1(e)",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "In this hinge approach, pull side panel, what is the minimum depth of the maneuvering clearance, in inches?",
+   "a": 54,
+   "v1_index": 33,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-304.3.2-1",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum overall width of the T-shaped turning space, in inches?",
+   "a": 60,
+   "v1_index": 34,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-304.3.2-2",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "region"
+   ],
+   "q": "What is the minimum width of the base (stem) of the T, in inches?",
+   "a": 36,
+   "v1_index": 35,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-306.2-1",
+   "file": "ada_306_2_0.png",
+   "figure": "306.2",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-view"
+   ],
+   "q": "In the elevation, what is the height of the toe clearance space above the floor, in inches?",
+   "a": 9,
+   "v1_index": 36,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-306.3-1",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-view"
+   ],
+   "q": "In the elevation, what is the minimum knee clearance height, in inches?",
+   "a": 27,
+   "v1_index": 37,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-306.3-2",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "multi-view"
+   ],
+   "q": "In the plan, what is the minimum width of the knee clearance, in inches?",
+   "a": 30,
+   "v1_index": 38,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-405.7-1",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "value",
+   "kind": "num",
+   "unit": "in",
+   "tags": [
+    "value"
+   ],
+   "q": "What is the minimum landing length in the direction of travel for a straight ramp, in inches?",
+   "a": 60,
+   "v1_index": 39,
+   "origin": "v1"
+  },
+  {
+   "id": "ada-604.2-5",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "Which panel allows the larger distance from the side wall to the water closet centerline? Answer A (panel (a), wheelchair accessible), B (both allow the same distance) or C (panel (b), ambulatory accessible).",
+   "options": [
+    "panel (a), wheelchair accessible",
+    "both allow the same distance",
+    "panel (b), ambulatory accessible"
+   ],
+   "a": "C",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-604.5.1-6",
+   "file": "ada_604_5_1_0.png",
+   "figure": "604.5.1",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "Which dimension gives the minimum distance from the rear wall to the far end of the side grab bar? Answer A (54 min), B (12 max) or C (42 min).",
+   "options": [
+    "54 min",
+    "12 max",
+    "42 min"
+   ],
+   "a": "A",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-604.3.1-4",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "datum"
+   ],
+   "q": "The 56 min dimension is measured perpendicular from which wall? Answer A (the side wall), B (the rear wall) or C (the wall opposite the water closet).",
+   "options": [
+    "the side wall",
+    "the rear wall",
+    "the wall opposite the water closet"
+   ],
+   "a": "B",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-308.2.2-4",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "conditional",
+    "multi-panel"
+   ],
+   "q": "In panel (b), which obstruction depth goes with the 44 max high reach? Answer A (more than 20 up to 25 inches), B (20 inches maximum) or C (more than 25 up to 30 inches).",
+   "options": [
+    "more than 20 up to 25 inches",
+    "20 inches maximum",
+    "more than 25 up to 30 inches"
+   ],
+   "a": "A",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-502.2-4",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "Which parking space in the figure is wider? Answer A (the car space (a)), B (they are the same width) or C (the van space (b)).",
+   "options": [
+    "the car space (a)",
+    "they are the same width",
+    "the van space (b)"
+   ],
+   "a": "C",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-304.3.2-3",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "region"
+   ],
+   "q": "What does the 24 min dimension measure? Answer A (the overall width of the T), B (the width of each arm) or C (the length of the base (stem) of the T).",
+   "options": [
+    "the overall width of the T",
+    "the width of each arm",
+    "the length of the base (stem) of the T"
+   ],
+   "a": "C",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-304.3.2-4",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "region"
+   ],
+   "q": "What does each 12 min dimension measure? Answer A (the width of the base), B (how far each arm extends beyond the side of the base) or C (the depth of each arm).",
+   "options": [
+    "the width of the base",
+    "how far each arm extends beyond the side of the base",
+    "the depth of each arm"
+   ],
+   "a": "B",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-306.3-3",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "multi-view",
+    "datum"
+   ],
+   "q": "In the elevation (a), what does the 8 min dimension at the top measure? Answer A (the knee clearance depth at the 27 inch height), B (the toe clearance height) or C (the counter thickness).",
+   "options": [
+    "the knee clearance depth at the 27 inch height",
+    "the toe clearance height",
+    "the counter thickness"
+   ],
+   "a": "A",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-306.2-2",
+   "file": "ada_306_2_0.png",
+   "figure": "306.2",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "multi-view",
+    "region"
+   ],
+   "q": "In the plan (b), what does the 17-25 dimension measure? Answer A (the height of the toe clearance), B (how far the clear floor space extends under the element) or C (the width of the clear floor space).",
+   "options": [
+    "the height of the toe clearance",
+    "how far the clear floor space extends under the element",
+    "the width of the clear floor space"
+   ],
+   "a": "B",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-405.7-2",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "bind",
+   "kind": "choice",
+   "tags": [
+    "value"
+   ],
+   "q": "In the straight ramp (a), how wide must a landing be? Answer A (at least as wide as the ramp run), B (60 inches minimum) or C (36 inches minimum).",
+   "options": [
+    "at least as wide as the ramp run",
+    "60 inches minimum",
+    "36 inches minimum"
+   ],
+   "a": "A",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-604.2-6",
+   "file": "ada_604_2_0.png",
+   "figure": "604.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "A wheelchair accessible water closet has its centerline 17 inches from the side wall. Does it meet panel (a)?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-307.4-4",
+   "file": "ada_307_4_0.png",
+   "figure": "307.4",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "variable"
+   ],
+   "q": "Under a stair with 70 inches of headroom, a barrier has its leading edge 26 inches above the floor. Does this meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-305.7.1-3",
+   "file": "ada_305_7_1_0.png",
+   "figure": "305.7.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "variable",
+    "conditional"
+   ],
+   "q": "A forward approach alcove is 30 inches deep and 38 inches wide. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-502.2-5",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "A car parking space is 100 inches wide. Does it meet the minimum width in the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-502.2-6",
+   "file": "ada_502_2_0.png",
+   "figure": "502.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-panel"
+   ],
+   "q": "A van parking space is 120 inches wide. Does it meet the minimum width in the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-404.2.3-4",
+   "file": "ada_404_2_3_0.png",
+   "figure": "404.2.3",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A sliding door has a clear opening width of 34 inches. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-404.2.3-5",
+   "file": "ada_404_2_3_0.png",
+   "figure": "404.2.3",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A folding door has a clear opening width of 31 inches. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-304.3.2-5",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "region"
+   ],
+   "q": "A T-shaped turning space is 60 inches wide overall with a 36 inch wide base. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-304.3.2-6",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "region"
+   ],
+   "q": "A T-shaped turning space is 56 inches wide overall with a 36 inch wide base. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-306.3-4",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-view"
+   ],
+   "q": "A knee clearance space is 26 inches high and 32 inches wide. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-306.3-5",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "multi-view"
+   ],
+   "q": "A knee clearance space is 28 inches high and 32 inches wide. Does it meet the minimum height and width in the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-405.7-3",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A landing between two straight ramp runs is 54 inches long in the direction of travel. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-405.7-4",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A landing between two straight ramp runs is 60 inches long and as wide as the ramp run. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-308.2.2-5",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "conditional",
+    "multi-panel"
+   ],
+   "q": "A control is reached forward over an obstruction 22 inches deep and is mounted 46 inches high. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-308.2.2-6",
+   "file": "ada_308_2_2_0.png",
+   "figure": "308.2.2",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "conditional",
+    "multi-panel"
+   ],
+   "q": "A control is reached forward over an obstruction 18 inches deep and is mounted 47 inches high. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-604.3.1-5",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A water closet clearance is 60 inches wide and 56 inches deep. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-604.3.1-6",
+   "file": "ada_604_3_1_0.png",
+   "figure": "604.3.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A water closet clearance is 60 inches wide and 52 inches deep. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-505.10.1-3",
+   "file": "ada_505_10_1_0.png",
+   "figure": "505.10.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A ramp handrail extends 10 inches horizontally beyond the top of the ramp run. Does it meet the figure?",
+   "a": "no",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-505.10.1-4",
+   "file": "ada_505_10_1_0.png",
+   "figure": "505.10.1",
+   "type": "comply",
+   "kind": "yesno",
+   "tags": [
+    "value"
+   ],
+   "q": "A ramp handrail extends 14 inches horizontally beyond the top and bottom of the ramp run. Does it meet the figure?",
+   "a": "yes",
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-405.7-5",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "count",
+   "kind": "num",
+   "unit": "count",
+   "tags": [
+    "counting"
+   ],
+   "q": "How many landings are drawn in the straight ramp (panel a)?",
+   "a": 2,
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-405.7-6",
+   "file": "ada_405_7_0.png",
+   "figure": "405.7",
+   "type": "count",
+   "kind": "num",
+   "unit": "count",
+   "tags": [
+    "counting"
+   ],
+   "q": "How many dimensions labelled 60 min appear in the whole figure?",
+   "a": 3,
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-304.3.2-7",
+   "file": "ada_304_3_2_0.png",
+   "figure": "304.3.2",
+   "type": "count",
+   "kind": "num",
+   "unit": "count",
+   "tags": [
+    "counting"
+   ],
+   "q": "How many dimensions labelled 12 min appear in the figure?",
+   "a": 2,
+   "v1_index": null,
+   "origin": "v2-new"
+  },
+  {
+   "id": "ada-306.3-6",
+   "file": "ada_306_3_0.png",
+   "figure": "306.3",
+   "type": "count",
+   "kind": "num",
+   "unit": "count",
+   "tags": [
+    "counting",
+    "multi-view"
+   ],
+   "q": "How many dimensions in the elevation (a) are labelled min?",
+   "a": 4,
+   "v1_index": null,
+   "origin": "v2-new"
+  }
+ ]
+}
