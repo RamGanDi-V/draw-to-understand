@@ -162,7 +162,8 @@ def _critic_pick(rec, mix, rng):
         lv = None
         if isinstance(mix[k], (tuple, list)) and mix[k][1]:
             lv = rng.choice(list(mix[k][1]))
-        it = critic.make_item({"svg": rec["svg"], "id": rec.get("id", "?"), "image": None}, k, lv, seed=rng.randrange(1 << 30))
+        it = critic.make_item({"svg": rec["svg"], "id": rec.get("id", "?"), "image": None}, k, lv, seed=rng.randrange(1 << 30),
+                              allow_none="none" in mix)
         if it is not None:
             return it
     raise RuntimeError("no critic item could be made")

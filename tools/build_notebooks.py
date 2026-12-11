@@ -521,7 +521,8 @@ N_SVG = 24 if not SMOKE else 2
 MAXTOK = 1200 if not SMOKE else 24
 TRAIN_MODE = globals().get("TRAIN_MODE", "lora_lm")
 CKPTS = {"base": None}
-for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls"]:
+for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls",
+             "grpo_critic", "grpo_qa_base"]:
     if Path(f"{RUNS}/{name}/adapter").exists():
         CKPTS[name] = f"{RUNS}/{name}/adapter"
 print("checkpoints:", list(CKPTS))
@@ -582,8 +583,9 @@ for s in TEST:
 print(md_table(comp, fmt="{:.3f}"))'''),
     md("## Decisive comparison: `grpo_render` against the two controls\nPositive delta = render-reward RL answers more QA items correctly than the control on the same items."),
     code(r'''head = []
-for treat in ["grpo_render", "grpo_render_cls"]:
-    for ctrl in ["sft_more", "grpo_qa"]:
+for treat, ctrls in [("grpo_render", ["sft_more", "grpo_qa"]), ("grpo_render_cls", ["sft_more", "grpo_qa"]),
+                     ("grpo_critic", ["base", "grpo_qa_base"])]:
+    for ctrl in ctrls:
         if treat not in R or ctrl not in R:
             continue
         for s in TEST:
@@ -664,7 +666,13 @@ QUICK = False   #@param {type:"boolean"}
 TRAIN_MODE = "lora_lm"   #@param ["lora_lm", "lora_lm_vis", "full"]
 USE_VLLM = True   #@param {type:"boolean"}
 VLLM_GB = 9.0     # GPU memory for vLLM (weights + KV cache); the rest is for training. Same on L4 and A100.
-EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls" if time allows
+EXPERIMENTS = ["grpo_render", "sft_more", "grpo_qa"]   # decisive comparison; add "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls",
+                                                       # or the find-the-error pair "grpo_critic", "grpo_qa_base" (both from the instruct model)
+# find-the-error mix for grpo_critic: {kind: (weight, levels)}. From the zero-shot pilot (2026-12-11):
+# no `none` option (with it the instruct model answers `none` ~always), more weight where the base model
+# already gets some right (move, scale 1.3/1.6, dimval, cls), some dimref/extra so they can be learned later.
+CRITIC_MIX = {"move": (2, [8, 16, 32]), "scale": (1.5, [1.3, 1.6]), "dimval": (1.5, [0.10, 0.25, 0.50]),
+              "cls": (1, None), "dimref": (1, ["near", "far"]), "extra": (1, None)}
 SFT_STEPS = 120 if QUICK else 400
 RL_STEPS = 20 if QUICK else 100
 if SMOKE:
@@ -733,7 +741,17 @@ else:
     TRAIN = splits["train"]
     if EXPERIMENT == "grpo_render_real":
         TRAIN = TRAIN + synth.load_split(f"{DATA}/real_ada_pool") * 4
-    model, proc = vlm.load_ckpt(MODEL_ID, f"{RUNS}/sft/adapter", TRAIN_MODE, dtype=DTYPE)
+    # find-the-error RL and its matched QA control start from the instruct model (no SFT),
+    # with more prompts per step and mean-only advantages (ViCrit / Visual Jigsaw recipe)
+    FROM_BASE = EXPERIMENT in ("grpo_critic", "grpo_qa_base")
+    if FROM_BASE:
+        CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=4, group_size=8, temperature=1.0, max_new_tokens=16,
+                               lr=LR[1], micro_batch=MICRO, adv_norm="none", eval_every=10, critic_mix=CRITIC_MIX)
+        if SMOKE:
+            CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=16, micro_batch=2, eval_every=1, eval_n=2)
+        model, proc = vlm.load(MODEL_ID, dtype=DTYPE, train_mode=TRAIN_MODE)
+    else:
+        model, proc = vlm.load_ckpt(MODEL_ID, f"{RUNS}/sft/adapter", TRAIN_MODE, dtype=DTYPE)
     log = RunLogger(out, dict(model=MODEL_ID, experiment=EXPERIMENT, train_mode=TRAIN_MODE, use_vllm=vlm._ENGINE is not None,
                               grpo=CFG.__dict__))
 
@@ -752,8 +770,13 @@ else:
         c = train.SFTConfig(steps=CFG.steps, batch_size=4, grad_accum=2, lr=LR[2])
         if TRAIN_MODE == "full": c.batch_size, c.grad_accum = 2, 4
         model = train.sft(model, proc, splits["train"], c, log)
-    elif EXPERIMENT == "grpo_qa":
+    elif EXPERIMENT in ("grpo_qa", "grpo_qa_base"):
         model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
+    elif EXPERIMENT == "grpo_critic":
+        model = train.grpo(model, proc, splits["train"], CFG, log, task="critic", val_recs=splits["val"])
+        fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
+        if fig is not None:
+            viz.save(fig, log.dir / "figures/curves.png"); plt.show()
     else:
         model = train.grpo(model, proc, TRAIN, CFG, log, task="svg", on_samples=on_samples,
                        val_recs=splits["val"])

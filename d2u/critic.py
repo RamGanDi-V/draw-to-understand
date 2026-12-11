@@ -57,6 +57,19 @@ PROMPT = (
 )
 
 
+# Without the `none` option (pilot 2026-12-11: with it, the 2B instruct model answers `none`
+# with p ~ 0.998 on every item, so GRPO would get no signal). Curriculum: start here, add
+# `none` items once accuracy is up.
+PROMPT_ONE = (
+    "The SVG below was transcribed from the drawing in the image. Shapes, classes, "
+    "positions, sizes, dimension numbers and what each dimension measures "
+    "(data-from / data-to) should all match the drawing. The transcription has EXACTLY "
+    "ONE error: one element is misplaced, mis-sized, has the wrong class or number, "
+    "measures the wrong thing, or is not in the drawing at all.\n"
+    "Reply with only the id of the wrong element.\n\n"
+)
+
+
 # ----------------------------------------------------------------------------
 def _relabel(d: Drawing, rng: random.Random):
     """Give every shape and dimension a neutral id (e1.., k1..) in random order,
@@ -232,7 +245,7 @@ def corrupt(d: Drawing, kind: str, level, rng: random.Random):
     raise ValueError(kind)
 
 
-def make_item(sample: dict, kind: str, level=None, seed: int = 0):
+def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bool = True):
     """sample: a record from synth/synth_hard (needs 'svg', 'image').
     Returns dict(image, svg, answer, kind, level) or None if not applicable.
     The image is the original drawing; only the SVG is corrupted."""
@@ -257,7 +270,7 @@ def make_item(sample: dict, kind: str, level=None, seed: int = 0):
         ans = new[ans]
     svg = to_svg(d)
     return dict(id=f"{sample['id']}-{kind}-{level}-{seed}", image=sample["image"], svg=svg,
-                prompt=PROMPT + svg, answer=ans, kind=kind, level=level, family=sample.get("family"))
+                prompt=(PROMPT if allow_none else PROMPT_ONE) + svg, answer=ans, kind=kind, level=level, family=sample.get("family"))
 
 
 def answer_of(text: str):
