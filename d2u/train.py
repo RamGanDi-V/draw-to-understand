@@ -364,15 +364,18 @@ def eval_svg(model, proc, recs, batch_size=8, max_new_tokens=1200, weights="moni
     return out
 
 
-def eval_qa(model, proc, recs, batch_size=16, max_new_tokens=24):
-    """Direct QA (no SVG): the transfer test of whether drawing reading improved."""
+def eval_qa(model, proc, recs, batch_size=16, max_new_tokens=24, suffix=None):
+    """Direct QA (no SVG): the transfer test of whether drawing reading improved.
+    suffix: answer-format instruction (default vlm.QA_SUFFIX); vlm.QA_SUFFIX_STRICT gives the
+    untrained model a fair chance at the format (format-vs-reading check)."""
+    suffix = vlm.QA_SUFFIX if suffix is None else suffix
     if vlm._ENGINE is not None:
         batch_size = max(batch_size, 128)
     items = [(r, q) for r in recs for q in r["qa"]]
     out = []
     for i in range(0, len(items), batch_size):
         b = items[i:i + batch_size]
-        texts, _, _ = vlm.generate(model, proc, [_img(r) for r, _ in b], [q["q"] + vlm.QA_SUFFIX for _, q in b],
+        texts, _, _ = vlm.generate(model, proc, [_img(r) for r, _ in b], [q["q"] + suffix for _, q in b],
                                    max_new_tokens=max_new_tokens)
         for (r, q), t in zip(b, texts):
             p = vlm.parse_answer(t, q["kind"])

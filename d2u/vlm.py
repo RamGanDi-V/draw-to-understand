@@ -22,6 +22,9 @@ Rules:
 - No style, path, image or transform. Output only the SVG."""
 
 QA_SUFFIX = "\nAnswer with only the final answer: a number in mm, yes/no, or a letter."
+QA_SUFFIX_STRICT = ("\nReply with the final answer ONLY, no words and no units. Lengths as one number in the unit "
+                    "the question asks for (millimetres if it names none), e.g. `915`. Counts as a whole number, e.g. `3`. "
+                    "Yes/no questions: `yes` or `no`. Multiple choice: the letter, e.g. `B`.")
 
 
 def prep_image(img) -> Image.Image:
