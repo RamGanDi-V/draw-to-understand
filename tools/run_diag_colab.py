@@ -101,7 +101,7 @@ def frontier_job():
                 else:
                     diag.run(r, doc, g.get("ITEMS_FRONTIER") or ITEMS, conds=CONDS,
                              out_path=f"{OUT}/caltrans_frontier{TAG}.jsonl", log=log)
-                if not V2:
+                if not (V2 or CC or g.get("SIZE") or g.get("AUTOQA")):  # ADA only in the v1 run
                     diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
                 log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
             except diag.BudgetExceeded:
@@ -124,7 +124,7 @@ def open_job():
                 cc.run(r, CC_ITEMS, out_path=f"{OUT}/cc.jsonl", log=log)
             else:
                 diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans{TAG}.jsonl", log=log)
-            if not V2:
+            if not (V2 or CC or g.get("SIZE") or g.get("AUTOQA")):  # ADA only in the v1 run
                 diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada.jsonl", log=log)
             del r
             if torch.cuda.is_available():
