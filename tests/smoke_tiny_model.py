@@ -31,6 +31,13 @@ delta = sum((a - b).abs().sum().item() for a, b in zip(after, before))
 print("param change after GRPO:", delta); assert delta > 0
 train.score = _orig
 train.grpo(model, proc, recs, train.GRPOConfig(steps=1, prompts_per_step=1, group_size=4, micro_batch=2), RunLogger(f"{tmp}/run_qa"), task="qa")
+from d2u import critic as _c
+_cr = _c.critic_reward
+_c.critic_reward = lambda *a, **k: _r.random()
+train.grpo(model, proc, recs, train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, micro_batch=2, eval_every=1, eval_n=2),
+           RunLogger(f"{tmp}/run_critic"), task="critic", val_recs=recs[:2])
+_c.critic_reward = _cr
+print(open(f"{tmp}/run_critic/metrics.jsonl").read())
 rows = train.eval_svg(model, proc, recs[:3], batch_size=2, max_new_tokens=30)
 qa = train.eval_qa(model, proc, recs[:2], batch_size=4)
 print("svg", train.summarize_svg(rows)); print("qa", train.summarize_qa(qa)); print("samples at", seen)

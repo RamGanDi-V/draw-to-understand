@@ -126,6 +126,8 @@ class GRPOConfig:
     eval_every: int = 20                # greedy render eval on a FIXED val subset (0 = off)
     eval_n: int = 8
     seed: int = 0
+    # task="critic" (find-the-error, d2u/critic.py): {kind: weight} or {kind: (weight, [levels])}
+    critic_mix: dict | None = None
 
 
 def _qa_reward(rec_qa, completion):
@@ -150,9 +152,38 @@ def _val_render(model, proc, recs, max_new_tokens, weights):
     return {f"val/{k}": float(np.mean(v)) for k, v in out.items()}
 
 
+def _critic_pick(rec, mix, rng):
+    """Draw one find-the-error item for a training record (kinds that do not apply are redrawn)."""
+    from . import critic
+    kinds = list(mix)
+    w = [mix[k][0] if isinstance(mix[k], (tuple, list)) else mix[k] for k in kinds]
+    for _ in range(20):
+        k = rng.choices(kinds, w)[0]
+        lv = None
+        if isinstance(mix[k], (tuple, list)) and mix[k][1]:
+            lv = rng.choice(list(mix[k][1]))
+        it = critic.make_item({"svg": rec["svg"], "id": rec.get("id", "?"), "image": None}, k, lv, seed=rng.randrange(1 << 30))
+        if it is not None:
+            return it
+    raise RuntimeError("no critic item could be made")
+
+
+def _val_critic(model, proc, items):
+    from . import critic
+    texts, _, _ = vlm.generate(model, proc, [it["_img"] for it in items], [it["prompt"] for it in items], max_new_tokens=16)
+    ok = [critic.answer_of(t) == it["answer"] for t, it in zip(texts, items)]
+    out = {"val/critic_acc": float(np.mean(ok)),
+           "val/critic_none_rate": float(np.mean([critic.answer_of(t) == "none" for t in texts]))}
+    for k in sorted({it["kind"] for it in items}):
+        out[f"val/critic_{k}"] = float(np.mean([o for o, it in zip(ok, items) if it["kind"] == k]))
+    return out
+
+
 def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg", on_samples=None, val_recs=None):
     """task="svg": proxy task (image -> D2U-SVG) with verifiable layered rewards.
     task="qa"  : control baseline, RL directly on QA answers of the SAME images.
+    task="critic": find-the-error (image + possibly corrupted SVG -> wrong element id | none),
+                   exact-match reward (d2u/critic.py); val = greedy accuracy on fixed items.
     val_recs   : if given (svg task), a fixed subset is greedily evaluated every cfg.eval_every steps."""
     rng = random.Random(cfg.seed)
     torch.manual_seed(cfg.seed)
@@ -176,9 +207,28 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
         print(f"[grpo] step {step:4d}  VAL(greedy, fixed {len(val_fixed)} imgs)  render {row.get('val/render', 0):.3f}  "
               f"total {row['val/total']:.3f}  valid {row.get('val/format', 0):.2f}")
 
+    if task == "critic":
+        from . import critic
+        mix = cfg.critic_mix or {k: 1.0 for k in critic.KINDS + ("none",)}
+        train_recs = [r for r in train_recs if r.get("svg")]
+        if val_recs and cfg.eval_every > 0:
+            vr = random.Random(4321)
+            val_fixed = []
+            pool = [r for r in val_recs if r.get("svg")]
+            for i in range(max(cfg.eval_n, 48)):
+                it = _critic_pick(pool[i % len(pool)], mix, vr)
+                it["_img"] = _img(pool[i % len(pool)])
+                val_fixed.append(it)
+
+            def run_val(step):
+                row = _val_critic(model, proc, val_fixed)
+                logger.log(step, **row)
+                print(f"[grpo] step {step:4d}  VAL(greedy, {len(val_fixed)} critic items)  acc {row['val/critic_acc']:.3f}  "
+                      f"none-rate {row['val/critic_none_rate']:.2f}  "
+                      + "  ".join(f"{k[11:]} {v:.2f}" for k, v in row.items() if k.startswith("val/critic_") and k not in ("val/critic_acc", "val/critic_none_rate")))
     if val_fixed:
         run_val(0)
-    max_len = cfg.max_new_tokens if task == "svg" else 24
+    max_len = cfg.max_new_tokens if task == "svg" else (16 if task == "critic" else 24)
     for step in range(cfg.steps):
         stats = dict(total=[], valid=[], zero_var=0, length=[], kl=[], gstd=[], trunc=[])
         parts_acc = {}
@@ -191,6 +241,9 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             img = _img(rec)
             if task == "svg":
                 prompt, qa = vlm.SVG_PROMPT, None
+            elif task == "critic":
+                qa = _critic_pick(rec, mix, rng)
+                prompt = qa["prompt"]
             else:
                 qa = rng.choice(rec["qa"])
                 prompt = qa["q"] + vlm.QA_SUFFIX
@@ -214,6 +267,13 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
                     stats["valid"].append(r.parts.get("format", 0.0))
                     for k, v in r.parts.items():
                         parts_acc.setdefault(k, []).append(v)
+            elif task == "critic":
+                res = None
+                ids = critic.ids_in(qa["svg"])
+                R = torch.tensor([critic.critic_reward(t, qa, ids) for t in texts], dtype=torch.float32)
+                stats["valid"] += [float(critic.answer_of(t) is not None) for t in texts]
+                parts_acc.setdefault("exact", []).extend((R == 1.0).float().tolist())
+                parts_acc.setdefault(f"exact_{qa['kind']}", []).extend((R == 1.0).float().tolist())
             else:
                 res = None
                 R = torch.tensor([_qa_reward(qa, t) for t in texts], dtype=torch.float32)
