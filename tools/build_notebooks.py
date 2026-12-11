@@ -898,6 +898,31 @@ BUDGET_USD = 60.0
 ]
 
 
+NB07 = [
+    md(colab_badge("07_frontier_ladders.ipynb") + """
+# 07 · Frontier models only: size ladder and floor-plan counting ladder
+API calls only (OpenRouter), so a **CPU runtime** is enough and it can run next to notebook 06 on a GPU.
+Needs the Colab secret `OPENROUTER_API_KEY` (or `OPENROUTER`). Each run stops at `BUDGET_USD`.
+
+* **Size ladder** (`SIZE=True`): v1 + v2 Caltrans items with the sheet as one tile of a 1x1 .. 4x4 sheet set at a fixed
+  ~2.9 MP, i.e. annotations from ~11 px down to ~2.7 px high.
+* **Floor-plan ladder** (`CC=True`): door / window counts on 56 CubiCasa5K plans, 3 to 30+ doors."""),
+    code(SETUP),
+    code(r"""#@title Size ladder (frontier)
+BRANCH = "claude/project-thread-qtxo9q"   # the diagnostic code lives on this branch until it is merged
+subprocess.run(["git", "-C", CODE, "fetch", "-q", "origin", BRANCH]); subprocess.run(["git", "-C", CODE, "checkout", "-q", "-f", "FETCH_HEAD"])
+_ = [sys.modules.pop(k) for k in list(sys.modules) if k.startswith("d2u")]
+RUN_OPEN, RUN_FRONTIER = False, True
+FRONTIER = ["openai/gpt-6.2-astra", "google/gemini-4-neon", "anthropic/claude-fable-5.2"]
+OUT = f"{WORK}/diag"
+SIZE, CC, BUDGET_USD = True, False, 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+    code(r"""#@title Floor-plan counting ladder (frontier)
+SIZE, CC, BUDGET_USD = False, True, 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+]
+
+
 def write(name, cells):
     nb = nbf.v4.new_notebook()
     nb.cells = cells
@@ -916,3 +941,4 @@ if __name__ == "__main__":
     write("04_grpo.ipynb", NB04)
     write("05_transfer_eval.ipynb", NB05)
     write("06_diagnostic_caltrans.ipynb", NB06)
+    write("07_frontier_ladders.ipynb", NB07)
