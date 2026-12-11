@@ -67,10 +67,15 @@ def frontier_job():
             log("frontier: no OpenRouter secret found, skipped")
             return
         for m in front:
-            r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD, log=log)
-            diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier.jsonl", log=log)
-            diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
-            log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
+            try:
+                r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD, log=log)
+                diag.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/caltrans_frontier.jsonl", log=log)
+                diag.run_ada(r, ADA_QA, ADA_IMG, out_path=f"{OUT}/ada_frontier.jsonl", log=log)
+                log(f"frontier done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
+            except diag.BudgetExceeded:
+                raise
+            except Exception as e:
+                log(f"frontier {m} failed, next model: {e!r}")
     except diag.BudgetExceeded as e:
         log(f"frontier stopped: {e}")
     except Exception as e:

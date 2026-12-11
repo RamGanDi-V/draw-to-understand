@@ -453,9 +453,10 @@ class OpenRouterRunner:
                     out = json.loads(r.read())
                 break
             except Exception as e:  # rate limits, provider hiccups
-                if attempt == 3:
-                    raise
-                self.log(f"  retry {attempt + 1}: {e}")
+                detail = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else ""
+                if attempt == 3 or getattr(e, "code", 0) in (400, 401, 402, 403, 404):
+                    raise RuntimeError(f"{self.model}: {e} {detail}") from e
+                self.log(f"  retry {attempt + 1}: {e} {detail}")
                 time.sleep(10 * (attempt + 1))
         OpenRouterRunner.spent += float((out.get("usage") or {}).get("cost") or 0)
         return (out["choices"][0]["message"].get("content") or "").strip()
@@ -477,15 +478,16 @@ def openrouter_models(vendors=("openai", "google", "anthropic", "qwen")):
 
 
 def pick_flagships(df, vendors=("openai", "google", "anthropic"),
-                   skip=("mini", "nano", "flash", "lite", "haiku", "image", "audio", "search", "deep", "codex", "preview-image")):
-    """Newest, most expensive non-small vision model per vendor (the 'best available' model)."""
+                   skip=("mini", "nano", "flash", "lite", "haiku", "image", "audio", "search", "deep", "codex", "preview-image",
+                         "banana", "cyber", "pro", "batch")):
+    """Newest general-purpose vision flagship per vendor (no small, batch, -pro or domain variants)."""
     out = []
     for v in vendors:
         small = df.id.map(lambda i: bool(set(re.split(r"[-/.:_]", i.lower())) & set(skip)))  # token match: "gemini" is not "mini"
         d = df[df.id.str.startswith(v + "/") & ~small]
         if len(d):
-            recent = d[d.created >= d.created.max() - __import__("pandas").Timedelta(days=60)]
-            out.append(recent.sort_values(["out_per_M", "created"], ascending=False).id.iloc[0])
+            # newest release first; among same-day variants the dearer one (= the larger tier)
+            out.append(d.assign(day=d.created.dt.floor("D")).sort_values(["day", "out_per_M"], ascending=False).id.iloc[0])
     return out
 
 
