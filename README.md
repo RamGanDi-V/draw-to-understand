@@ -50,6 +50,7 @@ Either run `00_run_all` top to bottom, or run 01–05 in order (same code, more 
 | 03 | [zero-shot baseline + SFT warm-up](notebooks/03_baseline_and_sft.ipynb) | ~1 h (A100) | yes | `runs/base`, `runs/sft/adapter` |
 | 04 | [GRPO: closing the drawing-SVG gap](notebooks/04_grpo.ipynb) | ~2–3 h per run (A100) | yes | `runs/<experiment>/` curves, samples, adapter |
 | 05 | [transfer evaluation](notebooks/05_transfer_eval.ipynb) | ~15 min per checkpoint | yes | `runs/eval/REPORT.md` |
+| 06 | [diagnostic: do VLMs fail on dense regulatory drawings? (Caltrans standard plans)](notebooks/06_diagnostic_caltrans.ipynb) | ~1 h per 2B model on CPU, minutes on GPU | optional | `diag/*.jsonl`, level × condition heatmap |
 
 Notebooks 01–02 are committed with their outputs. 03–05 need a GPU and are committed clean.
 

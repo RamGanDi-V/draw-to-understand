@@ -1,0 +1,867 @@
+{
+ "_about": "Caltrans 2023 Revised Standard Plans diagnostic, batch 1 (hand-written 2026-12-11; answers checked against the rendered sheet and its PDF text layer). page = 1-based page of the 130-sheet PDF (d2u.diag.CALTRANS_URL). box = evidence box, normalised on the displayed page. cf = counterfactual edit applied in the PDF before rendering.",
+ "items": [
+  {
+   "id": "A77T2_read",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "25' PARABOLIC",
+   "kind": "text",
+   "box": [
+    0.0096,
+    0.2245,
+    0.221,
+    0.3514
+   ],
+   "mark": [
+    0.0836,
+    0.2785,
+    0.147,
+    0.2974
+   ],
+   "cf": {},
+   "note": "1 occurrence(s) on the sheet"
+  },
+  {
+   "id": "B11201_read",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "7'-0\" Min",
+   "kind": "ftin",
+   "box": [
+    0.083,
+    0.5406,
+    0.274,
+    0.6675
+   ],
+   "mark": [
+    0.157,
+    0.5946,
+    0.2,
+    0.6135
+   ],
+   "cf": {},
+   "note": "2 occurrence(s) on the sheet"
+  },
+  {
+   "id": "D85_read",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "1.5 \"H\"",
+   "kind": "text",
+   "box": [
+    0.8254,
+    0.3627,
+    1,
+    0.4896
+   ],
+   "mark": [
+    0.8994,
+    0.4167,
+    0.9371,
+    0.4356
+   ],
+   "cf": {},
+   "note": "1 occurrence(s) on the sheet"
+  },
+  {
+   "id": "ES7C_read",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "21'-8\"",
+   "kind": "ftin",
+   "box": [
+    0.0153,
+    0.6603,
+    0.1957,
+    0.7872
+   ],
+   "mark": [
+    0.0893,
+    0.7143,
+    0.1217,
+    0.7332
+   ],
+   "cf": {},
+   "note": "1 occurrence(s) on the sheet"
+  },
+  {
+   "id": "D86B_read",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "1'-4\"",
+   "kind": "ftin",
+   "box": [
+    0.7942,
+    0.5187,
+    0.9707,
+    0.6456
+   ],
+   "mark": [
+    0.8682,
+    0.5727,
+    0.8967,
+    0.5916
+   ],
+   "cf": {},
+   "note": "1 occurrence(s) on the sheet"
+  },
+  {
+   "id": "A20B_read",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L0",
+   "q": "What text is written inside the red box?",
+   "a": "96'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.454,
+    0.7121,
+    0.6361,
+    0.8389
+   ],
+   "mark": [
+    0.528,
+    0.7661,
+    0.5621,
+    0.7849
+   ],
+   "cf": {},
+   "note": "2 occurrence(s) on the sheet"
+  },
+  {
+   "id": "A20B_25A_type",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L2",
+   "q": "In DETAIL 25A, which retroreflective marker type is placed along the edge of traveled way? A) Type D  B) Type H  C) Type RY",
+   "a": "C",
+   "kind": "choice",
+   "box": [
+    0.04,
+    0.1,
+    0.32,
+    0.36
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "marker symbol must be matched to the LEGEND (top centre)"
+  },
+  {
+   "id": "A20B_25A_spacing",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L2",
+   "q": "In DETAIL 25A, what is the spacing between consecutive markers?",
+   "a": "24'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.27,
+    0.3,
+    0.35
+   ],
+   "cf": {
+    "old": "24'-0\"",
+    "new": "30'-0\"",
+    "a": "30'-0\""
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A20B_25_type",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L2",
+   "q": "In DETAIL 25, which retroreflective marker type is used? A) Type D  B) Type H  C) Type RY",
+   "a": "B",
+   "kind": "choice",
+   "box": [
+    0.04,
+    0.1,
+    0.32,
+    0.36
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A20B_32_type",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L2",
+   "q": "In DETAIL 32 (two-way left turn lanes), which marker type is placed along the two outer lines? A) Type D  B) Type H  C) Type RY",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.27,
+    0.1,
+    0.75,
+    0.82
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A20B_deleted",
+   "page": 25,
+   "plan": "RSP A20B",
+   "level": "L1",
+   "q": "Which details on this sheet are marked as deleted? List their numbers.",
+   "a": "27A,30,33",
+   "kind": "list",
+   "box": [
+    0.04,
+    0.1,
+    0.75,
+    0.86
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_sections",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L1",
+   "q": "How many section views titled SECTION X-X are drawn on this sheet?",
+   "a": "4",
+   "kind": "count",
+   "box": [
+    0.04,
+    0.1,
+    0.98,
+    0.7
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "A-A, B-B, C-C, F-F"
+  },
+  {
+   "id": "D86B_lapA",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L2",
+   "q": "In SECTION A-A, what lap length is given for the #8 bars?",
+   "a": "24\"",
+   "kind": "ftin",
+   "box": [
+    0.52,
+    0.48,
+    0.7,
+    0.6
+   ],
+   "cf": {
+    "old": "24\"",
+    "new": "30\"",
+    "a": "30\"",
+    "box": [
+     0.61,
+     0.528,
+     0.632,
+     0.541
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_detE",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L3",
+   "q": "In DETAIL E, what is the dimension when the maximum \"H\" is greater than 10'?",
+   "a": "2'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.33,
+    0.43,
+    0.46,
+    0.52
+   ],
+   "cf": {
+    "old": "2'-0\"",
+    "new": "2'-6\"",
+    "a": "2'-6\"",
+    "box": [
+     0.42,
+     0.478,
+     0.445,
+     0.496
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_tab_34_14",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L3",
+   "q": "In the WARPED WINGWALLS table, what is the FRONT FACE reinforcement for element slope 3/4:1 and \"H\" = 14'?",
+   "a": "#4 @ 8",
+   "kind": "text",
+   "box": [
+    0.04,
+    0.7,
+    0.62,
+    0.86
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_tab_14_16",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L3",
+   "q": "In the WARPED WINGWALLS table, what is the FRONT FACE reinforcement for element slope 1/4:1 and \"H\" = 16'?",
+   "a": "#6 @ 6",
+   "kind": "text",
+   "box": [
+    0.04,
+    0.7,
+    0.62,
+    0.86
+   ],
+   "cf": {
+    "old": "#6 @ 6",
+    "new": "#6 @ 9",
+    "a": "#6 @ 9",
+    "box": [
+     0.285,
+     0.752,
+     0.325,
+     0.772
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_tab_Dculv",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L3",
+   "q": "In the WARPED WINGWALLS table, what is \"D\" AT CULVERT for \"H\" = 18'?",
+   "a": "11 1/2\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.7,
+    0.62,
+    0.86
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D86B_tab_Dcut",
+   "page": 110,
+   "plan": "RSP D86B",
+   "level": "L3",
+   "q": "In the WARPED WINGWALLS table, what is \"D\" AT CUTOFF WALL for \"H\" = 14'?",
+   "a": "8\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.7,
+    0.62,
+    0.86
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D85_k8",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L3",
+   "q": "In the TABLE OF REINFORCEMENT FOR TYPE \"E\" WINGWALLS, what is the spacing (in inches) of the \"k\" bars for \"H\" = 8'?",
+   "a": "8",
+   "kind": "num",
+   "box": [
+    0.69,
+    0.72,
+    0.97,
+    0.82
+   ],
+   "cf": {
+    "old": "@ 8",
+    "new": "@ 11",
+    "a": "11"
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D85_L12",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L3",
+   "q": "In the TABLE OF REINFORCEMENT FOR TYPE \"E\" WINGWALLS, how many \"L\" bars are placed on each wall for \"H\" = 12'?",
+   "a": "3",
+   "kind": "count",
+   "box": [
+    0.69,
+    0.72,
+    0.97,
+    0.82
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D85_k9_rule",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L3",
+   "q": "A Type E wingwall has \"H\" = 9'. Following the notes and the TABLE OF REINFORCEMENT FOR TYPE \"E\" WINGWALLS, what spacing (in inches) should the \"k\" bars have?",
+   "a": "7",
+   "kind": "num",
+   "box": [
+    0.04,
+    0.72,
+    0.97,
+    0.9
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "Note 2: H not shown -> next greater height (10')"
+  },
+  {
+   "id": "D85_C3min",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L2",
+   "q": "In SECTION C-C, what is the minimum dimension shown below the bars at the bottom?",
+   "a": "3'-6\"",
+   "kind": "ftin",
+   "box": [
+    0.73,
+    0.41,
+    0.95,
+    0.52
+   ],
+   "cf": {
+    "old": "3'-6\"",
+    "new": "4'-6\"",
+    "a": "4'-6\""
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D85_cases",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L1",
+   "q": "How many design loading cases are drawn in the DETAIL OF DESIGN LOADING CASES?",
+   "a": "3",
+   "kind": "count",
+   "box": [
+    0.3,
+    0.76,
+    0.7,
+    0.88
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "D85_case2",
+   "page": 109,
+   "plan": "RSP D85",
+   "level": "L2",
+   "q": "In the DETAIL OF DESIGN LOADING CASES, what is the maximum fill height shown for CASE 2?",
+   "a": "40'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.3,
+    0.76,
+    0.7,
+    0.88
+   ],
+   "cf": {
+    "old": "40'-0\"",
+    "new": "25'-0\"",
+    "a": "25'-0\""
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "ES7C_cidh",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L3",
+   "q": "In the POLE DATA table, what is the CIDH pile foundation DEPTH for pole type 19-1-100?",
+   "a": "10'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.76,
+    0.62,
+    0.86
+   ],
+   "cf": {
+    "old": "10'-0\"",
+    "new": "12'-0\"",
+    "a": "12'-0\"",
+    "box": [
+     0.58,
+     0.835,
+     0.63,
+     0.856
+    ]
+   },
+   "mark": [],
+   "note": "merged cell spans 19-1-100 and 19A-1-100"
+  },
+  {
+   "id": "ES7C_G25",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L3",
+   "q": "In the SIGNAL MAST ARM DATA table, what is the G mounting height for an E projected length of 25'-0\"?",
+   "a": "22'-8\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.66,
+    0.43,
+    0.76
+   ],
+   "cf": {
+    "old": "22'-8\"",
+    "new": "24'-2\"",
+    "a": "24'-2\""
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "ES7C_H20",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L3",
+   "q": "In the SIGNAL MAST ARM DATA table, what is H for an E projected length of 20'-0\"?",
+   "a": "17'-6\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.66,
+    0.43,
+    0.76
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "merged cell"
+  },
+  {
+   "id": "ES7C_N10",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L3",
+   "q": "In the LUMINAIRE MAST ARM DATA table, what is the N rise for an M projected length of 10'-0\"?",
+   "a": "3'-3\"",
+   "kind": "ftin",
+   "box": [
+    0.42,
+    0.66,
+    0.62,
+    0.76
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "ES7C_default",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L3",
+   "q": "For pole type 19-1-100, which signal mast arm length is used unless otherwise noted on the plans?",
+   "a": "30'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.76,
+    0.62,
+    0.88
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "boxed value + legend line under the table"
+  },
+  {
+   "id": "ES7C_sections",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L1",
+   "q": "How many section views titled SECTION X-X are drawn on this sheet?",
+   "a": "3",
+   "kind": "count",
+   "box": [
+    0.04,
+    0.1,
+    0.98,
+    0.7
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "A-A, B-B, C-C"
+  },
+  {
+   "id": "ES7C_detA",
+   "page": 117,
+   "plan": "RSP ES-7C",
+   "level": "L2",
+   "q": "What is the title of DETAIL A on this sheet?",
+   "a": "SIGNAL MAST ARM CONNECTION",
+   "kind": "text",
+   "box": [
+    0.6,
+    0.45,
+    0.9,
+    0.75
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "B11_postsp",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L2",
+   "q": "In the ELEVATION, what is the maximum equal post spacing on the bridge deck?",
+   "a": "10'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.3,
+    0.56,
+    0.72,
+    0.82
+   ],
+   "cf": {
+    "old": "10'-0\" Max",
+    "new": "12'-0\" Max",
+    "a": "12'-0\""
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "B11_anchor",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L2",
+   "q": "In the TYPE 2 ANCHOR BAR DETAIL, what is the horizontal distance between the two vertical anchor bars?",
+   "a": "10\"",
+   "kind": "ftin",
+   "box": [
+    0.76,
+    0.42,
+    0.96,
+    0.58
+   ],
+   "cf": {
+    "old": "10\"",
+    "new": "12\"",
+    "a": "12\"",
+    "box": [
+     0.83,
+     0.535,
+     0.855,
+     0.555
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "B11_st75b",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L2",
+   "q": "In the ST-75B section, what minimum vertical dimension is given on its right side?",
+   "a": "2'-6\"",
+   "kind": "ftin",
+   "box": [
+    0.5,
+    0.3,
+    0.74,
+    0.58
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "B11_cutC",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L3",
+   "q": "In the ELEVATION, the section cut marked C is taken through which part? A) the departure end block  B) the approach transition end block  C) the posts on the bridge deck",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.04,
+    0.56,
+    0.98,
+    0.84
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "B11_sections",
+   "page": 94,
+   "plan": "RSP B11-201",
+   "level": "L1",
+   "q": "How many section views titled SECTION X-X are drawn on this sheet?",
+   "a": "2",
+   "kind": "count",
+   "box": [
+    0.04,
+    0.1,
+    0.98,
+    0.6
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "B-B, C-C"
+  },
+  {
+   "id": "A77T2_sections",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L1",
+   "q": "How many section views titled SECTION X-X are drawn on this sheet?",
+   "a": "4",
+   "kind": "count",
+   "box": [
+    0.04,
+    0.1,
+    0.72,
+    0.9
+   ],
+   "cf": {},
+   "mark": [],
+   "note": "A-A, B-B, C-C, D-D"
+  },
+  {
+   "id": "A77T2_plateB",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L2",
+   "q": "In DETAIL B, what is the overall length of the plate?",
+   "a": "7\"",
+   "kind": "ftin",
+   "box": [
+    0.28,
+    0.52,
+    0.45,
+    0.7
+   ],
+   "cf": {
+    "old": "7\"",
+    "new": "9\"",
+    "a": "9\"",
+    "box": [
+     0.355,
+     0.572,
+     0.375,
+     0.587
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A77T2_pay",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L2",
+   "q": "In the ELEVATION, what is the pay limit length of the buried post end anchor (Type B-F)?",
+   "a": "50'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.04,
+    0.36,
+    0.72,
+    0.52
+   ],
+   "cf": {
+    "old": "50'-0\"",
+    "new": "60'-0\"",
+    "a": "60'-0\"",
+    "box": [
+     0.46,
+     0.475,
+     0.49,
+     0.495
+    ]
+   },
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A77T2_angle",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L2",
+   "q": "In the PLAN, what angle is dimensioned at the right end of the guardrail?",
+   "a": "30",
+   "kind": "num",
+   "box": [
+    0.5,
+    0.15,
+    0.72,
+    0.35
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  },
+  {
+   "id": "A77T2_cutA",
+   "page": 59,
+   "plan": "RSP A77T2",
+   "level": "L3",
+   "q": "In the PLAN, where is the section cut marked A taken? A) near the start of the 25' parabolic flare  B) at the middle steel posts  C) at the W6x15x8' anchor post",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.04,
+    0.1,
+    0.72,
+    0.36
+   ],
+   "cf": {},
+   "mark": [],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,843 @@
+{
+ "_about": "Caltrans v2 diagnostic (2026-12-11): items built on five failure types from the literature (type = search | symbol_count | line_follow | cross_view | cross_sheet). Same sheet PDF as v1. Answers checked on zoomed renders and the PDF vector/text layer. box = evidence box on the displayed page; [] = hint-free whole-sheet question.",
+ "items": [
+  {
+   "id": "D90_cutC",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "In the ELEVATION, where is the cut for SECTION C-C taken? A) through the wall above the pipe opening  B) through the wall below the pipe, down to the footing  C) through the sloped Type A wingwall  D) through the full height of the wall at the pipe centreline",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.15,
+    0.3236,
+    0.55,
+    0.6553
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "C markers: top of wall and top of pipe"
+  },
+  {
+   "id": "D90_cutD",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "In the ELEVATION, where is the cut for SECTION D-D taken? A) through the wall above the pipe opening  B) through the wall below the pipe, down to the footing  C) through the sloped Type A wingwall  D) through the full height of the wall at the pipe centreline",
+   "a": "B",
+   "kind": "choice",
+   "box": [
+    0.15,
+    0.3236,
+    0.55,
+    0.6553
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "D markers: pipe invert and below footing"
+  },
+  {
+   "id": "D90_cutB",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "In the ELEVATION, where is the cut for SECTION B-B taken? A) through the wall above the pipe opening  B) through the wall below the pipe, down to the footing  C) through the sloped Type A wingwall  D) through the full height of the wall at the pipe centreline",
+   "a": "D",
+   "kind": "choice",
+   "box": [
+    0.15,
+    0.3236,
+    0.55,
+    0.6553
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "B markers above wall top and below footing on pipe CL"
+  },
+  {
+   "id": "D90_secE",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "search",
+   "level": "L3",
+   "q": "On which drawing of this sheet is the cut for SECTION E-E marked? A) ELEVATION  B) PLAN (TYPICAL LAYOUT)  C) TYPE C WALL  D) TYPICAL FOOTING PLAN",
+   "a": "A",
+   "kind": "choice",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": "no location hint"
+  },
+  {
+   "id": "D90_secF",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "search",
+   "level": "L3",
+   "q": "On which drawing of this sheet is the cut for SECTION F-F marked? A) ELEVATION  B) PLAN (TYPICAL LAYOUT)  C) TYPE C WALL  D) TYPICAL FOOTING PLAN",
+   "a": "C",
+   "kind": "choice",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": "no location hint"
+  },
+  {
+   "id": "D90_dotsDD",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In SECTION D-D, how many reinforcing-bar dots are drawn in the wall stem in total (both faces)?",
+   "a": "14",
+   "kind": "count",
+   "box": [
+    0.6562,
+    0.1294,
+    0.8375,
+    0.3883
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "vector count: 14 circles, 7 per face"
+  },
+  {
+   "id": "D90_dotsDDback",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In SECTION D-D, how many reinforcing-bar dots are drawn along the left face of the wall stem?",
+   "a": "7",
+   "kind": "count",
+   "box": [
+    0.6562,
+    0.1294,
+    0.8375,
+    0.3883
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "D90_expSheet",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_sheet",
+   "level": "L2",
+   "q": "Using the LEGEND of reference bubbles, on which Standard Plan sheet is the detail for the 1/2\" Exp Joint in SECTION A-A shown?",
+   "a": "B0-3",
+   "kind": "text",
+   "box": [
+    0.0375,
+    0.1375,
+    0.35,
+    0.7767
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "bubble B0-3 over 3-4; legend top = sheet no."
+  },
+  {
+   "id": "D90_expDetail",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_sheet",
+   "level": "L2",
+   "q": "Using the LEGEND of reference bubbles, what is the detail number referenced for the 1/2\" Exp Joint in SECTION A-A?",
+   "a": "3-4",
+   "kind": "text",
+   "box": [
+    0.0375,
+    0.1375,
+    0.35,
+    0.7767
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "D90_refs",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "cross_sheet",
+   "level": "L3",
+   "q": "List every other Caltrans Standard Plan sheet referenced anywhere on this sheet.",
+   "a": "B0-3, B11-80, B3-1A, B3-1B, B3-1C, B3-5",
+   "kind": "list",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": "from the PDF text layer"
+  },
+  {
+   "id": "D90_case",
+   "page": 112,
+   "plan": "RSP D90",
+   "type": "search",
+   "level": "L2",
+   "q": "In DETAIL OF DESIGN LOADING CASES, which case has a slope marked 1 1/2 : 1? A) CASE 1  B) CASE 2  C) CASE 3",
+   "a": "C",
+   "kind": "choice",
+   "box": [
+    0.8187,
+    0.4854,
+    0.9688,
+    0.7686
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "case 2 is 2:1"
+  },
+  {
+   "id": "S19_cutD",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "search",
+   "level": "L3",
+   "q": "On which drawing of this sheet is the cut for SECTION D-D marked? A) ELEVATION (SIGN)  B) SECTION A-A  C) SECTION C-C  D) SECTION B-B",
+   "a": "B",
+   "kind": "choice",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S19_cutDline",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "In SECTION A-A, the cut for SECTION D-D is taken along which element? A) the horizontal splice line  B) the upper chord angle  C) the lower chord angle  D) the top of walkway bracket",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.05,
+    0.3722,
+    0.35,
+    0.8657
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S19_beams12",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "line_follow",
+   "level": "L3",
+   "q": "According to the MOUNTING BEAM SPACING TABLE, how many mounting beams are used for a 12'-0\" sign panel?",
+   "a": "2",
+   "kind": "num",
+   "box": [
+    0.7562,
+    0.2508,
+    0.9375,
+    0.5663
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "value carried down by the arrow from the 5'-0\" row"
+  },
+  {
+   "id": "S19_beams20",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "line_follow",
+   "level": "L3",
+   "q": "According to the MOUNTING BEAM SPACING TABLE, how many mounting beams are used for a 20'-0\" sign panel?",
+   "a": "3",
+   "kind": "num",
+   "box": [
+    0.7562,
+    0.2508,
+    0.9375,
+    0.5663
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "value carried down by the arrow from the 16'-0\" row"
+  },
+  {
+   "id": "S19_E20",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "search",
+   "level": "L3",
+   "q": "According to the MOUNTING BEAM SPACING TABLE, what is mounting beam spacing \"E\" for a 20'-0\" sign panel?",
+   "a": "8'-6\"",
+   "kind": "ftin",
+   "box": [
+    0.7562,
+    0.2508,
+    0.9375,
+    0.5663
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S19_refs",
+   "page": 128,
+   "plan": "RSP S19",
+   "type": "cross_sheet",
+   "level": "L3",
+   "q": "List every other Caltrans Standard Plan sheet referenced anywhere on this sheet.",
+   "a": "S87",
+   "kind": "list",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": "S4 x 7.7 is a beam size, not a plan"
+  },
+  {
+   "id": "ES4E_5A",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "How many signal sections (lamp housings) does TYPE MAS-5A have?",
+   "a": "5",
+   "kind": "count",
+   "box": [
+    0.05,
+    0.2589,
+    0.975,
+    0.4773
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "sheet has no text layer"
+  },
+  {
+   "id": "ES4E_total",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "Counting all seven MAST ARM MOUNTINGS types (MAT, MAS, MAS-3A, MAS-4A, MAS-4B, MAS-4C, MAS-5A), how many signal sections are drawn in total?",
+   "a": "26",
+   "kind": "count",
+   "box": [
+    0.05,
+    0.2589,
+    0.975,
+    0.4773
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "3+3+3+4+4+4+5"
+  },
+  {
+   "id": "ES4E_arrowTypes",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "search",
+   "level": "L1",
+   "q": "How many of the mast arm mounting types include at least one arrow signal section?",
+   "a": "3",
+   "kind": "count",
+   "box": [
+    0.05,
+    0.2589,
+    0.975,
+    0.4773
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "MAS-4B, MAS-4C, MAS-5A"
+  },
+  {
+   "id": "ES4E_arrows",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "How many arrow signal sections are drawn in total across all MAST ARM MOUNTINGS?",
+   "a": "4",
+   "kind": "count",
+   "box": [
+    0.05,
+    0.2589,
+    0.975,
+    0.4773
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "1+1+2"
+  },
+  {
+   "id": "ES4E_detA",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "On TYPE MAS-5A, what location does the small circle marked SEE DETAIL A point to? A) the joint between the top signal section and the sections below it  B) the lower-left corner radius of the backplate  C) the end of the mast arm tenon  D) the 3\" Min clearance at the bottom of the backplate",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.7688,
+    0.2589,
+    0.975,
+    0.4773
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "ES4E_sv2",
+   "page": 114,
+   "plan": "RSP ES-4E",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In the SIDE VIEW of SV-2-TD, how many signal sections are visible?",
+   "a": "3",
+   "kind": "count",
+   "box": [
+    0.25,
+    0.6149,
+    0.475,
+    0.8414
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "T1A_700",
+   "page": 130,
+   "plan": "RSP T1A",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In ARRAY 'TU14M', how many modules hold 700 lbs of sand?",
+   "a": "5",
+   "kind": "count",
+   "box": [
+    0.1812,
+    0.2589,
+    0.625,
+    0.3641
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "T1A_total",
+   "page": 130,
+   "plan": "RSP T1A",
+   "type": "symbol_count",
+   "level": "L2",
+   "q": "In ARRAY 'TU14M', what is the total weight of sand in all modules, in pounds?",
+   "a": "15700",
+   "kind": "num",
+   "box": [
+    0.1812,
+    0.2589,
+    0.625,
+    0.3641
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "200+400+400+700+2(700+700+1400+2100+2100)"
+  },
+  {
+   "id": "T1A_first",
+   "page": 130,
+   "plan": "RSP T1A",
+   "type": "line_follow",
+   "level": "L2",
+   "q": "In ARRAY 'TU14M', how many pounds of sand are in the module closest to the TYPE R MARKER PANEL?",
+   "a": "200",
+   "kind": "num",
+   "box": [
+    0.1812,
+    0.2589,
+    0.625,
+    0.3641
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "T1A_single",
+   "page": 130,
+   "plan": "RSP T1A",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In ARRAY 'TU14M', how many modules are in the part of the array that is only one module wide?",
+   "a": "4",
+   "kind": "count",
+   "box": [
+    0.1812,
+    0.2589,
+    0.625,
+    0.3641
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S111_det4",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "DETAIL 4 shows the connection at which location of TYPICAL SECTION B-B? A) top-left corner  B) mid-height on the right side  C) bottom-right corner  D) bottom-left corner",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.0375,
+    0.1294,
+    0.2375,
+    0.5259
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S111_det5",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "DETAIL 5 shows the connection at which location of TYPICAL SECTION B-B? A) top-left corner  B) mid-height on the right side  C) bottom-right corner  D) bottom-left corner",
+   "a": "B",
+   "kind": "choice",
+   "box": [
+    0.0375,
+    0.1294,
+    0.2375,
+    0.5259
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S111_called",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "cross_view",
+   "level": "L1",
+   "q": "How many of the numbered details on this sheet are called out with a SEE DETAIL bubble in TYPICAL SECTION B-B?",
+   "a": "2",
+   "kind": "count",
+   "box": [
+    0.0375,
+    0.1294,
+    0.2375,
+    0.5259
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "details 4 and 5"
+  },
+  {
+   "id": "S111_60",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "search",
+   "level": "L2",
+   "q": "In which numbered detail do the wind braces meet at 60 degrees? Answer with the detail number.",
+   "a": "7",
+   "kind": "num",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S111_twodiag",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "search",
+   "level": "L2",
+   "q": "Which numbered detail shows two DIAGONAL members connecting to one VERTICAL? Answer with the detail number.",
+   "a": "2",
+   "kind": "num",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "S111_refs",
+   "page": 129,
+   "plan": "RSP S111",
+   "type": "cross_sheet",
+   "level": "L3",
+   "q": "List every other Caltrans Standard Plan sheet referenced anywhere on this sheet.",
+   "a": "S101, S102, S106, S107",
+   "kind": "list",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "P74_mgs",
+   "page": 126,
+   "plan": "RSP P74",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In the MGS drawing, how many guardrail posts (small dark squares along the rail) are drawn?",
+   "a": "12",
+   "kind": "count",
+   "box": [
+    0.0625,
+    0.1375,
+    0.3875,
+    0.2751
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "visual count on 2x zoom"
+  },
+  {
+   "id": "P74_cb",
+   "page": 126,
+   "plan": "RSP P74",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In the CONCRETE BARRIER drawing, how many diamond symbols are drawn along the barrier?",
+   "a": "7",
+   "kind": "count",
+   "box": [
+    0.425,
+    0.1375,
+    0.75,
+    0.2751
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "visual count on 2x zoom"
+  },
+  {
+   "id": "P74_less1",
+   "page": 126,
+   "plan": "RSP P74",
+   "type": "search",
+   "level": "L1",
+   "q": "In NARROW SIDE SLOPE, at how many locations is CH labelled LESS THAN 1'?",
+   "a": "2",
+   "kind": "count",
+   "box": [
+    0.625,
+    0.356,
+    0.9625,
+    0.5259
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "P74_refs",
+   "page": 126,
+   "plan": "RSP P74",
+   "type": "cross_sheet",
+   "level": "L3",
+   "q": "List every other Caltrans Standard Plan sheet referenced anywhere on this sheet.",
+   "a": "P75, P76",
+   "kind": "list",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "RS5_holes",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In DETAIL \"A\", how many perforation holes are drawn on the two visible outer faces of the sign post (above the anchor sleeve)?",
+   "a": "12",
+   "kind": "count",
+   "box": [
+    0.4,
+    0.1456,
+    0.6687,
+    0.4288
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "6 per face; 2 more seen inside the open top are not on the outer faces"
+  },
+  {
+   "id": "RS5_sleeve",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "In DETAIL \"A\", how many holes are actually drawn on the anchor sleeve (not how many the note requires)?",
+   "a": "2",
+   "kind": "count",
+   "box": [
+    0.4,
+    0.1456,
+    0.6687,
+    0.4288
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "note says 4 required, 2 visible"
+  },
+  {
+   "id": "RS5_detA",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "cross_view",
+   "level": "L3",
+   "q": "Where in the installation is the part shown in DETAIL \"A\" located? A) where the sign post enters the anchor sleeve at ground level  B) at the gravel at the bottom of the footing  C) where the sign panel is bolted to the post  D) at the drive rivet in the FASTENER view",
+   "a": "A",
+   "kind": "choice",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": "SEE DETAIL A circles in both anchor sleeve views"
+  },
+  {
+   "id": "RS5_area",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "line_follow",
+   "level": "L3",
+   "q": "In the table, what is the maximum sign area (square feet) for a 2 1/2\" x 2 1/2\" x 10 Ga post when the height to center of sign is 8'-0\"?",
+   "a": "14",
+   "kind": "num",
+   "box": [
+    0.0563,
+    0.3762,
+    0.4031,
+    0.4531
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "RS5_height",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "line_follow",
+   "level": "L3",
+   "q": "Using the table, for a 2\" x 2\" x 12 Ga post and a 9 square-foot sign, what is the greatest allowed height to center of sign?",
+   "a": "5'-0\"",
+   "kind": "ftin",
+   "box": [
+    0.0563,
+    0.3762,
+    0.4031,
+    0.4531
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "10.8 at 5'-0\", 8.9 at 6'-0\""
+  },
+  {
+   "id": "RS5_refs",
+   "page": 127,
+   "plan": "RSP RS5",
+   "type": "cross_sheet",
+   "level": "L3",
+   "q": "List every other Caltrans Standard Plan sheet referenced anywhere on this sheet.",
+   "a": "RS1, RS2",
+   "kind": "list",
+   "box": [],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "H5_riser",
+   "page": 125,
+   "plan": "RSP H5",
+   "type": "line_follow",
+   "level": "L2",
+   "q": "In SWING JOINT TYPE I, which fitting connects directly to the RISER? A) PL STREET ELL (T x T)  B) PL ELL (T x T)  C) PL NIPPLE  D) PL ADAPTER (S x T)",
+   "a": "B",
+   "kind": "choice",
+   "box": [
+    0.0688,
+    0.6149,
+    0.35,
+    0.8091
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "H5_supply",
+   "page": 125,
+   "plan": "RSP H5",
+   "type": "line_follow",
+   "level": "L2",
+   "q": "In SWING JOINT TYPE I, which fitting attaches directly to the SUPPLY LINE? A) PL STREET ELL (T x T)  B) PL NIPPLE  C) PL ELL (T x T)  D) RISER",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.0688,
+    0.6149,
+    0.35,
+    0.8091
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "H5_hose",
+   "page": 125,
+   "plan": "RSP H5",
+   "type": "line_follow",
+   "level": "L2",
+   "q": "In SWING JOINT TYPE II, which component lies between the PL ADAPTER (S x T) and the PL ELL (S x T)? A) FLEXIBLE HOSE  B) PL NIPPLE  C) PL STREET ELL  D) SUPPLY LINE",
+   "a": "A",
+   "kind": "choice",
+   "box": [
+    0.3625,
+    0.6149,
+    0.6625,
+    0.8091
+   ],
+   "mark": [],
+   "cf": {},
+   "note": ""
+  },
+  {
+   "id": "H5_street",
+   "page": 125,
+   "plan": "RSP H5",
+   "type": "symbol_count",
+   "level": "L1",
+   "q": "Across SWING JOINT TYPES I, II and III, how many PL street ell fittings are drawn in total?",
+   "a": "5",
+   "kind": "count",
+   "box": [
+    0.0688,
+    0.5583,
+    0.9,
+    0.8091
+   ],
+   "mark": [],
+   "cf": {},
+   "note": "I:2, II:1, III:2 (one plural label with two leaders)"
+  }
+ ]
+}
