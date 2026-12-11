@@ -405,16 +405,31 @@ def summary(rows):
     return t
 
 
-class OpenRouterRunner:
-    """Frontier models through OpenRouter (paid). Needs OPENROUTER_API_KEY."""
+class BudgetExceeded(RuntimeError):
+    pass
 
-    def __init__(self, model: str, api_key: str, max_side: int = 2000):
-        self.model, self.key, self.max_side = model, api_key, max_side
+
+class OpenRouterRunner:
+    """Frontier models through OpenRouter (paid). Needs OPENROUTER_API_KEY.
+
+    Reasoning models spend hidden tokens before the answer, so max_new_tokens is large and
+    reasoning effort is set explicitly. Every call adds OpenRouter's reported cost to
+    `spent`; the runner refuses new calls once `spent` reaches `budget_usd`."""
+
+    spent = 0.0          # shared by all runners in the session: one budget for the whole run
+
+    def __init__(self, model: str, api_key: str, budget_usd: float = 60.0, effort: str = "medium",
+                 max_new_tokens: int = 6000, log=print):
+        self.model, self.key, self.budget, self.effort = model, api_key, budget_usd, effort
+        self.max_new_tokens, self.log = max_new_tokens, log
         self.name = model.split("/")[-1]
 
-    def __call__(self, image, text, max_pixels=PIXELS["full"], max_new_tokens=64) -> str:
+    def __call__(self, image, text, max_pixels=PIXELS["full"], max_new_tokens=None) -> str:
         import base64
         import io
+        import time
+        if OpenRouterRunner.spent >= self.budget:
+            raise BudgetExceeded(f"spent ${OpenRouterRunner.spent:.2f} >= budget ${self.budget:.2f}")
         content = [{"type": "text", "text": text}]
         if image is not None:
             im = image.copy()
@@ -425,13 +440,53 @@ class OpenRouterRunner:
             im.save(buf, format="PNG")
             url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
             content.insert(0, {"type": "image_url", "image_url": {"url": url}})
-        body = {"model": self.model, "temperature": 0, "max_tokens": max_new_tokens,
+        body = {"model": self.model, "max_tokens": max(max_new_tokens or 0, self.max_new_tokens),
+                "reasoning": {"effort": self.effort}, "usage": {"include": True},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
-        req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
-                                     headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=180) as r:
-            out = json.loads(r.read())
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",
+                                             data=json.dumps(body).encode(),
+                                             headers={"Authorization": f"Bearer {self.key}",
+                                                      "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    out = json.loads(r.read())
+                break
+            except Exception as e:  # rate limits, provider hiccups
+                if attempt == 3:
+                    raise
+                self.log(f"  retry {attempt + 1}: {e}")
+                time.sleep(10 * (attempt + 1))
+        OpenRouterRunner.spent += float((out.get("usage") or {}).get("cost") or 0)
         return (out["choices"][0]["message"].get("content") or "").strip()
+
+
+def openrouter_models(vendors=("openai", "google", "anthropic", "qwen")):
+    """Vision-capable models on OpenRouter (free endpoint, no key), newest first, with $/1M prices."""
+    import pandas as pd
+    with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=60) as r:
+        data = json.loads(r.read())["data"]
+    rows = []
+    for m in data:
+        if m["id"].split("/")[0] not in vendors or "image" not in m.get("architecture", {}).get("input_modalities", []):
+            continue
+        p = m.get("pricing", {})
+        rows.append({"id": m["id"], "name": m.get("name"), "created": pd.to_datetime(m.get("created", 0), unit="s"),
+                     "in_per_M": float(p.get("prompt") or 0) * 1e6, "out_per_M": float(p.get("completion") or 0) * 1e6})
+    return pd.DataFrame(rows).sort_values("created", ascending=False).reset_index(drop=True)
+
+
+def pick_flagships(df, vendors=("openai", "google", "anthropic"),
+                   skip=("mini", "nano", "flash", "lite", "haiku", "image", "audio", "search", "deep", "codex", "preview-image")):
+    """Newest, most expensive non-small vision model per vendor (the 'best available' model)."""
+    out = []
+    for v in vendors:
+        small = df.id.map(lambda i: bool(set(re.split(r"[-/.:_]", i.lower())) & set(skip)))  # token match: "gemini" is not "mini"
+        d = df[df.id.str.startswith(v + "/") & ~small]
+        if len(d):
+            recent = d[d.created >= d.created.max() - __import__("pandas").Timedelta(days=60)]
+            out.append(recent.sort_values(["out_per_M", "created"], ascending=False).id.iloc[0])
+    return out
 
 
 def plot_summary(rows, title=""):

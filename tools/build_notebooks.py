@@ -796,12 +796,16 @@ Runs on CPU (slow, ~1 h per 2B model) or any GPU. Use a **separate** Colab runti
     code(SETUP),
     code(r"""#@title Models and conditions
 import torch
-MODELS = ["Qwen/Qwen3.5-2B", "Qwen/Qwen3-VL-2B-Instruct"]   # add "Qwen/Qwen3.5-9B", "Qwen/Qwen3-VL-8B-Instruct" on a GPU
+GPU = torch.cuda.is_available()
+# 2B models run on CPU too (~1 h each); the 8-9B models need a GPU (L4 24 GB is enough in bf16).
+MODELS = ["Qwen/Qwen3.5-2B", "Qwen/Qwen3-VL-2B-Instruct"] + (["Qwen/Qwen3.5-9B", "Qwen/Qwen3-VL-8B-Instruct"] if GPU else [])
 CONDS = ("full", "text", "crop", "cf", "hires", "ocr")
+RUN_OPEN = True
 RUN_FRONTIER = False       # paid: needs Colab secret OPENROUTER_API_KEY; ask before enabling
-FRONTIER = ["openai/gpt-5.2", "google/gemini-3-pro-preview", "anthropic/claude-sonnet-4.5"]
+FRONTIER = "auto"          # "auto" = newest flagship vision model of OpenAI, Google, Anthropic (printed below), or a list of ids
+BUDGET_USD = 60.0          # hard stop for all frontier calls together (OpenRouter-reported cost)
 OUT = f"{WORK}/diag"; os.makedirs(OUT, exist_ok=True)
-DEVICE_MAP = "auto" if torch.cuda.is_available() else "cpu"
+DEVICE_MAP = "auto" if GPU else "cpu"
 print(DEVICE_MAP, MODELS)"""),
     code(r"""#@title Sheets and questions
 import json, pandas as pd, pymupdf as fitz
@@ -822,19 +826,33 @@ for a, c in zip(ax, ["full", "crop", "cf"]):
     a.axis("off")
 print(it.q); plt.show()"""),
     code(r"""#@title Run the open models (resumable: rows already in diag/*.jsonl are skipped)
-for m in MODELS:
-    r = diag.HFRunner(m, device_map=DEVICE_MAP)
-    diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
-    diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
-    del r; torch.cuda.empty_cache() if torch.cuda.is_available() else None"""),
+if RUN_OPEN:
+    for m in MODELS:
+        r = diag.HFRunner(m, device_map=DEVICE_MAP)
+        diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+        diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
+        del r; torch.cuda.empty_cache() if GPU else None"""),
     code(r"""#@title (optional, paid) frontier models via OpenRouter
+# Listing models is free. Each frontier model costs roughly $5-20 for all questions (reasoning tokens dominate);
+# the runner stops at BUDGET_USD. Rows are saved as they come, so a rerun only pays for missing ones.
+or_models = diag.openrouter_models()
+FRONT = diag.pick_flagships(or_models) if FRONTIER == "auto" else FRONTIER
+display(or_models[or_models.id.isin(FRONT)])
 if RUN_FRONTIER:
     from google.colab import userdata
-    key = userdata.get("OPENROUTER_API_KEY")
-    for m in FRONTIER:
-        r = diag.OpenRouterRunner(m, key)
-        diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
-        diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")"""),
+    key = None
+    for name in ("OPENROUTER_API_KEY", "OPENROUTER", "OPENROUTER_KEY"):
+        try: key = key or userdata.get(name)
+        except Exception: pass
+    assert key, "add an OpenRouter key as a Colab secret (key icon) and give this notebook access"
+    try:
+        for m in FRONT:
+            r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD)
+            diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+            diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
+            print(f"after {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
+    except diag.BudgetExceeded as e:
+        print("stopped:", e)"""),
     md("""## Results
 Read the heatmap row by row. If `crop` and `ocr` stay red at L2/L3 while L0 is green, the model can *read* the
 sheet but cannot *bind* what it reads: that is the gap the render-based RL in notebooks 03-05 targets.
