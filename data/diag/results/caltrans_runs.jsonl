@@ -1,0 +1,315 @@
+{"model": "Qwen3.5-2B", "id": "A77T2_read", "cond": "full", "level": "L0", "pred": "25' PARABOLIC", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_read", "cond": "text", "level": "L0", "pred": "To answer this question accurately, I would need to see the actual image of the drawing. The text inside the red box is specific to that particular sheet and cannot be determined from the sheet name \"Caltrans RSP A77T2\" alone.\n\nHowever, based on standard Caltrans engineering drawing conventions for Sheet", "gold": "25' PARABOLIC", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_read", "cond": "crop", "level": "L0", "pred": "25' PARABOLIC FLARE, Typ", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_read", "cond": "hires", "level": "L0", "pred": "25' PARABOLIC\nFLARE, Typ", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_read", "cond": "ocr", "level": "L0", "pred": "25' PARABOLIC", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11201_read", "cond": "full", "level": "L0", "pred": "2'-6\"", "gold": "7'-0\" Min", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11201_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "7'-0\" Min", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11201_read", "cond": "crop", "level": "L0", "pred": "7'-0\" Min", "gold": "7'-0\" Min", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_read", "cond": "full", "level": "L0", "pred": "© 2024 California Department of Transportation All Rights Reserved", "gold": "1.5 \"H\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_read", "cond": "text", "level": "L0", "pred": "To answer this question accurately, I would need to see the actual image of the drawing. The text inside the red box is specific to that particular sheet and cannot be determined from the description provided.\n\nHowever, based on standard Caltrans (California Department of Transportation) engineering drawing conventions for Sheet RSP D85 (", "gold": "1.5 \"H\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_read", "cond": "crop", "level": "L0", "pred": "1.5 \"H\"", "gold": "1.5 \"H\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_read", "cond": "full", "level": "L0", "pred": "3'-6\"", "gold": "21'-8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "21'-8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_read", "cond": "crop", "level": "L0", "pred": "21'-8\"±", "gold": "21'-8\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_read", "cond": "full", "level": "L0", "pred": "2'-6\"", "gold": "1'-4\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "1'-4\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_read", "cond": "crop", "level": "L0", "pred": "1'-4\"", "gold": "1'-4\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_read", "cond": "full", "level": "L0", "pred": "96\"-0\"", "gold": "96'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "96'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_read", "cond": "crop", "level": "L0", "pred": "96'-0\"", "gold": "96'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_type", "cond": "full", "level": "L2", "pred": "B", "gold": "C", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_type", "cond": "text", "level": "L2", "pred": "B", "gold": "C", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_type", "cond": "crop", "level": "L2", "pred": "A", "gold": "C", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_spacing", "cond": "full", "level": "L2", "pred": "2'-0\"", "gold": "24'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_spacing", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "24'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_spacing", "cond": "crop", "level": "L2", "pred": "24'-0\"", "gold": "24'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_spacing", "cond": "cf", "level": "L2", "pred": "2'-0\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25_type", "cond": "full", "level": "L2", "pred": "B", "gold": "B", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_25_type", "cond": "text", "level": "L2", "pred": "B", "gold": "B", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_25_type", "cond": "crop", "level": "L2", "pred": "B", "gold": "B", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_32_type", "cond": "full", "level": "L2", "pred": "B", "gold": "A", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_32_type", "cond": "text", "level": "L2", "pred": "B", "gold": "A", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_32_type", "cond": "crop", "level": "L2", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_deleted", "cond": "full", "level": "L1", "pred": "DETAIL 30, DETAIL 33", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_deleted", "cond": "text", "level": "L1", "pred": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 1", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_deleted", "cond": "crop", "level": "L1", "pred": "DETAIL 30, DETAIL 33", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_sections", "cond": "full", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_sections", "cond": "text", "level": "L1", "pred": "0", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_lapA", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "24\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_lapA", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "24\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_lapA", "cond": "crop", "level": "L2", "pred": "24\"", "gold": "24\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_lapA", "cond": "cf", "level": "L2", "pred": "2'-6\"", "gold": "30\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_detE", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "2'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_detE", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "2'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_detE", "cond": "crop", "level": "L3", "pred": "2'-0\"", "gold": "2'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_detE", "cond": "cf", "level": "L3", "pred": "2'-6\"", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_34_14", "cond": "full", "level": "L3", "pred": "H4 @ 12, TOTAL 5", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_34_14", "cond": "text", "level": "L3", "pred": "1000", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_34_14", "cond": "crop", "level": "L3", "pred": "#4 @ 12", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_14_16", "cond": "full", "level": "L3", "pred": "#4 @ 12", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_14_16", "cond": "text", "level": "L3", "pred": "1/4:1:16", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_14_16", "cond": "crop", "level": "L3", "pred": "#4 @ 12", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_14_16", "cond": "cf", "level": "L3", "pred": "#4 @ 12", "gold": "#6 @ 9", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dculv", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dculv", "cond": "text", "level": "L3", "pred": "2'-0\"", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dculv", "cond": "crop", "level": "L3", "pred": "11 1/2\"", "gold": "11 1/2\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dcut", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dcut", "cond": "text", "level": "L3", "pred": "2'-0\"", "gold": "8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dcut", "cond": "crop", "level": "L3", "pred": "1'-0\"", "gold": "8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_k8", "cond": "full", "level": "L3", "pred": "8", "gold": "8", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_k8", "cond": "text", "level": "L3", "pred": "10", "gold": "8", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_k8", "cond": "crop", "level": "L3", "pred": "8", "gold": "8", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_k8", "cond": "cf", "level": "L3", "pred": "8", "gold": "11", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_L12", "cond": "full", "level": "L3", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_L12", "cond": "text", "level": "L3", "pred": "12", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_L12", "cond": "crop", "level": "L3", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_k9_rule", "cond": "full", "level": "L3", "pred": "9", "gold": "7", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_k9_rule", "cond": "text", "level": "L3", "pred": "10", "gold": "7", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_k9_rule", "cond": "crop", "level": "L3", "pred": "5", "gold": "7", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_C3min", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "3'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_C3min", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "3'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_C3min", "cond": "crop", "level": "L2", "pred": "3'-6\"", "gold": "3'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_C3min", "cond": "cf", "level": "L2", "pred": "2'-6\"", "gold": "4'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_cases", "cond": "full", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_cases", "cond": "text", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_cases", "cond": "crop", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_case2", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "40'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_case2", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "40'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_case2", "cond": "crop", "level": "L2", "pred": "40'-0\"", "gold": "40'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_case2", "cond": "cf", "level": "L2", "pred": "2'-6\"", "gold": "25'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_cidh", "cond": "full", "level": "L3", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_cidh", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "10'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_cidh", "cond": "crop", "level": "L3", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_cidh", "cond": "cf", "level": "L3", "pred": "12'-0\"", "gold": "12'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_G25", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "22'-8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_G25", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "22'-8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_G25", "cond": "crop", "level": "L3", "pred": "22'-8\"±", "gold": "22'-8\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_G25", "cond": "cf", "level": "L3", "pred": "2'-6\"", "gold": "24'-2\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_H20", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "17'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_H20", "cond": "text", "level": "L3", "pred": "2'-0\"", "gold": "17'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_H20", "cond": "crop", "level": "L3", "pred": "17'-6\"", "gold": "17'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_N10", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "3'-3\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_N10", "cond": "text", "level": "L3", "pred": "1'-0\"", "gold": "3'-3\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_N10", "cond": "crop", "level": "L3", "pred": "3'-3\"±", "gold": "3'-3\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_default", "cond": "full", "level": "L3", "pred": "2'-6\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_default", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_default", "cond": "crop", "level": "L3", "pred": "15'-0\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_sections", "cond": "full", "level": "L1", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_sections", "cond": "text", "level": "L1", "pred": "1", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_detA", "cond": "full", "level": "L2", "pred": "BASE PLATE", "gold": "SIGNAL MAST ARM CONNECTION", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_detA", "cond": "text", "level": "L2", "pred": "DETAILED VIEW OF THE BRIDGE DECK", "gold": "SIGNAL MAST ARM CONNECTION", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_detA", "cond": "crop", "level": "L2", "pred": "SIGNAL MAST ARM CONNECTION", "gold": "SIGNAL MAST ARM CONNECTION", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_postsp", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "10'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_postsp", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "10'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_postsp", "cond": "crop", "level": "L2", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_postsp", "cond": "cf", "level": "L2", "pred": "2'-6\"", "gold": "12'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_anchor", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "10\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_anchor", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "10\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_anchor", "cond": "crop", "level": "L2", "pred": "10\"", "gold": "10\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_anchor", "cond": "cf", "level": "L2", "pred": "2'-6\"", "gold": "12\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_st75b", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_st75b", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_st75b", "cond": "crop", "level": "L2", "pred": "2'-6\" Min", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_cutC", "cond": "full", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_cutC", "cond": "text", "level": "L3", "pred": "B", "gold": "A", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_cutC", "cond": "crop", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_sections", "cond": "full", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_sections", "cond": "text", "level": "L1", "pred": "0", "gold": "2", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_sections", "cond": "full", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_sections", "cond": "text", "level": "L1", "pred": "0", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_sections", "cond": "crop", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_plateB", "cond": "full", "level": "L2", "pred": "7\"", "gold": "7\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_plateB", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "7\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_plateB", "cond": "crop", "level": "L2", "pred": "7\"", "gold": "7\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_plateB", "cond": "cf", "level": "L2", "pred": "1 5/8\"", "gold": "9\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_pay", "cond": "full", "level": "L2", "pred": "50'-0\"", "gold": "50'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_pay", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "50'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_pay", "cond": "crop", "level": "L2", "pred": "50'-0\"", "gold": "50'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_pay", "cond": "cf", "level": "L2", "pred": "60'-0\"", "gold": "60'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_angle", "cond": "full", "level": "L2", "pred": "10", "gold": "30", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_angle", "cond": "text", "level": "L2", "pred": "135", "gold": "30", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_angle", "cond": "crop", "level": "L2", "pred": "30", "gold": "30", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_cutA", "cond": "full", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_cutA", "cond": "text", "level": "L3", "pred": "C", "gold": "A", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_cutA", "cond": "crop", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11201_read", "cond": "hires", "level": "L0", "pred": "7'-0\" Min", "gold": "7'-0\" Min", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_read", "cond": "hires", "level": "L0", "pred": "© 2024 California Department of Transportation All Rights Reserved", "gold": "1.5 \"H\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_read", "cond": "hires", "level": "L0", "pred": "21'-8\"±", "gold": "21'-8\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_read", "cond": "hires", "level": "L0", "pred": "2'-6\"", "gold": "1'-4\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_read", "cond": "hires", "level": "L0", "pred": "96'-0\"", "gold": "96'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_type", "cond": "hires", "level": "L2", "pred": "B", "gold": "C", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25A_spacing", "cond": "hires", "level": "L2", "pred": "2'-0\"", "gold": "24'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A20B_25_type", "cond": "hires", "level": "L2", "pred": "B", "gold": "B", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_32_type", "cond": "hires", "level": "L2", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A20B_deleted", "cond": "hires", "level": "L1", "pred": "DETAIL 30, DETAIL 33", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_sections", "cond": "hires", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_lapA", "cond": "hires", "level": "L2", "pred": "24\" LAP", "gold": "24\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D86B_detE", "cond": "hires", "level": "L3", "pred": "2'-6\"", "gold": "2'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_34_14", "cond": "hires", "level": "L3", "pred": "#4 @ 12", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_14_16", "cond": "hires", "level": "L3", "pred": "#4 @ 12", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dculv", "cond": "hires", "level": "L3", "pred": "18'", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D86B_tab_Dcut", "cond": "hires", "level": "L3", "pred": "8\"", "gold": "8\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_k8", "cond": "hires", "level": "L3", "pred": "8", "gold": "8", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_L12", "cond": "hires", "level": "L3", "pred": "4", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_k9_rule", "cond": "hires", "level": "L3", "pred": "4", "gold": "7", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_C3min", "cond": "hires", "level": "L2", "pred": "2'-6\"", "gold": "3'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "D85_cases", "cond": "hires", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3.5-2B", "id": "D85_case2", "cond": "hires", "level": "L2", "pred": "2'-0\"", "gold": "40'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_cidh", "cond": "hires", "level": "L3", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "ES7C_G25", "cond": "hires", "level": "L3", "pred": "2'-8\"", "gold": "22'-8\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_H20", "cond": "hires", "level": "L3", "pred": "2'-6\"", "gold": "17'-6\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_N10", "cond": "hires", "level": "L3", "pred": "2'-6\"", "gold": "3'-3\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_default", "cond": "hires", "level": "L3", "pred": "2'-6\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_sections", "cond": "hires", "level": "L1", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3.5-2B", "id": "ES7C_detA", "cond": "hires", "level": "L2", "pred": "ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 1 SIGNAL MAST ARM LOADING, WIND VELOCITY = 100 MPH AND SIGNAL MAST ARM LENGTHS 15' TO 30')", "gold": "SIGNAL MAST ARM CONNECTION", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_postsp", "cond": "hires", "level": "L2", "pred": "10'-0\" Max, Typ", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_anchor", "cond": "hires", "level": "L2", "pred": "7\"", "gold": "10\"", "ok": false}
+{"model": "Qwen3.5-2B", "id": "B11_st75b", "cond": "hires", "level": "L2", "pred": "2'-6\"", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_cutC", "cond": "hires", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11_sections", "cond": "hires", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_sections", "cond": "hires", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3.5-2B", "id": "A77T2_plateB", "cond": "hires", "level": "L2", "pred": "7\"", "gold": "7\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_pay", "cond": "hires", "level": "L2", "pred": "50'-0\"", "gold": "50'-0\"", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_angle", "cond": "hires", "level": "L2", "pred": "30", "gold": "30", "ok": true}
+{"model": "Qwen3.5-2B", "id": "A77T2_cutA", "cond": "hires", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3.5-2B", "id": "B11201_read", "cond": "ocr", "level": "L0", "pred": "2'-6\"", "gold": "7'-0\" Min", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_read", "cond": "full", "level": "L0", "pred": "25' PARABOLIC", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_read", "cond": "text", "level": "L0", "pred": "Caltrans RSP A77T2", "gold": "25' PARABOLIC", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_read", "cond": "crop", "level": "L0", "pred": "25' PARABOLIC\nFLARE, Typ", "gold": "25' PARABOLIC", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11201_read", "cond": "full", "level": "L0", "pred": "7'-0\" Min", "gold": "7'-0\" Min", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11201_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "7'-0\" Min", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11201_read", "cond": "crop", "level": "L0", "pred": "7'-0\" Min", "gold": "7'-0\" Min", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_read", "cond": "full", "level": "L0", "pred": "TYPE E STEPPED WINGWALL (MULTIPLE BOX CULVERT)", "gold": "1.5 \"H\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_read", "cond": "text", "level": "L0", "pred": "Caltrans RSP D85", "gold": "1.5 \"H\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_read", "cond": "crop", "level": "L0", "pred": "1.5 \"H\" Max", "gold": "1.5 \"H\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_read", "cond": "full", "level": "L0", "pred": "15'-0\"", "gold": "21'-8\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "21'-8\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_read", "cond": "crop", "level": "L0", "pred": "21'-8\"±", "gold": "21'-8\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_read", "cond": "full", "level": "L0", "pred": "11'-4\" OR Max \"H\" > 10\"", "gold": "1'-4\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "1'-4\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_read", "cond": "crop", "level": "L0", "pred": "1'-4\" FOR Max \"H\" ≤ 10' 2'-0\" FOR Max \"H\" > 10'", "gold": "1'-4\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_read", "cond": "full", "level": "L0", "pred": "36'-0\"", "gold": "96'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_read", "cond": "text", "level": "L0", "pred": "2'-6\"", "gold": "96'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_read", "cond": "crop", "level": "L0", "pred": "96'-0\"", "gold": "96'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_type", "cond": "full", "level": "L2", "pred": "C) Type RY", "gold": "C", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_type", "cond": "text", "level": "L2", "pred": "C) Type RY", "gold": "C", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_type", "cond": "crop", "level": "L2", "pred": "C", "gold": "C", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_spacing", "cond": "full", "level": "L2", "pred": "24'-0\"", "gold": "24'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_spacing", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "24'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_spacing", "cond": "crop", "level": "L2", "pred": "24'-0\"", "gold": "24'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25A_spacing", "cond": "cf", "level": "L2", "pred": "30'-0\"", "gold": "30'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25_type", "cond": "full", "level": "L2", "pred": "A", "gold": "B", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25_type", "cond": "text", "level": "L2", "pred": "C) Type RY", "gold": "B", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_25_type", "cond": "crop", "level": "L2", "pred": "B", "gold": "B", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_32_type", "cond": "full", "level": "L2", "pred": "C", "gold": "A", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_32_type", "cond": "text", "level": "L2", "pred": "C) Type RY", "gold": "A", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_32_type", "cond": "crop", "level": "L2", "pred": "C", "gold": "A", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_deleted", "cond": "full", "level": "L1", "pred": "DETAIL 30, DETAIL 33", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_deleted", "cond": "text", "level": "L1", "pred": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 3", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A20B_deleted", "cond": "crop", "level": "L1", "pred": "DETAIL 27A, DETAIL 27B, DETAIL 33", "gold": "27A,30,33", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_sections", "cond": "full", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_sections", "cond": "text", "level": "L1", "pred": "2", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_lapA", "cond": "full", "level": "L2", "pred": "2'-6\"", "gold": "24\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_lapA", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "24\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_lapA", "cond": "crop", "level": "L2", "pred": "24\" LAP", "gold": "24\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_lapA", "cond": "cf", "level": "L2", "pred": "12\"", "gold": "30\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_detE", "cond": "full", "level": "L3", "pred": "12'-0\"", "gold": "2'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_detE", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "2'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_detE", "cond": "crop", "level": "L3", "pred": "2'-0\"", "gold": "2'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_detE", "cond": "cf", "level": "L3", "pred": "15'-2\"", "gold": "2'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_34_14", "cond": "full", "level": "L3", "pred": "44 8 12", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_34_14", "cond": "text", "level": "L3", "pred": "FRONT FACE REINFORCEMENT: 1/2\" @ 12\" OC", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_34_14", "cond": "crop", "level": "L3", "pred": "#4 @ 12", "gold": "#4 @ 8", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_14_16", "cond": "full", "level": "L3", "pred": "8\" OR LESS", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_14_16", "cond": "text", "level": "L3", "pred": "FRONT FACE REINFORCEMENT: 1/4:1, H = 16' = 16' (16 feet)", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_14_16", "cond": "crop", "level": "L3", "pred": "#4 @ 12", "gold": "#6 @ 6", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_14_16", "cond": "cf", "level": "L3", "pred": "44 8 12", "gold": "#6 @ 9", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dculv", "cond": "full", "level": "L3", "pred": "6'1/2\"", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dculv", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dculv", "cond": "crop", "level": "L3", "pred": "11'-1/2\"", "gold": "11 1/2\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dcut", "cond": "full", "level": "L3", "pred": "6'1/2\"", "gold": "8\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dcut", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "8\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D86B_tab_Dcut", "cond": "crop", "level": "L3", "pred": "8\"", "gold": "8\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k8", "cond": "full", "level": "L3", "pred": "12", "gold": "8", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k8", "cond": "text", "level": "L3", "pred": "24", "gold": "8", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k8", "cond": "crop", "level": "L3", "pred": "@ 8", "gold": "8", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k8", "cond": "cf", "level": "L3", "pred": "12", "gold": "11", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_L12", "cond": "full", "level": "L3", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_L12", "cond": "text", "level": "L3", "pred": "4", "gold": "3", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_L12", "cond": "crop", "level": "L3", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k9_rule", "cond": "full", "level": "L3", "pred": "12", "gold": "7", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k9_rule", "cond": "text", "level": "L3", "pred": "12", "gold": "7", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_k9_rule", "cond": "crop", "level": "L3", "pred": "12", "gold": "7", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_C3min", "cond": "full", "level": "L2", "pred": "3'-6\"", "gold": "3'-6\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_C3min", "cond": "text", "level": "L2", "pred": "0'-0\"", "gold": "3'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_C3min", "cond": "crop", "level": "L2", "pred": "3'-6\"", "gold": "3'-6\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_C3min", "cond": "cf", "level": "L2", "pred": "3'-0\"", "gold": "4'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_cases", "cond": "full", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_cases", "cond": "text", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_cases", "cond": "crop", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_case2", "cond": "full", "level": "L2", "pred": "1'-10\"", "gold": "40'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_case2", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "40'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_case2", "cond": "crop", "level": "L2", "pred": "40'-0\"", "gold": "40'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "D85_case2", "cond": "cf", "level": "L2", "pred": "1'-10\"", "gold": "25'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_cidh", "cond": "full", "level": "L3", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_cidh", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "10'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_cidh", "cond": "crop", "level": "L3", "pred": "10'-0\"", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_cidh", "cond": "cf", "level": "L3", "pred": "3'-0\"", "gold": "12'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_G25", "cond": "full", "level": "L3", "pred": "22'-8\"", "gold": "22'-8\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_G25", "cond": "text", "level": "L3", "pred": "2'-0\"", "gold": "22'-8\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_G25", "cond": "crop", "level": "L3", "pred": "22'-8\"±", "gold": "22'-8\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_G25", "cond": "cf", "level": "L3", "pred": "25'-0\"", "gold": "24'-2\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_H20", "cond": "full", "level": "L3", "pred": "21'-8\"", "gold": "17'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_H20", "cond": "text", "level": "L3", "pred": "2'-0\"", "gold": "17'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_H20", "cond": "crop", "level": "L3", "pred": "17'-6\"", "gold": "17'-6\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_N10", "cond": "full", "level": "L3", "pred": "3'-0\"", "gold": "3'-3\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_N10", "cond": "text", "level": "L3", "pred": "10'-0\"", "gold": "3'-3\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_N10", "cond": "crop", "level": "L3", "pred": "3'-3\"±", "gold": "3'-3\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_default", "cond": "full", "level": "L3", "pred": "30'-0\"", "gold": "30'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_default", "cond": "text", "level": "L3", "pred": "2'-6\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_default", "cond": "crop", "level": "L3", "pred": "25'-0\", 30'-0\"", "gold": "30'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_sections", "cond": "full", "level": "L1", "pred": "3", "gold": "3", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_sections", "cond": "text", "level": "L1", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "3", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_detA", "cond": "full", "level": "L2", "pred": "ELECTRICAL SYSTEMS (SIGNAL AND LIGHTING STANDARD, CASE 1 SIGNAL MAST ARM LOADING, WIND VELOCITY = 100 MPH AND SIGNAL MAST LENGTHS 15' TO 30')", "gold": "SIGNAL MAST ARM CONNECTION", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_detA", "cond": "text", "level": "L2", "pred": "DETAIL A", "gold": "SIGNAL MAST ARM CONNECTION", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "ES7C_detA", "cond": "crop", "level": "L2", "pred": "SIGNAL MAST ARM CONNECTION", "gold": "SIGNAL MAST ARM CONNECTION", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_postsp", "cond": "full", "level": "L2", "pred": "10'-0\" Max, Typ", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_postsp", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "10'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_postsp", "cond": "crop", "level": "L2", "pred": "10'-0\" Max, Typ", "gold": "10'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_postsp", "cond": "cf", "level": "L2", "pred": "12'-0\" Max", "gold": "12'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_anchor", "cond": "full", "level": "L2", "pred": "10'-0\"", "gold": "10\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_anchor", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "10\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_anchor", "cond": "crop", "level": "L2", "pred": "10\"", "gold": "10\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_anchor", "cond": "cf", "level": "L2", "pred": "12'-0\"", "gold": "12\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_st75b", "cond": "full", "level": "L2", "pred": "3'-0\" Min", "gold": "2'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_st75b", "cond": "text", "level": "L2", "pred": "2'-0\"", "gold": "2'-6\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_st75b", "cond": "crop", "level": "L2", "pred": "2'-6\" Min", "gold": "2'-6\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_cutC", "cond": "full", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_cutC", "cond": "text", "level": "L3", "pred": "C) the posts on the bridge deck", "gold": "A", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_cutC", "cond": "crop", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_sections", "cond": "full", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_sections", "cond": "text", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "B11_sections", "cond": "crop", "level": "L1", "pred": "2", "gold": "2", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_sections", "cond": "full", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_sections", "cond": "text", "level": "L1", "pred": "2", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_sections", "cond": "crop", "level": "L1", "pred": "3", "gold": "4", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_plateB", "cond": "full", "level": "L2", "pred": "1.56\"", "gold": "7\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_plateB", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "7\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_plateB", "cond": "crop", "level": "L2", "pred": "7\"", "gold": "7\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_plateB", "cond": "cf", "level": "L2", "pred": "1.56\"", "gold": "9\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_pay", "cond": "full", "level": "L2", "pred": "50'-0\"", "gold": "50'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_pay", "cond": "text", "level": "L2", "pred": "2'-6\"", "gold": "50'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_pay", "cond": "crop", "level": "L2", "pred": "50'-0\" PAY LIMIT", "gold": "50'-0\"", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_pay", "cond": "cf", "level": "L2", "pred": "90'-0\"", "gold": "60'-0\"", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_angle", "cond": "full", "level": "L2", "pred": "151", "gold": "30", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_angle", "cond": "text", "level": "L2", "pred": "90", "gold": "30", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_angle", "cond": "crop", "level": "L2", "pred": "30", "gold": "30", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_cutA", "cond": "full", "level": "L3", "pred": "A", "gold": "A", "ok": true}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_cutA", "cond": "text", "level": "L3", "pred": "C) at the W6x15x8' anchor post", "gold": "A", "ok": false}
+{"model": "Qwen3-VL-2B-Instruct", "id": "A77T2_cutA", "cond": "crop", "level": "L3", "pred": "A) near the start of the 25' parabolic flare", "gold": "A", "ok": true}

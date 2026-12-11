@@ -12,3 +12,4 @@ torchao>=0.13        # 8-bit AdamW with bf16 stochastic rounding (TRAIN_MODE=ful
 datasets>=3.0        # MME forgetting check
 shapely>=2.0        # qagen: geometry (07_qagen_demo)
 ifcopenshell        # qagen: public IFC models (07_qagen_demo)
+gradio>=5          # workbench GUI (python -m d2u.workbench)

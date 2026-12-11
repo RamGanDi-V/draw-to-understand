@@ -28,6 +28,12 @@ RL simply better?), evaluated zero-shot on drawing QA, including real ADA and BC
 Extensions: `grpo_render_real` (adds unlabelled real ADA figures to the RL pool, QA figures held out) and
 `grpo_render_dimcons` (ablation with a light dimension-consistency term).
 
+## Workbench GUI
+
+`python -m d2u.workbench` opens a local web app with five tabs: drawing difficulty studio (render + rule QA +
+counterfactual edits), model diagnostics, training run viewer, error gallery with labels, compliance demo (planned).
+Windows: `tools/workbench_windows.bat`; Colab: `notebooks/08_workbench.ipynb`. Details: [docs/workbench.md](docs/workbench.md).
+
 ## Notebooks
 
 Either run `00_run_all` top to bottom, or run 01–05 in order (same code, more explanation and plots).
