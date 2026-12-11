@@ -117,12 +117,12 @@ def part2(runs, data, code, model_id, dtype, train_mode):
             it = items.get(r["q"], {})
             r["qid"] = it.get("id"); r["image_required"] = it.get("image_required", True)
     print("\n## ADA QA v2 (balanced), strict format\n")
-    print("| model | ALL | numeric | choice | yes/no | image_required | McNemar vs base (ALL) |")
+    print("| model | ALL | numeric | choice | yes/no | CORE (image_required) | McNemar vs base (ALL) |")
     print("|---|---|---|---|---|---|---|")
     for n, rows in R.items():
         cells = [f"{acc(rows)[0]:.3f} (n={len(rows)})"]
         for pick in (lambda r: r["kind"] in NUMERIC, lambda r: r["kind"] == "choice", lambda r: r["kind"] == "yesno",
-                     lambda r: r["image_required"]):
+                     lambda r: r["image_required"]):  # CORE = ada_qa_v2_core.json
             a, k = acc(rows, "correct", pick)
             cells.append(f"{a:.3f} (n={k})")
         mc = ""
