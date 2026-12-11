@@ -210,11 +210,13 @@ def run(runner, doc, items, conds=REMEDIES, out_path=None, log=print):
 
 # ---------------------------------------------------------------- multi-image runners
 class OpenRouterMulti(diag.OpenRouterRunner):
-    """diag.OpenRouterRunner with a list of images per request."""
+    """diag.OpenRouterRunner with a list of images per request; the budget is per model (SPENT)."""
+
+    SPENT = {}
 
     def __call__(self, images, text, max_pixels=diag.MOSAIC_PIXELS, max_new_tokens=None) -> str:
-        if diag.OpenRouterRunner.spent >= self.budget:
-            raise diag.BudgetExceeded(f"spent ${diag.OpenRouterRunner.spent:.2f} >= budget ${self.budget:.2f}")
+        if self.SPENT.get(self.model, 0.0) >= self.budget:
+            raise diag.BudgetExceeded(f"{self.model} spent ${self.SPENT[self.model]:.2f} >= budget ${self.budget:.2f}")
         images = [] if images is None else (images if isinstance(images, list) else [images])
         content = []
         for im in images:
@@ -241,7 +243,9 @@ class OpenRouterMulti(diag.OpenRouterRunner):
                     raise RuntimeError(f"{self.model}: {e} {detail}") from e
                 self.log(f"  retry {attempt + 1}: {e} {detail}")
                 time.sleep(10 * (attempt + 1))
-        diag.OpenRouterRunner.spent += float((out.get("usage") or {}).get("cost") or 0)
+        cost = float((out.get("usage") or {}).get("cost") or 0)
+        diag.OpenRouterRunner.spent += cost
+        OpenRouterMulti.SPENT[self.model] = OpenRouterMulti.SPENT.get(self.model, 0.0) + cost
         return (out["choices"][0]["message"].get("content") or "").strip()
 
 

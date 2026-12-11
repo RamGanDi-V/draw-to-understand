@@ -86,16 +86,16 @@ def job(model, cond, it):
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         STATS["rows"] += 1
         STATS["ok"] += int(row["ok"])
-    log(f"{r.name[:14]:14s} {it.id:22s} {cond:4s} ok={int(row['ok'])} pred={row['pred'][:40]!r} gold={row['gold']!r} ${diag.OpenRouterRunner.spent:.2f}")
+    log(f"{r.name[:14]:14s} {it.id:22s} {cond:4s} ok={int(row['ok'])} pred={row['pred'][:40]!r} gold={row['gold']!r} ${remedy.OpenRouterMulti.SPENT.get(model, 0):.2f}")
 
 
 POOL = ThreadPoolExecutor(WORKERS)
-FUTS = [POOL.submit(job, m, c, it) for c in CONDS for m in FRONTIER for it in ITEMS]
+FUTS = [POOL.submit(job, m, c, it) for c in CONDS for it in ITEMS for m in FRONTIER]
 
 
 def status():
     done = sum(f.done() for f in FUTS)
-    print(f"{done}/{len(FUTS)} tasks, rows {STATS['rows']}, errors {STATS['err']}, spent ${diag.OpenRouterRunner.spent:.2f}")
+    print(f"{done}/{len(FUTS)} tasks, rows {STATS['rows']}, errors {STATS['err']}, spent {dict((k, round(v, 2)) for k, v in remedy.OpenRouterMulti.SPENT.items())}")
 
 
 status()
