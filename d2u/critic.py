@@ -245,10 +245,12 @@ def corrupt(d: Drawing, kind: str, level, rng: random.Random):
     raise ValueError(kind)
 
 
-def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bool = True):
+def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bool = True, n_options: int | None = None):
     """sample: a record from synth/synth_hard (needs 'svg', 'image').
     Returns dict(image, svg, answer, kind, level) or None if not applicable.
-    The image is the original drawing; only the SVG is corrupted."""
+    The image is the original drawing; only the SVG is corrupted.
+    n_options: if set (no-`none` mode), the prompt names n candidate ids, one of them the answer
+    (difficulty knob: chance 1/n instead of 1/#elements)."""
     rng = random.Random(seed)
     d = parse(sample["svg"], strict=False)
     # unnamed shapes/dims get temporary ids so the answer can always be an id
@@ -269,8 +271,15 @@ def make_item(sample: dict, kind: str, level=None, seed: int = 0, allow_none: bo
     if ans != "none":
         ans = new[ans]
     svg = to_svg(d)
+    prompt = (PROMPT if allow_none else PROMPT_ONE)
+    options = None
+    if n_options and ans != "none":
+        others = sorted(ids_in(svg) - {ans})
+        options = sorted(rng.sample(others, min(n_options - 1, len(others))) + [ans], key=lambda x: (x[0], int(x[1:])))
+        prompt = prompt.replace("Reply with only the id of the wrong element.",
+                                "The wrong element is one of: " + ", ".join(options) + ". Reply with only its id.")
     return dict(id=f"{sample['id']}-{kind}-{level}-{seed}", image=sample["image"], svg=svg,
-                prompt=(PROMPT if allow_none else PROMPT_ONE) + svg, answer=ans, kind=kind, level=level, family=sample.get("family"))
+                prompt=prompt + svg, answer=ans, kind=kind, level=level, family=sample.get("family"), options=options)
 
 
 def answer_of(text: str):
@@ -283,8 +292,11 @@ def answer_of(text: str):
     return m[-1] if len(m) == 1 or (m and len(set(m)) == 1) else None
 
 
-def critic_reward(text: str, item: dict, svg_ids: set | None = None):
-    """1 exact, 0.05 valid-but-wrong, 0 format error / unknown id."""
+def critic_reward(text: str, item: dict, svg_ids: set | None = None, strict: bool = False):
+    """1 exact, 0.05 valid-but-wrong, 0 format error / unknown id.
+    strict: the reply must be the bare id (prose that merely mentions an id gets 0)."""
+    if strict and not re.fullmatch(r"\s*[`'\"]?(none|[ek]\d+)[`'\".]?\s*", text.lower()):
+        return 0.0
     a = answer_of(text)
     if a is None:
         return 0.0

@@ -128,6 +128,8 @@ class GRPOConfig:
     seed: int = 0
     # task="critic" (find-the-error, d2u/critic.py): {kind: weight} or {kind: (weight, [levels])}
     critic_mix: dict | None = None
+    critic_options: int | None = None   # name n candidate ids in the prompt (None = any element)
+    critic_strict: bool = False         # reward only a bare id (no prose)
 
 
 def _qa_reward(rec_qa, completion):
@@ -152,7 +154,7 @@ def _val_render(model, proc, recs, max_new_tokens, weights):
     return {f"val/{k}": float(np.mean(v)) for k, v in out.items()}
 
 
-def _critic_pick(rec, mix, rng):
+def _critic_pick(rec, mix, rng, n_options=None):
     """Draw one find-the-error item for a training record (kinds that do not apply are redrawn)."""
     from . import critic
     kinds = list(mix)
@@ -163,7 +165,7 @@ def _critic_pick(rec, mix, rng):
         if isinstance(mix[k], (tuple, list)) and mix[k][1]:
             lv = rng.choice(list(mix[k][1]))
         it = critic.make_item({"svg": rec["svg"], "id": rec.get("id", "?"), "image": None}, k, lv, seed=rng.randrange(1 << 30),
-                              allow_none="none" in mix)
+                              allow_none="none" in mix, n_options=n_options)
         if it is not None:
             return it
     raise RuntimeError("no critic item could be made")
@@ -217,7 +219,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             val_fixed = []
             pool = [r for r in val_recs if r.get("svg")]
             for i in range(max(cfg.eval_n, 48)):
-                it = _critic_pick(pool[i % len(pool)], mix, vr)
+                it = _critic_pick(pool[i % len(pool)], mix, vr, cfg.critic_options)
                 it["_img"] = _img(pool[i % len(pool)])
                 val_fixed.append(it)
 
@@ -243,7 +245,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             if task == "svg":
                 prompt, qa = vlm.SVG_PROMPT, None
             elif task == "critic":
-                qa = _critic_pick(rec, mix, rng)
+                qa = _critic_pick(rec, mix, rng, cfg.critic_options)
                 prompt = qa["prompt"]
             else:
                 qa = rng.choice(rec["qa"])
@@ -271,7 +273,7 @@ def grpo(model, proc, train_recs, cfg: GRPOConfig, logger: RunLogger, task="svg"
             elif task == "critic":
                 res = None
                 ids = critic.ids_in(qa["svg"])
-                R = torch.tensor([critic.critic_reward(t, qa, ids) for t in texts], dtype=torch.float32)
+                R = torch.tensor([critic.critic_reward(t, qa, ids, strict=cfg.critic_strict) for t in texts], dtype=torch.float32)
                 stats["valid"] += [float(critic.answer_of(t) is not None) for t in texts]
                 parts_acc.setdefault("exact", []).extend((R == 1.0).float().tolist())
                 parts_acc.setdefault(f"exact_{qa['kind']}", []).extend((R == 1.0).float().tolist())

@@ -522,7 +522,7 @@ MAXTOK = 1200 if not SMOKE else 24
 TRAIN_MODE = globals().get("TRAIN_MODE", "lora_lm")
 CKPTS = {"base": None}
 for name in ["sft", "sft_more", "grpo_qa", "grpo_render", "grpo_render_real", "grpo_render_dimcons", "grpo_render_cls",
-             "grpo_critic", "grpo_qa_base"]:
+             "grpo_critic", "grpo_critic4", "grpo_qa_base"]:
     if Path(f"{RUNS}/{name}/adapter").exists():
         CKPTS[name] = f"{RUNS}/{name}/adapter"
 print("checkpoints:", list(CKPTS))
@@ -584,7 +584,7 @@ print(md_table(comp, fmt="{:.3f}"))'''),
     md("## Decisive comparison: `grpo_render` against the two controls\nPositive delta = render-reward RL answers more QA items correctly than the control on the same items."),
     code(r'''head = []
 for treat, ctrls in [("grpo_render", ["sft_more", "grpo_qa"]), ("grpo_render_cls", ["sft_more", "grpo_qa"]),
-                     ("grpo_critic", ["base", "grpo_qa_base"])]:
+                     ("grpo_critic", ["base", "grpo_qa_base"]), ("grpo_critic4", ["base", "grpo_qa_base"])]:
     for ctrl in ctrls:
         if treat not in R or ctrl not in R:
             continue
@@ -743,12 +743,14 @@ else:
         TRAIN = TRAIN + synth.load_split(f"{DATA}/real_ada_pool") * 4
     # find-the-error RL and its matched QA control start from the instruct model (no SFT),
     # with more prompts per step and mean-only advantages (ViCrit / Visual Jigsaw recipe)
-    FROM_BASE = EXPERIMENT in ("grpo_critic", "grpo_qa_base")
+    FROM_BASE = EXPERIMENT in ("grpo_critic", "grpo_critic4", "grpo_qa_base")
     if FROM_BASE:
         CFG = train.GRPOConfig(steps=RL_STEPS, prompts_per_step=4, group_size=8, temperature=1.0, max_new_tokens=16,
                                lr=LR[1], micro_batch=MICRO, adv_norm="none", eval_every=10, critic_mix=CRITIC_MIX)
         if SMOKE:
             CFG = train.GRPOConfig(steps=2, prompts_per_step=1, group_size=4, max_new_tokens=16, micro_batch=2, eval_every=1, eval_n=2)
+        if EXPERIMENT == "grpo_critic4":   # 4 named candidates, bare-id answers only (cycle 2)
+            CFG.critic_options, CFG.critic_strict = 4, True
         model, proc = vlm.load(MODEL_ID, dtype=DTYPE, train_mode=TRAIN_MODE)
     else:
         model, proc = vlm.load_ckpt(MODEL_ID, f"{RUNS}/sft/adapter", TRAIN_MODE, dtype=DTYPE)
@@ -772,7 +774,7 @@ else:
         model = train.sft(model, proc, splits["train"], c, log)
     elif EXPERIMENT in ("grpo_qa", "grpo_qa_base"):
         model = train.grpo(model, proc, splits["train"], CFG, log, task="qa")
-    elif EXPERIMENT == "grpo_critic":
+    elif EXPERIMENT.startswith("grpo_critic"):
         model = train.grpo(model, proc, splits["train"], CFG, log, task="critic", val_recs=splits["val"])
         fig = viz.training_curves(log.dir / "metrics.jsonl", smooth=5)
         if fig is not None:
