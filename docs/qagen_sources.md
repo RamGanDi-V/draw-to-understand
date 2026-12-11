@@ -53,3 +53,17 @@ Recommendation for the paper: **generator (train) + public IFC (realistic geomet
   near-floor triangles, not a true section.
 * Corridor-width counterfactual also moves corridor symbols (the corridor got smaller), so a few count answers change too.
 * The SVG GT uses pixel coordinates and its own class names; mapping to the D2U-SVG v0 schema is still to do.
+
+## First probe (CPU, Qwen3-VL-2B-Instruct, raw rows in the project files, 'hard' style 1148x596 px, 2 items x 14 templates)
+
+| level | full sheet | text only | oracle crop |
+|---|---|---|---|
+| L1 count | 0.25 | 0.00 | 0.25 |
+| L2 bind | 0.00 | 0.00 | 0.00 |
+| L3 xref/topology | 0.33 | 0.33 | 0.50 |
+| L4 rule | 0.50 | 0.62 | 0.50 |
+| all | 0.29 | 0.25 | 0.32 |
+
+Full sheet is barely above text-only, so at this style the 2B model is essentially not reading the drawing
+(L4 yes/no sits at chance). Too few items for anything beyond a sanity check; the crop for `xref_*` does not
+include the schedule yet. Next: GPU run with more items, the easy/medium/hard ladder, and 8B / frontier models.
