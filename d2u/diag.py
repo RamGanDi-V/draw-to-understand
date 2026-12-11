@@ -412,6 +412,8 @@ def _score1(pred: str, gold: str, kind: str) -> bool:
         a, b = _norm_ftin(p), _norm_ftin(gold)
         return a is not None and b is not None and abs(a - b) < 1e-6
     if kind in ("num", "count"):
+        if "=" in p:                   # "1 + 4 = 5": the result follows the last '='
+            p = p.rsplit("=", 1)[1]
         m = re.search(r"-?\d+(?:\.\d+)?", p.replace(",", ""))
         return bool(m) and abs(float(m.group(0)) - float(gold)) < 1e-6
     if kind == "choice":
