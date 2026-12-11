@@ -289,8 +289,7 @@ def parse_answer(text: str, kind: str):
         m = re.search(r"\b(yes|no)\b", t)
         return m.group(1) if m else None
     if kind == "choice":
-        m = re.search(r"\b([abc])\b", t)
-        return m.group(1).upper() if m else None
+        return _parse_choice(text)
     m = re.search(r"-?\d[\d,]*\.?\d*", t)
     if not m:
         return None
@@ -298,6 +297,17 @@ def parse_answer(text: str, kind: str):
         return float(m.group(0).replace(",", ""))
     except ValueError:
         return None
+
+
+def _parse_choice(text: str):
+    """Option letter A-D. The old rule (first standalone a/b/c in the lower-cased text) also
+    matched the article "a" ("it is a horizontal ..."), which favoured gold "A". Order:
+    a bare/leading letter, then "answer (is|:) X", then the first standalone CAPITAL letter."""
+    s = text.strip().strip("`*_ ")
+    m = (re.match(r"^\(?([A-Da-d])\)?(?=$|[\s.,:;)])", s)
+         or re.search(r"\banswer\s*(?:is|:)?\s*\(?([A-Da-d])\b", s, re.I)
+         or re.search(r"(?<![\w'])([A-D])(?![\w'])", s))
+    return m.group(1).upper() if m else None
 
 
 def qa_correct(pred, gold, kind, unit="mm") -> bool:
