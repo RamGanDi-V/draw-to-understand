@@ -38,7 +38,13 @@ CONDITIONS = ("full", "hires", "crop", "text", "ocr", "cf")
 CONDITIONS_V2 = ("full", "crop", "text", "struct", "draw")
 PIXELS = {"full": 1024 * 1024, "hires": 2200 * 1300, "crop": 1024 * 1024, "ocr": 1024 * 1024, "cf": 1024 * 1024,
           "struct": 1024 * 1024, "draw": 1024 * 1024}
-NEW_TOKENS = {"draw": 1536}   # draw-then-answer needs room for the sketch; everything else is short
+NEW_TOKENS = {"draw": 1536}
+# size ladder: the item's sheet placed in a k x k set of other sheets, sent at a fixed pixel budget,
+# so the same annotation gets k times smaller (1x1 = 11x17 in sheet, 2x2 ~ ANSI D 22x34, 3x3 ~ 33x51)
+MOSAIC = {"m1": 1, "m2": 2, "m3": 3, "m4": 4}
+MOSAIC_PIXELS = 2200 * 1300
+CONDITIONS_SIZE = tuple(MOSAIC)
+PIXELS.update({c: MOSAIC_PIXELS for c in MOSAIC})   # draw-then-answer needs room for the sketch; everything else is short
 
 
 def fetch_pdf(dest_dir: str, url: str = CALTRANS_URL) -> str:
@@ -431,8 +437,53 @@ def build_input(doc, item: Item, cond: str):
         if not item.box:
             return None
         return render(page, PIXELS["crop"], box=item.box, mark=item.mark or None), prompt(item, cond), item.a
+    if cond in MOSAIC:
+        k = MOSAIC[cond]
+        img, r, c = mosaic(doc, item, k)
+        head = "" if k == 1 else (f"(The image shows a {k} x {k} set of standard plan sheets. The question is about "
+                                  f"the sheet in row {r}, column {c}, counting from the top-left.)\n")
+        return img, head + prompt(item, "full"), item.a
     img = render(page, PIXELS[cond], mark=item.mark or None)
     return img, prompt(item, cond, page), item.a
+
+
+# ---------------------------------------------------------------- size ladder (sheet mosaics)
+def _mosaic_layout(doc, item: Item, k: int):
+    import random
+    rng = random.Random(f"{item.id}|{k}")
+    pool = [i for i in range(len(doc)) if i != item.page - 1]
+    others = rng.sample(pool, k * k - 1)
+    pos = rng.randrange(k * k)
+    pages = others[:pos] + [item.page - 1] + others[pos:]
+    d = _disp_rect(doc[item.page - 1])
+    cw = int((MOSAIC_PIXELS / (k * k) * d.width / d.height) ** 0.5)
+    ch = int(cw * d.height / d.width)
+    return pages, pos, cw, ch
+
+
+def mosaic(doc, item: Item, k: int) -> tuple:
+    """(image, row, col): the item's sheet at a seeded position among k*k-1 other sheets."""
+    pages, pos, cw, ch = _mosaic_layout(doc, item, k)
+    img = Image.new("RGB", (k * cw + (k - 1) * 4, k * ch + (k - 1) * 4), (150, 150, 150))
+    for j, pno in enumerate(pages):
+        mark = item.mark if pno == item.page - 1 and item.mark else None
+        tile = render(doc[pno], int(cw * ch * 1.05), mark=mark).resize((cw, ch), Image.LANCZOS)
+        img.paste(tile, ((j % k) * (cw + 4), (j // k) * (ch + 4)))
+    return img, pos // k + 1, pos % k + 1
+
+
+def text_px(doc, item: Item, k: int) -> float:
+    """Median font height, in pixels of the model input, of the text in the evidence box (whole
+    sheet if no box) when the sheet is one tile of a k x k mosaic at MOSAIC_PIXELS."""
+    import statistics
+    page = doc[item.page - 1]
+    _, _, cw, _ = _mosaic_layout(doc, item, k)
+    clip = norm_to_pdf(page, item.box) if item.box else None
+    sizes = [sp["size"] for b in page.get_text("dict", clip=clip)["blocks"] for ln in b.get("lines", [])
+             for sp in ln["spans"] if sp["text"].strip()]
+    if not sizes:
+        return float("nan")
+    return round(statistics.median(sizes) * cw / _disp_rect(page).width, 2)
 
 
 # ---------------------------------------------------------------- runners

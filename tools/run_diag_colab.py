@@ -57,6 +57,12 @@ if V2:
 TAG = "_v2" if V2 else ""
 pdf = diag.fetch_pdf(f"{os.path.dirname(OUT)}/sources")
 ITEMS = diag.load_items(f"{CODE}/data/diag/caltrans_items{TAG}.json")
+# SIZE=True: size ladder on all items of v1 + v2 (sheet mosaics 1x1 .. 4x4 at a fixed pixel budget)
+if g.get("SIZE", False):
+    V2, TAG = True, "_size"     # V2 only to skip ADA
+    CONDS = g.get("CONDS_SIZE", diag.CONDITIONS_SIZE)
+    ITEMS = (diag.load_items(f"{CODE}/data/diag/caltrans_items.json")
+             + diag.load_items(f"{CODE}/data/diag/caltrans_items_v2.json"))
 ADA_QA, ADA_IMG = f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada"
 
 

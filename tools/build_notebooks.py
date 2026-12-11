@@ -886,6 +886,15 @@ rows2 = [json.loads(l) for f in ["caltrans_v2.jsonl", "caltrans_frontier_v2.json
 d2 = pd.DataFrame(rows2)
 display(d2.pivot_table(index=["model", "type"], columns="cond", values="ok", aggfunc="mean").round(2))
 display(d2.pivot_table(index="model", columns="cond", values="ok", aggfunc="mean").round(2))"""),
+    md("""## Size ladder: where do frontier models break?
+Real drawing sets use 22x34 in (ANSI D) or larger sheets, but a model sees a fixed pixel budget. `m1`..`m4` place the
+item's sheet in a 1x1 .. 4x4 set of other standard plan sheets and send the whole image at the same ~2.9 MP, telling
+the model which tile to read. The median annotation height in the evidence region drops from ~11 px to ~2.7 px
+(`diag.text_px`). Plot accuracy against annotation height per model."""),
+    code(r"""#@title Run the size ladder (v1 + v2 items; writes caltrans_size.jsonl / caltrans_frontier_size.jsonl)
+SIZE = True
+BUDGET_USD = 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
 ]
 
 
