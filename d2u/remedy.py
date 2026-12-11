@@ -67,9 +67,11 @@ def mosaic_hires(doc, item, k: int):
         mark = item.mark if pno == item.page - 1 and item.mark else None
         tile = diag.render(doc[pno], int(cw * ch * 1.05), mark=mark).resize((cw, ch), Image.LANCZOS)
         img.paste(tile, ((j % k) * (cw + gap), (j // k) * (ch + gap)))
-    _HIRES.clear()      # one sheet set in memory at a time (a 4x4 set is ~45 MP)
-    _HIRES[key] = (img, pos // k + 1, pos % k + 1, (cw, ch))
-    return _HIRES[key]
+    res = (img, pos // k + 1, pos % k + 1, (cw, ch))
+    if len(_HIRES) > 8:     # a few sheet sets in memory at a time (a 4x4 set is ~45 MP)
+        _HIRES.clear()
+    _HIRES[key] = res
+    return res
 
 
 def _fit(im: Image.Image, max_pixels: int) -> Image.Image:

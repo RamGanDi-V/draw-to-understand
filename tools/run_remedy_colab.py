@@ -1,14 +1,18 @@
-"""Frontier models on the size-ladder remedies (d2u/remedy.py: tiling, one-step zoom, oracle zoom).
-API only, so a CPU runtime is enough. Use from a notebook after cloning the repo (no Drive needed):
+"""Frontier models on the size-ladder remedies (d2u/remedy.py). API only: a CPU runtime is enough,
+no Drive needed. After cloning the repo:
 
-    FRONTIER = ["openai/gpt-6.2-astra"]; CONDS = ("m3z", "m4z", "m3o", "m4o", "m3t", "m4t"); BUDGET_USD = 60
+    FRONTIER = ["openai/gpt-6.2-astra"]; CONDS = remedy.REMEDIES; BUDGET_USD = 60; WORKERS = 6
     %run -i tools/run_remedy_colab.py
 
-Rows go to OUT/remedy_frontier.jsonl (resumable), progress to OUT/remedy_log.txt.
+Calls run in WORKERS threads (each with its own PDF handle). Rows go to OUT/remedy_frontier.jsonl
+(resumable), progress to OUT/remedy_log.txt; the cell returns at once, call status() to follow.
 """
+import json
 import os
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pymupdf as fitz
 
@@ -21,15 +25,17 @@ OUT = g.get("OUT", "/content/work/diag")
 FRONTIER = g.get("FRONTIER", ["openai/gpt-6.2-astra"])
 CONDS = g.get("CONDS", remedy.REMEDIES)
 BUDGET_USD = g.get("BUDGET_USD", 60.0)
-IDS = g.get("IDS")          # optional subset of item ids
+WORKERS = g.get("WORKERS", 6)
+IDS = g.get("IDS")
 os.makedirs(OUT, exist_ok=True)
+OUTF = f"{OUT}/remedy_frontier.jsonl"
 LOG = open(f"{OUT}/remedy_log.txt", "a", buffering=1)
+_lock = threading.Lock()
 
 
 def log(msg):
-    line = f"{time.strftime('%H:%M:%S')} {msg}"
-    LOG.write(line + "\n")
-    print(line, flush=True)
+    with _lock:
+        LOG.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
 
 
 def key():
@@ -37,8 +43,9 @@ def key():
         from google.colab import userdata
         for n in ("OPENROUTER_API_KEY", "OPENROUTER"):
             try:
-                if userdata.get(n):
-                    return userdata.get(n)
+                v = userdata.get(n)
+                if v:
+                    return v
             except Exception:
                 pass
     except ImportError:
@@ -46,21 +53,49 @@ def key():
     return os.environ.get("OPENROUTER_API_KEY")
 
 
-pdf = diag.fetch_pdf(f"{os.path.dirname(OUT)}/sources")
-doc = fitz.open(pdf)
+PDF = diag.fetch_pdf(f"{os.path.dirname(OUT)}/sources")
 ITEMS = (diag.load_items(f"{CODE}/data/diag/caltrans_items.json")
          + diag.load_items(f"{CODE}/data/diag/caltrans_items_v2.json"))
 if IDS:
     ITEMS = [it for it in ITEMS if it.id in set(IDS)]
 K = key()
-for m in FRONTIER:
+assert K, "no OpenRouter secret"
+DONE = set()
+if os.path.exists(OUTF):
+    DONE = {(j["model"], j["id"], j["cond"]) for j in map(json.loads, open(OUTF))}
+_tl = threading.local()
+STATS = {"ok": 0, "err": 0, "rows": 0}
+
+
+def job(model, cond, it):
+    if not hasattr(_tl, "doc"):
+        _tl.doc = fitz.open(PDF)
+    r = remedy.OpenRouterMulti(model, K, budget_usd=BUDGET_USD, log=log)
+    if (r.name, it.id, cond) in DONE:
+        return
     try:
-        r = remedy.OpenRouterMulti(m, K, budget_usd=BUDGET_USD, log=log)
-        remedy.run(r, doc, ITEMS, conds=CONDS, out_path=f"{OUT}/remedy_frontier.jsonl", log=log)
-        log(f"done {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
-    except diag.BudgetExceeded as e:
-        log(f"budget stop: {e}")
-        break
+        row = remedy.ask(r, _tl.doc, it, cond, log=log)
+    except diag.BudgetExceeded:
+        return
     except Exception as e:
-        log(f"{m} failed: {e!r}")
-log(f"all done, spent ${diag.OpenRouterRunner.spent:.2f}")
+        STATS["err"] += 1
+        log(f"ERR {model} {it.id} {cond}: {e!r}"[:400])
+        return
+    with _lock:
+        with open(OUTF, "a") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        STATS["rows"] += 1
+        STATS["ok"] += int(row["ok"])
+    log(f"{r.name[:14]:14s} {it.id:22s} {cond:4s} ok={int(row['ok'])} pred={row['pred'][:40]!r} gold={row['gold']!r} ${diag.OpenRouterRunner.spent:.2f}")
+
+
+POOL = ThreadPoolExecutor(WORKERS)
+FUTS = [POOL.submit(job, m, c, it) for c in CONDS for m in FRONTIER for it in ITEMS]
+
+
+def status():
+    done = sum(f.done() for f in FUTS)
+    print(f"{done}/{len(FUTS)} tasks, rows {STATS['rows']}, errors {STATS['err']}, spent ${diag.OpenRouterRunner.spent:.2f}")
+
+
+status()
