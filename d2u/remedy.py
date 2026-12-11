@@ -20,6 +20,10 @@ accuracy collapses below ~4-5 px. This module asks the same items, on exactly th
           Gemini spends a fixed 1,120 (high) or 2,240 (ultra_high) tokens per image whatever its size.
   m{k}o   oracle zoom: as m{k}z but the zoom is the item's evidence box (or the target sheet when an
           item has none), i.e. a perfect locator. Upper bound for any zoom tool.
+  m{k}u   upscaled oracle zoom: the same oracle box, but cut from the LOW-resolution m{k} image and
+          upscaled (Lanczos) to the size of the sharp crop. If m{k}o works and m{k}u does not, the
+          detail is gone from the pixels the model was given, so zooming into / super-resolving the
+          downsampled image cannot recover it; only going back to the source resolution can.
 
 Rows have the same format as diag.run, plus 'box' (zoom box asked for) and 'n_img'.
 """
@@ -38,7 +42,7 @@ from PIL import Image
 from d2u import diag
 
 TILE_OVERLAP = 0.15
-REMEDIES = ("m3z", "m4z", "m3o", "m4o", "m3h", "m4h", "m3t", "m4t")
+REMEDIES = ("m3z", "m4z", "m3o", "m4o", "m3u", "m4u", "m3h", "m4h", "m3t", "m4t")
 HIRES_PIXELS = 24_000_000
 
 
@@ -165,7 +169,10 @@ def ask(runner, doc, item, cond: str, log=print) -> dict:
                 box = [0, 0, 1, 1]
         else:
             box = list(_sheet_box(item, k, r, c, cell, hi.size))
-        imgs = [over, crop_norm(hi, box, budget)]
+        zoom = crop_norm(hi, box, budget)
+        if cond.endswith("u"):
+            zoom = crop_norm(over, box, budget).resize(zoom.size, Image.LANCZOS)
+        imgs = [over, zoom]
         text = (_head(k, r, c) + f"The second image is a sharp zoom into region {_fmt_box(box)} "
                 f"(0-1000 coordinates) of the first image.\n" + q)
     ans = runner(imgs, text, max_pixels=budget)
