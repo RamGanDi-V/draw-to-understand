@@ -38,7 +38,10 @@ token, so train SVGs are about 1.9k tokens at p50 (budget 4.1k chars; the floor 
 3. Questions whose evidence is not drawn (density 0, no schedule panel) or whose readable mark overlaps another mark
    are dropped (occlusion check on rendered boxes).
 4. No-image checks: constant guess and a text-only prior learned on train (table above) are both about 0.22 on
-   test_iid; Qwen3-VL-2B without the image is reported in the thread / notebook 08 section 5.
+   test_iid. Qwen3-VL-2B-Instruct **without the image** (CPU, 240 test_iid questions, 15-30 per template): 0.19
+   overall, below the constant guess. Two yes/no rule templates sit above chance (rule_door_width 11/15,
+   rule_corridor_clear 10/15); with n=15 this is weak evidence, but re-check with a larger sample on GPU
+   (notebook 08 section 5) before trusting them.
 
 ## Render reward sanity (val, mean of 60 drawings)
 
