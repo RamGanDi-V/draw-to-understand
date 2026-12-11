@@ -770,6 +770,87 @@ for e in EXPERIMENTS:
     return cells
 
 
+NB06 = [
+    md(colab_badge("06_diagnostic_caltrans.ipynb") + """
+# 06 · Do VLMs really fail on dense regulatory drawings? (diagnostic)
+
+Building-code figures (ADA, BCA) are small and clean. **Standard plans** are also regulatory documents, but a single
+sheet carries many views, section markers, rebar callouts, legend symbols and lookup tables. This notebook asks
+hand-checked questions about 6 sheets of the **Caltrans 2023 Revised Standard Plans** (vector PDF) and, for every
+question, changes one thing at a time to find *why* a model fails:
+
+| condition | what the model gets | a failure here means |
+|---|---|---|
+| `full` | the whole sheet, ~1 MP | baseline |
+| `hires` | the whole sheet, ~3 MP | not fixed by resolution |
+| `crop` | only the region that holds the answer | not a search/attention problem |
+| `ocr` | whole sheet + every word with its position (from the PDF text layer = perfect OCR) | not a reading problem |
+| `cf` | one number of the evidence replaced **in the PDF**, sheet re-rendered | the model answers from priors, not from the drawing |
+| `text` | no image | (control) the question is not guessable |
+
+Levels: **L0** read the boxed text · **L1** count views/elements · **L2** bind a value or symbol to the thing it
+belongs to · **L3** cross-view references and table lookups (incl. a note that changes the lookup).
+The real ADA figure QA from notebook 01 runs alongside as the *simple figure* reference.
+
+Runs on CPU (slow, ~1 h per 2B model) or any GPU. Use a **separate** Colab runtime from training runs."""),
+    code(SETUP),
+    code(r"""#@title Models and conditions
+import torch
+MODELS = ["Qwen/Qwen3.5-2B", "Qwen/Qwen3-VL-2B-Instruct"]   # add "Qwen/Qwen3.5-9B", "Qwen/Qwen3-VL-8B-Instruct" on a GPU
+CONDS = ("full", "text", "crop", "cf", "hires", "ocr")
+RUN_FRONTIER = False       # paid: needs Colab secret OPENROUTER_API_KEY; ask before enabling
+FRONTIER = ["openai/gpt-5.2", "google/gemini-3-pro-preview", "anthropic/claude-sonnet-4.5"]
+OUT = f"{WORK}/diag"; os.makedirs(OUT, exist_ok=True)
+DEVICE_MAP = "auto" if torch.cuda.is_available() else "cpu"
+print(DEVICE_MAP, MODELS)"""),
+    code(r"""#@title Sheets and questions
+import json, pandas as pd, pymupdf as fitz
+from d2u import diag
+pdf = diag.fetch_pdf(f"{WORK}/sources")          # 30 MB, downloaded once from dot.ca.gov
+doc = fitz.open(pdf)
+items = diag.load_items(f"{CODE}/data/diag/caltrans_items.json")
+if SMOKE: items = items[:3]
+pd.set_option("display.max_colwidth", 90)
+pd.DataFrame([dict(id=i.id, plan=i.plan, level=i.level, q=i.q, a=i.a, cf=(i.cf or {}).get("a", "")) for i in items])"""),
+    code(r"""#@title What the model sees: one question under four conditions
+import matplotlib.pyplot as plt
+it = next(i for i in items if i.cf) if any(i.cf for i in items) else items[0]
+fig, ax = plt.subplots(1, 3, figsize=(18, 5))
+for a, c in zip(ax, ["full", "crop", "cf"]):
+    b = diag.build_input(doc, it, c)
+    if b: a.imshow(b[0]); a.set_title(f"{c}: gold = {b[2]}")
+    a.axis("off")
+print(it.q); plt.show()"""),
+    code(r"""#@title Run the open models (resumable: rows already in diag/*.jsonl are skipped)
+for m in MODELS:
+    r = diag.HFRunner(m, device_map=DEVICE_MAP)
+    diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+    diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
+    del r; torch.cuda.empty_cache() if torch.cuda.is_available() else None"""),
+    code(r"""#@title (optional, paid) frontier models via OpenRouter
+if RUN_FRONTIER:
+    from google.colab import userdata
+    key = userdata.get("OPENROUTER_API_KEY")
+    for m in FRONTIER:
+        r = diag.OpenRouterRunner(m, key)
+        diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+        diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")"""),
+    md("""## Results
+Read the heatmap row by row. If `crop` and `ocr` stay red at L2/L3 while L0 is green, the model can *read* the
+sheet but cannot *bind* what it reads: that is the gap the render-based RL in notebooks 03-05 targets.
+`cf` lower than `full` means the model answers from memory of typical values instead of looking."""),
+    code(r"""#@title Accuracy by level x condition
+rows = [json.loads(l) for f in ["caltrans.jsonl", "ada.jsonl"] if os.path.exists(f"{OUT}/{f}") for l in open(f"{OUT}/{f}")]
+display(diag.summary(rows))
+fig = diag.plot_summary([r for r in rows if not r["level"].startswith("ADA")], "Caltrans standard plans")
+fig.savefig(f"{OUT}/caltrans_heatmap.png", dpi=150); plt.show()"""),
+    code(r"""#@title Failures to look at (full-sheet condition)
+df = pd.DataFrame(rows)
+bad = df[(df.cond == "full") & (~df.ok) & (~df.level.str.startswith("ADA"))][["model", "id", "level", "pred", "gold"]]
+bad.sort_values(["id", "model"])"""),
+]
+
+
 def write(name, cells):
     nb = nbf.v4.new_notebook()
     nb.cells = cells
@@ -787,3 +868,4 @@ if __name__ == "__main__":
     write("03_baseline_and_sft.ipynb", NB03)
     write("04_grpo.ipynb", NB04)
     write("05_transfer_eval.ipynb", NB05)
+    write("06_diagnostic_caltrans.ipynb", NB06)
