@@ -13,7 +13,7 @@ mode, path = sys.argv[1], sys.argv[2]
 d = pd.read_json(path, lines=True)
 if mode == "cc":
     d = d[d.pred.notna()]
-    d["m"] = d.model.str[:6]
+    d["m"] = d.model.str.replace("-Instruct", "").str[-12:]
     d["b"] = d["bin"].str.split("-").str[0].astype(int)
     for col in ("ok", "rel_err"):
         print(col)
