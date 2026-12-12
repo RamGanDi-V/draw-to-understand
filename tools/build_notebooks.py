@@ -770,6 +770,159 @@ for e in EXPERIMENTS:
     return cells
 
 
+NB06 = [
+    md(colab_badge("06_diagnostic_caltrans.ipynb") + """
+# 06 · Do VLMs really fail on dense regulatory drawings? (diagnostic)
+
+Building-code figures (ADA, BCA) are small and clean. **Standard plans** are also regulatory documents, but a single
+sheet carries many views, section markers, rebar callouts, legend symbols and lookup tables. This notebook asks
+hand-checked questions about 6 sheets of the **Caltrans 2023 Revised Standard Plans** (vector PDF) and, for every
+question, changes one thing at a time to find *why* a model fails:
+
+| condition | what the model gets | a failure here means |
+|---|---|---|
+| `full` | the whole sheet, ~1 MP | baseline |
+| `hires` | the whole sheet, ~3 MP | not fixed by resolution |
+| `crop` | only the region that holds the answer | not a search/attention problem |
+| `ocr` | whole sheet + every word with its position (from the PDF text layer = perfect OCR) | not a reading problem |
+| `cf` | one number of the evidence replaced **in the PDF**, sheet re-rendered | the model answers from priors, not from the drawing |
+| `text` | no image | (control) the question is not guessable |
+
+Levels: **L0** read the boxed text · **L1** count views/elements · **L2** bind a value or symbol to the thing it
+belongs to · **L3** cross-view references and table lookups (incl. a note that changes the lookup).
+The real ADA figure QA from notebook 01 runs alongside as the *simple figure* reference.
+
+Runs on CPU (slow, ~1 h per 2B model) or any GPU. Use a **separate** Colab runtime from training runs."""),
+    code(SETUP),
+    code(r"""#@title Models and conditions
+import torch
+GPU = torch.cuda.is_available()
+# 2B models run on CPU too (~1 h each); the 8-9B models need a GPU (L4 24 GB is enough in bf16).
+MODELS = ["Qwen/Qwen3.5-2B", "Qwen/Qwen3-VL-2B-Instruct"] + (["Qwen/Qwen3.5-9B", "Qwen/Qwen3-VL-8B-Instruct"] if GPU else [])
+CONDS = ("full", "text", "crop", "cf", "hires", "ocr")
+RUN_OPEN = True
+RUN_FRONTIER = False       # paid: needs Colab secret OPENROUTER_API_KEY; ask before enabling
+FRONTIER = "auto"          # "auto" = newest flagship vision model of OpenAI, Google, Anthropic (printed below), or a list of ids
+BUDGET_USD = 60.0          # hard stop for all frontier calls together (OpenRouter-reported cost)
+OUT = f"{WORK}/diag"; os.makedirs(OUT, exist_ok=True)
+DEVICE_MAP = "auto" if GPU else "cpu"
+print(DEVICE_MAP, MODELS)"""),
+    code(r"""#@title Sheets and questions
+import json, pandas as pd, pymupdf as fitz
+from d2u import diag
+pdf = diag.fetch_pdf(f"{WORK}/sources")          # 30 MB, downloaded once from dot.ca.gov
+doc = fitz.open(pdf)
+items = diag.load_items(f"{CODE}/data/diag/caltrans_items.json")
+if SMOKE: items = items[:3]
+pd.set_option("display.max_colwidth", 90)
+pd.DataFrame([dict(id=i.id, plan=i.plan, level=i.level, q=i.q, a=i.a, cf=(i.cf or {}).get("a", "")) for i in items])"""),
+    code(r"""#@title What the model sees: one question under four conditions
+import matplotlib.pyplot as plt
+it = next(i for i in items if i.cf) if any(i.cf for i in items) else items[0]
+fig, ax = plt.subplots(1, 3, figsize=(18, 5))
+for a, c in zip(ax, ["full", "crop", "cf"]):
+    b = diag.build_input(doc, it, c)
+    if b: a.imshow(b[0]); a.set_title(f"{c}: gold = {b[2]}")
+    a.axis("off")
+print(it.q); plt.show()"""),
+    code(r"""#@title Run the open models (resumable: rows already in diag/*.jsonl are skipped)
+if RUN_OPEN:
+    for m in MODELS:
+        r = diag.HFRunner(m, device_map=DEVICE_MAP)
+        diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+        diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
+        del r; torch.cuda.empty_cache() if GPU else None"""),
+    code(r"""#@title (optional, paid) frontier models via OpenRouter
+# Listing models is free. Each frontier model costs roughly $5-20 for all questions (reasoning tokens dominate);
+# the runner stops at BUDGET_USD. Rows are saved as they come, so a rerun only pays for missing ones.
+or_models = diag.openrouter_models()
+FRONT = diag.pick_flagships(or_models) if FRONTIER == "auto" else FRONTIER
+display(or_models[or_models.id.isin(FRONT)])
+if RUN_FRONTIER:
+    from google.colab import userdata
+    key = None
+    for name in ("OPENROUTER_API_KEY", "OPENROUTER", "OPENROUTER_KEY"):
+        try: key = key or userdata.get(name)
+        except Exception: pass
+    assert key, "add an OpenRouter key as a Colab secret (key icon) and give this notebook access"
+    try:
+        for m in FRONT:
+            r = diag.OpenRouterRunner(m, key, budget_usd=BUDGET_USD)
+            diag.run(r, doc, items, conds=CONDS, out_path=f"{OUT}/caltrans.jsonl")
+            diag.run_ada(r, f"{CODE}/data/real/ada_qa.json", f"{CODE}/data/real/ada", out_path=f"{OUT}/ada.jsonl")
+            print(f"after {m}: spent ${diag.OpenRouterRunner.spent:.2f}")
+    except diag.BudgetExceeded as e:
+        print("stopped:", e)"""),
+    md("""## Results
+Read the heatmap row by row. If `crop` and `ocr` stay red at L2/L3 while L0 is green, the model can *read* the
+sheet but cannot *bind* what it reads: that is the gap the render-based RL in notebooks 03-05 targets.
+`cf` lower than `full` means the model answers from memory of typical values instead of looking."""),
+    code(r"""#@title Accuracy by level x condition
+rows = [json.loads(l) for f in ["caltrans.jsonl", "ada.jsonl"] if os.path.exists(f"{OUT}/{f}") for l in open(f"{OUT}/{f}")]
+display(diag.summary(rows))
+fig = diag.plot_summary([r for r in rows if not r["level"].startswith("ADA")], "Caltrans standard plans")
+fig.savefig(f"{OUT}/caltrans_heatmap.png", dpi=150); plt.show()"""),
+    code(r"""#@title Failures to look at (full-sheet condition)
+df = pd.DataFrame(rows)
+bad = df[(df.cond == "full") & (~df.ok) & (~df.level.str.startswith("ADA"))][["model", "id", "level", "pred", "gold"]]
+bad.sort_values(["id", "model"])"""),
+    md("""## v2: five failure types where frontier models still fail
+Batch 1 turned out easy for frontier models (GPT / Gemini / Claude about 1.0 on the full sheet). v2 (47 items, 8 sheets)
+targets the failure types reported in recent benchmarks: hint-free whole-sheet **search**, **symbol_count**ing with no text
+to lean on, **line_follow**ing (leaders, table arrows, pipe runs), **cross_view** (section cut / detail bubble <-> the view it
+cuts), and **cross_sheet** references. Two new conditions test the "draw to understand" idea without any training:
+
+* `struct`: the sheet image **plus** the vector primitives of the evidence region (lines, circles, words with coordinates)
+  read from the PDF. Perception is handed over; if accuracy stays low, composing the primitives is the problem.
+* `draw`: the model first redraws the relevant part as a small SVG, then answers. If this beats `full`, making structure
+  explicit helps even before any RL."""),
+    code(r"""#@title Run v2 (same runner; writes caltrans_v2.jsonl / caltrans_frontier_v2.jsonl)
+V2 = True
+FRONTIER = ["openai/gpt-6.2-astra", "google/gemini-4-neon", "anthropic/claude-fable-5.2"]   # same as batch 1
+BUDGET_USD = 24.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+    code(r"""#@title v2 accuracy by failure type x condition
+rows2 = [json.loads(l) for f in ["caltrans_v2.jsonl", "caltrans_frontier_v2.jsonl"] if os.path.exists(f"{OUT}/{f}") for l in open(f"{OUT}/{f}")]
+d2 = pd.DataFrame(rows2)
+display(d2.pivot_table(index=["model", "type"], columns="cond", values="ok", aggfunc="mean").round(2))
+display(d2.pivot_table(index="model", columns="cond", values="ok", aggfunc="mean").round(2))"""),
+    md("""## Size ladder: where do frontier models break?
+Real drawing sets use 22x34 in (ANSI D) or larger sheets, but a model sees a fixed pixel budget. `m1`..`m4` place the
+item's sheet in a 1x1 .. 4x4 set of other standard plan sheets and send the whole image at the same ~2.9 MP, telling
+the model which tile to read. The median annotation height in the evidence region drops from ~11 px to ~2.7 px
+(`diag.text_px`). Plot accuracy against annotation height per model."""),
+    code(r"""#@title Run the size ladder (v1 + v2 items; writes caltrans_size.jsonl / caltrans_frontier_size.jsonl)
+SIZE = True
+BUDGET_USD = 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+]
+
+
+NB07 = [
+    md(colab_badge("07_frontier_ladders.ipynb") + """
+# 07 · Frontier models only: size ladder and floor-plan counting ladder
+API calls only (OpenRouter), so a **CPU runtime** is enough and it can run next to notebook 06 on a GPU.
+Needs the Colab secret `OPENROUTER_API_KEY` (or `OPENROUTER`). Each run stops at `BUDGET_USD`.
+
+* **Size ladder** (`SIZE=True`): v1 + v2 Caltrans items with the sheet as one tile of a 1x1 .. 4x4 sheet set at a fixed
+  ~2.9 MP, i.e. annotations from ~11 px down to ~2.7 px high.
+* **Floor-plan ladder** (`CC=True`): door / window counts on 56 CubiCasa5K plans, 3 to 30+ doors."""),
+    code(SETUP),
+    code(r"""#@title Size ladder (frontier)
+BRANCH = "claude/project-thread-qtxo9q"   # the diagnostic code lives on this branch until it is merged
+subprocess.run(["git", "-C", CODE, "fetch", "-q", "origin", BRANCH]); subprocess.run(["git", "-C", CODE, "checkout", "-q", "-f", "FETCH_HEAD"])
+_ = [sys.modules.pop(k) for k in list(sys.modules) if k.startswith("d2u")]
+RUN_OPEN, RUN_FRONTIER = False, True
+FRONTIER = ["openai/gpt-6.2-astra", "google/gemini-4-neon", "anthropic/claude-fable-5.2"]
+OUT = f"{WORK}/diag"
+SIZE, CC, BUDGET_USD = True, False, 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+    code(r"""#@title Floor-plan counting ladder (frontier)
+SIZE, CC, BUDGET_USD = False, True, 60.0
+%run -i {CODE}/tools/run_diag_colab.py"""),
+]
+
+
 def write(name, cells):
     nb = nbf.v4.new_notebook()
     nb.cells = cells
@@ -787,3 +940,5 @@ if __name__ == "__main__":
     write("03_baseline_and_sft.ipynb", NB03)
     write("04_grpo.ipynb", NB04)
     write("05_transfer_eval.ipynb", NB05)
+    write("06_diagnostic_caltrans.ipynb", NB06)
+    write("07_frontier_ladders.ipynb", NB07)
