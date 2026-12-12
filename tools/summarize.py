@@ -14,9 +14,10 @@ d = pd.read_json(path, lines=True)
 if mode == "cc":
     d = d[d.pred.notna()]
     d["m"] = d.model.str[:6]
-    g = d.groupby(["q", "m", "bin", "cond"])
-    t = pd.DataFrame({"acc": g.ok.mean(), "rel": g.rel_err.mean(), "n": g.size()}).round(2)
-    print(t.unstack("cond").to_string())
+    d["b"] = d["bin"].str.split("-").str[0].astype(int)
+    for col in ("ok", "rel_err"):
+        print(col)
+        print(d.pivot_table(col, ["q", "m", "cond"], "b").round(2).to_string())
     print(d.groupby(["q", "m", "cond"]).agg(acc=("ok", "mean"), rel=("rel_err", "mean"),
                                            mae=("rel_err", lambda s: s.abs().mean()), n=("ok", "size")).round(2).to_string())
 else:
